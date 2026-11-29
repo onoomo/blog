@@ -27,7 +27,8 @@ export default defineConfig({
         theme: 'group',
         items: [
           { text: '你好，世界（第一篇）', link: '/posts/hello-world' },
-          { text: 'GitHub Pages 部署指南', link: '/posts/github-pages' }
+          { text: 'GitHub Pages 部署指南', link: '/posts/github-pages' },
+          { text: 'Tulpa之家 · 文章导航', link: '/posts/tulpa-nav' }
         ]
       }
     ],
