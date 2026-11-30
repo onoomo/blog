@@ -31,6 +31,7 @@ jobs:
           python -m PyInstaller --onefile --clean --noconfirm --name "Tulpa离线工具" "离线工具.py"
 
       - name: 复制 exe 到 exe 文件夹
+        shell: bash
         run: |
           mkdir -p exe
           cp "offline-tools/dist/Tulpa离线工具.exe" "exe/Tulpa离线工具.exe"
