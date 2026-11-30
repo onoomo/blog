@@ -28,7 +28,7 @@ jobs:
       - name: 打包 exe
         run: |
           cd offline-tools
-          python -m PyInstaller --onefile --clean --noconfirm --name "Tulpa离线工具" "离线工具.py"
+          python -m PyInstaller --onefile --windowed --clean --noconfirm --name "Tulpa离线工具" "离线工具.py"
 
       - name: 复制 exe 到 exe 文件夹
         shell: bash

@@ -1,18 +1,16 @@
 # -*- coding: utf-8 -*-
 """
-Tulpa之家 · 离线博客更新工具
-========================================
-把 tulpa.cn 的文章目录/正文/分类/图片离线成本地静态站，并推送到 GitHub Pages。
-
-用法：双击运行（Windows）或在终端 `python 离线工具.py`。
-首次使用：先把 GitHub token 存到本目录的 token.txt（仅需要推送时）。
+Tulpa之家 · 离线博客更新工具（图形界面版）
+把 tulpa.cn 的在线文章离线成静态站，并推送到 GitHub Pages 博客。
+双击运行；首次推送前请在界面里设置 GitHub Token。
 """
-import os, sys, io
-
-# 显式导入，便于 PyInstaller 收集依赖
+import os, sys, io, threading, queue, traceback
+import tkinter as tk
+from tkinter import ttk, messagebox, simpledialog
 import requests
 from bs4 import BeautifulSoup
 
+# ---------- 路径（exe / 源码 两种运行方式都兼容）----------
 if getattr(sys, 'frozen', False):
     BASE = os.path.dirname(os.path.abspath(sys.executable))
 else:
@@ -35,104 +33,242 @@ SCRIPTS = {
 }
 
 DESC = {
-    '00-fetch.py':        '① 从 tulpa.cn 抓取文章/页面/分类/标签数据',
-    '01-build-articles.py':'② 生成文章页 + 图片本地化',
-    '02-build-pages.py':  '③ 生成首页/分类页/搜索页/说明页',
-    '03-build-search.py': '④ 生成全文检索索引 search-data.js',
-    '04-inject-theme.py': '⑤ 注入明暗切换 + 记忆',
-    '05-push.py':         '⑥ 推送 site/ 到 GitHub 仓库',
+    '00-fetch.py':         '① 从 tulpa.cn 抓取文章 / 页面 / 分类 / 标签数据 → data/',
+    '01-build-articles.py':'② 生成文章页 + 图片本地化 → site/',
+    '02-build-pages.py':   '③ 生成首页 / 分类页 / 搜索页 / 说明页 → site/',
+    '03-build-search.py':  '④ 生成全文检索索引 search-data.js → site/',
+    '04-inject-theme.py':  '⑤ 注入明暗切换 + 记忆 → site/',
+    '05-push.py':          '⑥ 推送 site/ 到 GitHub 仓库 → 线上生效',
 }
-FLOW = ['00-fetch.py','01-build-articles.py','02-build-pages.py','03-build-search.py','04-inject-theme.py','05-push.py']
+FLOW = ['00-fetch.py','01-build-articles.py','02-build-pages.py',
+        '03-build-search.py','04-inject-theme.py','05-push.py']
+BUILD = FLOW[1:5]
+
+HELP = (
+"【首次使用】\n"
+"  1. 点右侧「设置 Token」，填入 GitHub Personal Access Token（需勾选 repo 权限）。\n"
+"  2. 点「一键全流程」，等它跑完即可。\n\n"
+"【以后在线站更新了，想同步到博客】\n"
+"  直接点「一键全流程」：抓取最新数据 → 生成网页 → 注入明暗 → 推送上线，一步到位。\n\n"
+"【只想看看本地文件，不推送】\n"
+"  点「生成离线站」，网页会生成到 site\\ 文件夹，用「打开站点目录」查看。\n\n"
+"【各步骤产出什么】\n"
+"  抓取数据 → data\\ 里的 4 个 JSON（posts/pages/categories/tags）\n"
+"  生成离线站 → site\\ 里的 118 个 HTML + 图片 + 检索索引\n"
+"  推送上线 → 传到你博客的 public/tulpa-offline/ 目录\n\n"
+"【注意】\n"
+"  · 只点「抓取数据」不会产生网页——网页要再点「生成离线站」才有。\n"
+"  · 推送后 GitHub Pages 约几分钟自动重新部署。\n"
+"  · token.txt 只存在本目录，请勿外传。\n"
+)
 
 
-def run(name):
-    print('\n' + '=' * 56)
-    print(DESC[name])
-    print('=' * 56, flush=True)
-    code = SCRIPTS[name]
-    g = {'__name__': '__main__', '__file__': os.path.join(BASE, name)}
-    try:
-        exec(compile(code, name, 'exec'), g)
-        return True
-    except SystemExit as e:
-        return e.code in (None, 0)
-    except Exception as e:
-        print('[失败] %s: %s' % (name, e), flush=True)
+class QueueWriter(io.TextIOBase):
+    """把子脚本的 print 输出转发到队列，供界面线程安全读取。"""
+    def __init__(self, q):
+        self.q = q
+    def write(self, s):
+        if s:
+            self.q.put(str(s))
+        return len(s)
+    def flush(self):
+        pass
+    def isatty(self):
         return False
 
 
-def set_token():
-    print('\n请输入 GitHub Personal Access Token（勾选 repo 权限），输入后存到 token.txt：')
-    t = sys.stdin.readline().strip()
-    if not t:
-        print('未输入，取消。'); return
-    with io.open(os.path.join(BASE, 'token.txt'), 'w', encoding='utf-8') as f:
-        f.write(t)
-    print('已保存到 token.txt（请妥善保管，勿外传）。')
+class App:
+    def __init__(self, root):
+        self.root = root
+        self.q = queue.Queue()
+        self.busy = False
+        self.stream = QueueWriter(self.q)
+        self.btns = []
+        self._build_ui()
+        self._poll()
 
+    # ---------- 界面 ----------
+    def _build_ui(self):
+        r = self.root
+        r.title('Tulpa之家 · 离线博客更新工具')
+        r.geometry('960x760')
+        r.minsize(860, 660)
+        r.configure(bg='#eef2f7')
 
-def show_token():
-    tf = os.path.join(BASE, 'token.txt')
-    if os.path.exists(tf) and open(tf, encoding='utf-8').read().strip():
-        print('\ntoken.txt 已配置。')
-    else:
-        print('\ntoken.txt 未配置 —— 推送前请选 7 设置。')
+        head = tk.Frame(r, bg='#1e3a8a', height=96)
+        head.pack(fill='x')
+        head.pack_propagate(False)
+        tk.Label(head, text='Tulpa之家 · 离线博客更新工具',
+                 font=('Microsoft YaHei UI', 21, 'bold'), bg='#1e3a8a', fg='white'
+                 ).pack(anchor='w', padx=26, pady=(16, 0))
+        tk.Label(head, text='把 tulpa.cn 的在线文章离线到你的博客  ·  图形界面版 v2',
+                 font=('Microsoft YaHei UI', 10), bg='#1e3a8a', fg='#bfdbfe'
+                 ).pack(anchor='w', padx=26, pady=(3, 12))
 
+        bar = tk.Frame(r, bg='#dbeafe')
+        bar.pack(fill='x')
+        tk.Label(bar, text='工作目录：' + BASE, font=('Consolas', 9),
+                 bg='#dbeafe', fg='#1e40af', anchor='w'
+                 ).pack(fill='x', padx=26, pady=6)
 
-def menu():
-    print('\n' + '=' * 56)
-    print('  Tulpa之家 · 离线博客更新工具')
-    print('  运行目录:', BASE)
-    print('=' * 56)
-    print('  1. 一键全流程（抓取→生成→注入→推送）')
-    print('  2. 仅从在线站点抓取最新数据')
-    print('  3. 仅重新生成本地离线站（不推送）')
-    print('  4. 仅推送 site/ 到 GitHub')
-    print('  5. 打开本地站点目录')
-    print('  6. 查看/设置 GitHub token')
-    print('  0. 退出')
-    print('-' * 56)
-    return sys.stdin.readline().strip()
+        body = tk.Frame(r, bg='#eef2f7')
+        body.pack(fill='both', expand=True, padx=20, pady=12)
+
+        # 左：操作按钮
+        left = tk.LabelFrame(body, text='  操作  ', font=('Microsoft YaHei UI', 11, 'bold'),
+                             bg='white', fg='#1e3a8a', padx=14, pady=12, bd=1,
+                             relief='groove')
+        left.pack(side='left', fill='y')
+
+        actions = [
+            ('一键全流程', '抓取 → 生成 → 注入明暗 → 推送上线（推荐）',
+             lambda: self._run(FLOW), '#059669'),
+            ('抓取数据', '只下载在线数据到 data\\（不生成网页）',
+             lambda: self._run(['00-fetch.py']), '#2563eb'),
+            ('生成离线站', '用 data\\ 生成网页到 site\\',
+             lambda: self._run(BUILD), '#2563eb'),
+            ('推送上线', '把 site\\ 推送到 GitHub',
+             lambda: self._run(['05-push.py']), '#7c3aed'),
+            ('打开站点目录', '在文件管理器打开 site\\',
+             self._open_site, '#0891b2'),
+            ('设置 Token', '配置 GitHub Token（推送前先设置）',
+             self._set_token, '#dc2626'),
+            ('使用说明', '怎么看说明 / 各步骤产出什么',
+             self._show_help, '#475569'),
+        ]
+        for text, hint, cmd, color in actions:
+            f = tk.Frame(left, bg='white')
+            f.pack(fill='x', pady=5)
+            b = tk.Button(f, text=text, command=cmd, width=20, height=2,
+                          bg=color, fg='white', activebackground=color,
+                          activeforeground='white', relief='flat', cursor='hand2',
+                          font=('Microsoft YaHei UI', 11, 'bold'))
+            b.pack(fill='x')
+            self.btns.append(b)
+            tk.Label(f, text=hint, font=('Microsoft YaHei UI', 8),
+                     bg='white', fg='#64748b', anchor='w', justify='left'
+                     ).pack(fill='x', pady=(3, 0), padx=2)
+
+        # 右：日志
+        right = tk.LabelFrame(body, text='  运行日志（实时）  ',
+                              font=('Microsoft YaHei UI', 11, 'bold'),
+                              bg='white', fg='#1e3a8a', padx=8, pady=8, bd=1,
+                              relief='groove')
+        right.pack(side='left', fill='both', expand=True, padx=(14, 0))
+        self.log = tk.Text(right, bg='#0f172a', fg='#e2e8f0',
+                           font=('Consolas', 10), wrap='word', bd=0)
+        sc = tk.Scrollbar(right, command=self.log.yview)
+        self.log.configure(yscrollcommand=sc.set)
+        sc.pack(side='right', fill='y')
+        self.log.pack(side='left', fill='both', expand=True)
+        self.log.configure(state='disabled')
+        self._log('工具已就绪。首次使用请先点「设置 Token」，再点「一键全流程」。\n')
+
+        # 底部状态栏 + 进度条
+        bottom = tk.Frame(r, bg='#1e293b', height=44)
+        bottom.pack(fill='x', side='bottom')
+        bottom.pack_propagate(False)
+        self.pbar = ttk.Progressbar(bottom, mode='indeterminate', length=140)
+        self.pbar.pack(side='right', padx=18, pady=8)
+        self.status = tk.Label(bottom, text='状态：就绪', font=('Microsoft YaHei UI', 9),
+                               bg='#1e293b', fg='#94a3b8', anchor='w')
+        self.status.pack(side='left', padx=20)
+
+    # ---------- 日志 ----------
+    def _log(self, s):
+        self.log.configure(state='normal')
+        self.log.insert('end', s)
+        self.log.see('end')
+        self.log.configure(state='disabled')
+
+    def _poll(self):
+        try:
+            while True:
+                s = self.q.get_nowait()
+                self._log(s)
+        except queue.Empty:
+            pass
+        self.root.after(80, self._poll)
+
+    def _set_status(self, s):
+        self.status.configure(text='状态：' + s)
+
+    # ---------- 执行 ----------
+    def _run(self, names):
+        if self.busy:
+            messagebox.showinfo('提示', '正在执行任务，请等跑完再点。', parent=self.root)
+            return
+        self.busy = True
+        self._set_status('执行中…')
+        for b in self.btns:
+            b.configure(state='disabled')
+        self.pbar.start(12)
+        threading.Thread(target=self._worker, args=(names,), daemon=True).start()
+
+    def _worker(self, names):
+        old_out, old_err, old_argv = sys.stdout, sys.stderr, sys.argv
+        sys.stdout = sys.stderr = self.stream
+        ok = True
+        try:
+            total = len(names)
+            for i, name in enumerate(names, 1):
+                self.q.put('\n' + '=' * 58 + '\n')
+                self.q.put('[%d/%d] %s\n' % (i, total, DESC[name]))
+                self.q.put('=' * 58 + '\n')
+                sys.argv = [name]
+                code = SCRIPTS[name]
+                g = {'__name__': '__main__', '__file__': os.path.join(BASE, name),
+                     '__package__': None}
+                exec(compile(code, name, 'exec'), g)
+                self.q.put('\n[完成] ' + name + '\n')
+        except Exception as e:
+            ok = False
+            self.q.put('\n[错误] ' + repr(e) + '\n' + traceback.format_exc() + '\n')
+        finally:
+            sys.stdout, sys.stderr, sys.argv = old_out, old_err, old_argv
+            self.root.after(0, self._done, ok)
+
+    def _done(self, ok):
+        self.busy = False
+        self.pbar.stop()
+        for b in self.btns:
+            b.configure(state='normal')
+        if ok:
+            self._set_status('完成')
+            messagebox.showinfo('完成', '任务已完成！\n详细过程见运行日志。', parent=self.root)
+        else:
+            self._set_status('发生错误')
+            messagebox.showerror('错误', '执行出错，请查看运行日志中的红色报错。', parent=self.root)
+
+    # ---------- 工具 ----------
+    def _open_site(self):
+        try:
+            if sys.platform == 'win32':
+                os.startfile(SITE)
+            else:
+                os.system('xdg-open "%s"' % SITE)
+        except Exception as e:
+            messagebox.showerror('错误', str(e), parent=self.root)
+
+    def _set_token(self):
+        t = simpledialog.askstring('设置 GitHub Token',
+                                   '请输入 GitHub Personal Access Token\n（需勾选 repo 权限）：',
+                                   show='*', parent=self.root)
+        if not t:
+            return
+        with io.open(os.path.join(BASE, 'token.txt'), 'w', encoding='utf-8') as f:
+            f.write(t.strip())
+        self._log('\n[提示] Token 已保存到 token.txt\n')
+        messagebox.showinfo('完成', 'Token 已保存到本目录的 token.txt。', parent=self.root)
+
+    def _show_help(self):
+        messagebox.showinfo('使用说明', HELP, parent=self.root)
 
 
 def main():
-    print('Tulpa之家离线更新工具已启动。')
-    while True:
-        c = menu()
-        if c == '0':
-            print('再见。'); break
-        elif c == '1':
-            ok = True
-            for name in FLOW:
-                if not run(name):
-                    ok = False
-                    print('流程中断。可修复后从失败步骤继续。')
-                    break
-            if ok:
-                print('\n全部完成！线上约几分钟后生效。')
-        elif c == '2':
-            run('00-fetch.py')
-        elif c == '3':
-            for name in FLOW[1:5]:
-                if not run(name):
-                    print('生成中断。'); break
-            else:
-                print('\n本地站已生成到:', SITE)
-        elif c == '4':
-            run('05-push.py')
-        elif c == '5':
-            print('本地站点目录:', SITE)
-            try:
-                if sys.platform == 'win32':
-                    os.startfile(SITE)
-                else:
-                    os.system('xdg-open "%s"' % SITE)
-            except Exception as e:
-                print('无法自动打开:', e)
-        elif c == '6':
-            show_token(); set_token()
-        else:
-            print('无效选择，请重试。')
+    root = tk.Tk()
+    App(root)
+    root.mainloop()
 
 
 if __name__ == '__main__':

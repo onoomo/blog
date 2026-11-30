@@ -22,7 +22,7 @@ if errorlevel 1 (
 )
 
 echo [2/3] 打包中（约 1-3 分钟）...
-python -m PyInstaller --onefile --clean --name "Tulpa离线工具" "离线工具.py"
+python -m PyInstaller --onefile --windowed --clean --name "Tulpa离线工具" "离线工具.py"
 if errorlevel 1 (
   echo [错误] 打包失败。
   pause
