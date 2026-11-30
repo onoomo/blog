@@ -323,16 +323,43 @@ class App:
         body = tk.Frame(r, bg='#f4f6fb')
         body.pack(fill='both', expand=True, padx=20, pady=14)
 
-        # 左：操作面板
-        left = tk.Frame(body, bg='#ffffff', highlightbackground='#dbe3f0', highlightthickness=1)
-        left.pack(side='left', fill='y')
+        # 左：操作面板（Canvas + 滚动条，窗口缩小时内容仍可滚动访问）
+        left_outer = tk.Frame(body, bg='#ffffff', highlightbackground='#dbe3f0', highlightthickness=1)
+        left_outer.pack(side='left', fill='y')
+        canvas = tk.Canvas(left_outer, bg='#ffffff', bd=0, highlightthickness=0, width=280)
+        vbar = ttk.Scrollbar(left_outer, orient='vertical', command=canvas.yview)
+        canvas.configure(yscrollcommand=vbar.set)
+        vbar.pack(side='right', fill='y')
+        canvas.pack(side='left', fill='both', expand=True)
+        left = tk.Frame(canvas, bg='#ffffff')
+        self._left_canvas = canvas
+        self._left_win = canvas.create_window((0, 0), window=left, anchor='nw')
+        left.bind('<Configure>', lambda e: canvas.configure(scrollregion=canvas.bbox('all')))
+        canvas.bind('<Configure>', lambda e: canvas.itemconfig(self._left_win, width=e.width))
+        def _wheel(e):
+            canvas.yview_scroll(int(-1 * (e.delta / 120)), 'units')
+        canvas.bind_all('<MouseWheel>', _wheel)
+
         lhead = tk.Frame(left, bg='#f8fafc')
         lhead.pack(fill='x')
         tk.Label(lhead, text='  操作面板', font=('Microsoft YaHei UI', 11, 'bold'),
                  bg='#f8fafc', fg='#334155').pack(anchor='w', pady=9)
 
         lpad = tk.Frame(left, bg='#ffffff')
-        lpad.pack(fill='both', expand=True, padx=12, pady=(6, 12))
+        lpad.pack(fill='x', padx=12, pady=(6, 6))
+
+        # 当前站点信息卡（一眼看清在操作哪个站，不用打开弹窗）
+        info = tk.Frame(left, bg='#f1f5f9', highlightbackground='#dbe3f0', highlightthickness=1)
+        info.pack(fill='x', padx=12, pady=(0, 8))
+        self.info_name = tk.Label(info, text='', font=('Microsoft YaHei UI', 11, 'bold'),
+                                  bg='#f1f5f9', fg='#1e293b', anchor='w')
+        self.info_name.pack(anchor='w', padx=12, pady=(9, 2))
+        self.info_url = tk.Label(info, text='', font=('Consolas', 8),
+                                 bg='#f1f5f9', fg='#64748b', anchor='w')
+        self.info_url.pack(anchor='w', padx=12)
+        self.info_meta = tk.Label(info, text='', font=('Microsoft YaHei UI', 8),
+                                  bg='#f1f5f9', fg='#94a3b8', anchor='w')
+        self.info_meta.pack(anchor='w', padx=12, pady=(2, 9))
 
         # 站点配置按钮（点击弹窗，不再固定上方）
         site_btn = tk.Button(lpad, text='  站点配置', command=self._open_site_config,
@@ -370,14 +397,16 @@ class App:
                           activebackground=color, activeforeground='white', bd=0,
                           relief='flat', cursor='hand2', width=11,
                           font=('Microsoft YaHei UI', 10, 'bold'))
-            b.grid(row=i // 2, column=i % 2, padx=3, pady=4, sticky='ew', ipady=5)
+            # 最后一个按钮跨两列，避免单独落单
+            span = 2 if i == len(small) - 1 and i % 2 == 0 else 1
+            b.grid(row=i // 2, column=i % 2, columnspan=span, padx=3, pady=4, sticky='ew', ipady=5)
             self.btns.append(b)
         grid.columnconfigure(0, weight=1)
         grid.columnconfigure(1, weight=1)
 
         # 快速上手说明（常驻）
         tip = tk.Frame(left, bg='#f8fafc', highlightbackground='#e2e8f0', highlightthickness=1)
-        tip.pack(fill='x', padx=12, pady=(10, 12))
+        tip.pack(fill='x', padx=12, pady=(0, 12))
         tk.Label(tip, text='  快速上手', font=('Microsoft YaHei UI', 10, 'bold'),
                  bg='#f8fafc', fg='#4338ca').pack(anchor='w', pady=(7, 3))
         steps = [
@@ -427,6 +456,7 @@ class App:
         # 先建好隐藏的站点配置弹窗（控件常驻），再刷新
         self._build_site_dialog()
         self._refresh_sites()
+        self._set_status('就绪')
 
     # ---------- 站点配置弹窗 ----------
     def _build_site_dialog(self):
@@ -537,7 +567,8 @@ class App:
         self.root.after(80, self._poll)
 
     def _set_status(self, s):
-        self.status.configure(text='  状态：' + s)
+        sid = self.cfg.get('current', '')
+        self.status.configure(text='  状态：%s  ·  %s' % (s, sid))
 
     # ---------- 执行 ----------
     def _run(self, names):
@@ -627,12 +658,25 @@ class App:
         self._run(['00b-fetch-incremental.py'])
 
     # ---------- 站点管理 ----------
+    def _refresh_info(self):
+        """刷新主界面顶部的当前站点信息卡。"""
+        sid = self.cfg.get('current', '')
+        s = self.cfg['sites'].get(sid, {})
+        self.info_name.configure(text='  ' + s.get('name', sid))
+        url = s.get('url', '') or '未设置地址'
+        self.info_url.configure(text='  ' + url)
+        mode = 'tulpa 专用' if s.get('mode') == 'tulpa' else '通用站点'
+        pin = s.get('pinned_id', '0')
+        pin_txt = ('   ·  置顶 ID %s' % pin) if pin and str(pin) != '0' else ''
+        self.info_meta.configure(text='  标识 %s   ·  %s%s' % (sid, mode, pin_txt))
+
     def _refresh_sites(self):
         ids = list(self.cfg['sites'].keys())
         self.site_combo['values'] = ids
         if self.cfg['current'] in ids:
             self.site_var.set(self.cfg['current'])
         self._fill_inputs()
+        self._refresh_info()
 
     def _fill_inputs(self):
         sid = self.cfg['current']
@@ -664,6 +708,7 @@ class App:
         save_sites(self.cfg)
         apply_site_env(self.cfg)
         self._fill_inputs()
+        self._refresh_info()
         self._log('\n[站点] 已切换到：%s（%s）\n' % (self.cfg['current'],
                   self.cfg['sites'][self.cfg['current']].get('name', '')))
 
