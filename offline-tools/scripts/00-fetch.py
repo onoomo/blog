@@ -1,13 +1,15 @@
 # -*- coding: utf-8 -*-
-"""从 tulpa.cn 的 WordPress REST API 抓取文章/页面/分类/标签到 data/。"""
+"""从当前站点的 WordPress REST API 抓取文章/页面/分类/标签到 data/<站点>/。"""
 import os, json, requests
 
 ROOT = os.environ.get("TULPA_TOOL_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.path.join(ROOT, "data")
+SITE_ID = os.environ.get("TULPA_SITE_ID", "tulpa-offline").strip() or "tulpa-offline"
+DATA = os.path.join(ROOT, "data", SITE_ID)
 os.makedirs(DATA, exist_ok=True)
 
-API = "https://tulpa.cn/wp-json/wp/v2"
-SITE = "tulpa.cn"
+SITE_URL = os.environ.get("TULPA_SITE_URL", "https://tulpa.cn").strip().rstrip("/")
+API = SITE_URL + "/wp-json/wp/v2"
+SITE = SITE_URL.split("//")[-1].split("/")[0]
 
 ENDPOINTS = {
     "posts.json": ("posts", "_fields=id,date,modified,link,slug,title,content,excerpt,categories,tags,featured_media"),
@@ -40,7 +42,7 @@ def fetch_all(path, fields):
 
 
 if __name__ == "__main__":
-    print(f"来源站点: https://{SITE}", flush=True)
+    print(f"来源站点: {SITE_URL}", flush=True)
     for fname, (path, fields) in ENDPOINTS.items():
         try:
             data = fetch_all(path, fields)

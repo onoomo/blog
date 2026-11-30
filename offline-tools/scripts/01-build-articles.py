@@ -1,10 +1,35 @@
 # -*- coding: utf-8 -*-
 """运行前先按需修改本文件顶部 ROOT / OUT 配置。数据放在 ../data/，产出放在 ../site/。"""
 import os
-ROOT = os.environ.get("TULPA_TOOL_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.path.join(ROOT, "data")
-SITE = os.path.join(ROOT, "site")
-os.makedirs(SITE, exist_ok=True)
+# -*- coding: utf-8 -*-
+"""通用站点配置：由 GUI 通过环境变量注入，默认值保持 tulpa 站向后兼容。"""
+import os as _os
+from urllib.parse import urlparse as _urlparse
+SITE_ID = _os.environ.get("TULPA_SITE_ID", "tulpa-offline").strip() or "tulpa-offline"
+SITE_URL = _os.environ.get("TULPA_SITE_URL", "https://tulpa.cn").strip().rstrip("/")
+SITE_NAME = _os.environ.get("TULPA_SITE_NAME", "Tulpa之家").strip() or "离线站"
+SITE_MODE = _os.environ.get("TULPA_SITE_MODE", "tulpa").strip().lower()
+PINNED_ID = int(_os.environ.get("TULPA_PINNED_ID", "1872") or 0)
+PINNED_TITLE = _os.environ.get("TULPA_PINNED_TITLE", "t家使用指南【2025.5】")
+_host = _urlparse(SITE_URL).netloc.lower()
+SITE_HOSTS = (_host, "www." + _host) if not _host.startswith("www.") else (_host, _host[4:])
+
+
+def localize(s):
+    """把 tulpa 专属品牌/来源替换为当前站点的名称与地址。"""
+    s = s.replace("Tulpa之家(离线存档)", SITE_NAME + "(离线存档)")
+    s = s.replace("TULPA之家", SITE_NAME)
+    s = s.replace("Tulpa之家", SITE_NAME)
+    s = s.replace("t家使用指南【2025.5】", PINNED_TITLE)
+    s = s.replace("https://tulpa.cn", SITE_URL)
+    s = s.replace("www.tulpa.cn", _host)
+    s = s.replace("tulpa.cn", _host)
+    return s
+
+ROOT = _os.environ.get("TULPA_TOOL_DIR") or _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+DATA = _os.path.join(ROOT, "data", SITE_ID)
+SITE = _os.path.join(ROOT, "site", SITE_ID)
+_os.makedirs(SITE, exist_ok=True)
 
 # -*- coding: utf-8 -*-
 """把 tulpa.cn 的 96 篇 WordPress 文章生成完全离线的静态博客。"""
@@ -118,7 +143,7 @@ def clean_text(s):
 def resolve_local(url):
     """若 URL 对应本站文章，返回本地文件名。"""
     p = urllib.parse.urlparse(url)
-    if p.netloc and p.netloc.lower() not in ("tulpa.cn", "www.tulpa.cn"):
+    if p.netloc and p.netloc.lower() not in SITE_HOSTS:
         return None
     target = norm_path(url)
     post = post_by_path.get(target)
@@ -170,14 +195,14 @@ def transform_content(raw):
     for a in soup.find_all("a"):
         href = a.get("href", "")
         if href.startswith("http") or href.startswith("/"):
-            absolute = urllib.parse.urljoin("https://tulpa.cn/", href)
+            absolute = urllib.parse.urljoin(SITE_URL + "/", href)
             local = resolve_local(absolute)
             if local:
                 a["href"] = local
                 a["class"] = a.get("class", []) + ["local-link"]
             else:
                 u = urllib.parse.urlparse(absolute)
-                if u.netloc.lower() in ("tulpa.cn", "www.tulpa.cn"):
+                if u.netloc.lower() in SITE_HOSTS:
                     a["href"] = absolute
                     a["target"] = "_blank"
                     a["rel"] = "noopener"
@@ -297,7 +322,7 @@ for i, p in enumerate(posts_sorted):
                           cats=cat_html, tags=tags_html, toc=toc_html, content=content, prev=prev_html,
                           next=next_html, generated=now)
     with open(os.path.join(OUT, local_name[p["id"]]), "w", encoding="utf-8") as f:
-        f.write(out)
+        f.write(localize(out))
 
 # ---------- 站点独立页面（投稿须知、常见问答、使用目录等） ----------
 for pg in pages:
@@ -312,7 +337,7 @@ for pg in pages:
                           cats="站点页面", tags="", toc=toc_html, content=content,
                           prev="<span></span>", next="<span></span>", generated=now)
     with open(os.path.join(OUT, page_name[pg["id"]]), "w", encoding="utf-8") as f:
-        f.write(out)
+        f.write(localize(out))
 print("站点页面 HTML:", len(pages))
 
 # ---------- 首页索引 ----------
@@ -324,7 +349,7 @@ for p in posts_sorted:
     tnames = [tag_map.get(t, "") for t in p.get("tags", [])]
     items.append({"title": title, "desc": desc, "date": p["date"][:10], "year": p["date"][:4],
                   "cats": cnames, "tags": tnames, "file": local_name[p["id"]],
-                  "pinned": p["id"] == 1872})
+                  "pinned": PINNED_ID and p["id"] == PINNED_ID})
 
 pinned_html = ""
 for x in [i for i in items if i["pinned"]]:
@@ -378,11 +403,11 @@ render();
 index_html = INDEX_TPL.format(css=CSS, total=len(posts), generated=now, data=items_json,
                               pinned_html=pinned_html)
 with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
-    f.write(index_html)
+    f.write(localize(index_html))
 
 readme = """Tulpa之家 · 离线博客\n========================\n\n来源：https://tulpa.cn/\n文章数量：%d 篇（WordPress REST API 全量抓取）\n生成时间：%s\n\n使用方法：\n  1. 双击打开 index.html（目录页，支持搜索与分类筛选）\n  2. 点击文章标题即可本地阅读，无需联网\n  3. 图片存放在 assets/ 目录，请勿删除\n\n说明：\n  - 站内文章链接已改为本地相对链接\n  - 视频/嵌入内容因无法离线播放，已转换为可点击的原链接（需联网）\n  - 少数外部图片若下载失败会保留原始 URL（需联网）\n  - 全部页面为纯 HTML + 内联 CSS/JS，不依赖任何外部资源\n""" % (len(posts), now)
 with open(os.path.join(OUT, "使用说明.txt"), "w", encoding="utf-8") as f:
-    f.write(readme)
+    f.write(localize(readme))
 
 print("生成完成:", OUT)
 print("文章 HTML:", len(posts), "图片:", len(img_records))

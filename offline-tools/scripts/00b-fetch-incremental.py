@@ -9,11 +9,13 @@
 import os, json, requests
 
 ROOT = os.environ.get("TULPA_TOOL_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.path.join(ROOT, "data")
+SITE_ID = os.environ.get("TULPA_SITE_ID", "tulpa-offline").strip() or "tulpa-offline"
+DATA = os.path.join(ROOT, "data", SITE_ID)
 os.makedirs(DATA, exist_ok=True)
 POSTS = os.path.join(DATA, "posts.json")
 
-API = "https://tulpa.cn/wp-json/wp/v2/posts"
+SITE_URL = os.environ.get("TULPA_SITE_URL", "https://tulpa.cn").strip().rstrip("/")
+API = SITE_URL + "/wp-json/wp/v2/posts"
 FIELDS = "_fields=id,date,modified,link,slug,title,content,excerpt,categories,tags,featured_media"
 
 mode = os.environ.get("TULPA_FETCH_MODE", "latest").strip().lower()

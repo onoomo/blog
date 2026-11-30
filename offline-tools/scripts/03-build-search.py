@@ -1,10 +1,35 @@
 # -*- coding: utf-8 -*-
 """运行前先按需修改本文件顶部 ROOT / OUT 配置。数据放在 ../data/，产出放在 ../site/。"""
 import os
-ROOT = os.environ.get("TULPA_TOOL_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.path.join(ROOT, "data")
-SITE = os.path.join(ROOT, "site")
-os.makedirs(SITE, exist_ok=True)
+# -*- coding: utf-8 -*-
+"""通用站点配置：由 GUI 通过环境变量注入，默认值保持 tulpa 站向后兼容。"""
+import os as _os
+from urllib.parse import urlparse as _urlparse
+SITE_ID = _os.environ.get("TULPA_SITE_ID", "tulpa-offline").strip() or "tulpa-offline"
+SITE_URL = _os.environ.get("TULPA_SITE_URL", "https://tulpa.cn").strip().rstrip("/")
+SITE_NAME = _os.environ.get("TULPA_SITE_NAME", "Tulpa之家").strip() or "离线站"
+SITE_MODE = _os.environ.get("TULPA_SITE_MODE", "tulpa").strip().lower()
+PINNED_ID = int(_os.environ.get("TULPA_PINNED_ID", "1872") or 0)
+PINNED_TITLE = _os.environ.get("TULPA_PINNED_TITLE", "t家使用指南【2025.5】")
+_host = _urlparse(SITE_URL).netloc.lower()
+SITE_HOSTS = (_host, "www." + _host) if not _host.startswith("www.") else (_host, _host[4:])
+
+
+def localize(s):
+    """把 tulpa 专属品牌/来源替换为当前站点的名称与地址。"""
+    s = s.replace("Tulpa之家(离线存档)", SITE_NAME + "(离线存档)")
+    s = s.replace("TULPA之家", SITE_NAME)
+    s = s.replace("Tulpa之家", SITE_NAME)
+    s = s.replace("t家使用指南【2025.5】", PINNED_TITLE)
+    s = s.replace("https://tulpa.cn", SITE_URL)
+    s = s.replace("www.tulpa.cn", _host)
+    s = s.replace("tulpa.cn", _host)
+    return s
+
+ROOT = _os.environ.get("TULPA_TOOL_DIR") or _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+DATA = _os.path.join(ROOT, "data", SITE_ID)
+SITE = _os.path.join(ROOT, "site", SITE_ID)
+_os.makedirs(SITE, exist_ok=True)
 
 # -*- coding: utf-8 -*-
 """从离线文章 HTML 提取正文，生成 search-data.js 供全文检索。"""
@@ -39,7 +64,7 @@ for p in posts:
         txt = BeautifulSoup(p["content"]["rendered"], "html.parser").get_text(" ", strip=True)
         text_nodes = [s for s in txt.split("\n") if s.strip()]
     full = "\n".join(text_nodes)
-    title = re.sub(r"\s*[–-]\s*Tulpa之家\s*$", "", BeautifulSoup(p["title"]["rendered"], "html.parser").get_text(" ", strip=True)).strip()
+    title = re.sub(r"\s*[–-]\s*" + re.escape(SITE_NAME) + r"\s*$", "", BeautifulSoup(p["title"]["rendered"], "html.parser").get_text(" ", strip=True)).strip()
     y, m, d = p["date"][:10].split("-")
     date_cn = "%s-%d-%d" % (y, int(m), int(d))
     records.append({

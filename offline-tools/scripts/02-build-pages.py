@@ -1,10 +1,35 @@
 # -*- coding: utf-8 -*-
 """运行前先按需修改本文件顶部 ROOT / OUT 配置。数据放在 ../data/，产出放在 ../site/。"""
 import os
-ROOT = os.environ.get("TULPA_TOOL_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.path.join(ROOT, "data")
-SITE = os.path.join(ROOT, "site")
-os.makedirs(SITE, exist_ok=True)
+# -*- coding: utf-8 -*-
+"""通用站点配置：由 GUI 通过环境变量注入，默认值保持 tulpa 站向后兼容。"""
+import os as _os
+from urllib.parse import urlparse as _urlparse
+SITE_ID = _os.environ.get("TULPA_SITE_ID", "tulpa-offline").strip() or "tulpa-offline"
+SITE_URL = _os.environ.get("TULPA_SITE_URL", "https://tulpa.cn").strip().rstrip("/")
+SITE_NAME = _os.environ.get("TULPA_SITE_NAME", "Tulpa之家").strip() or "离线站"
+SITE_MODE = _os.environ.get("TULPA_SITE_MODE", "tulpa").strip().lower()
+PINNED_ID = int(_os.environ.get("TULPA_PINNED_ID", "1872") or 0)
+PINNED_TITLE = _os.environ.get("TULPA_PINNED_TITLE", "t家使用指南【2025.5】")
+_host = _urlparse(SITE_URL).netloc.lower()
+SITE_HOSTS = (_host, "www." + _host) if not _host.startswith("www.") else (_host, _host[4:])
+
+
+def localize(s):
+    """把 tulpa 专属品牌/来源替换为当前站点的名称与地址。"""
+    s = s.replace("Tulpa之家(离线存档)", SITE_NAME + "(离线存档)")
+    s = s.replace("TULPA之家", SITE_NAME)
+    s = s.replace("Tulpa之家", SITE_NAME)
+    s = s.replace("t家使用指南【2025.5】", PINNED_TITLE)
+    s = s.replace("https://tulpa.cn", SITE_URL)
+    s = s.replace("www.tulpa.cn", _host)
+    s = s.replace("tulpa.cn", _host)
+    return s
+
+ROOT = _os.environ.get("TULPA_TOOL_DIR") or _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+DATA = _os.path.join(ROOT, "data", SITE_ID)
+SITE = _os.path.join(ROOT, "site", SITE_ID)
+_os.makedirs(SITE, exist_ok=True)
 
 # -*- coding: utf-8 -*-
 """按 tulpa.cn 原站手机版首页版式生成离线博客 index.html。"""
@@ -30,7 +55,7 @@ def date_cn(iso):
 
 def title_of(p):
     t = clean(p["title"]["rendered"])
-    return re.sub(r"\s*[–-]\s*Tulpa之家\s*$", "", t).strip()
+    return re.sub(r"\s*[–-]\s*" + re.escape(SITE_NAME) + r"\s*$", "", t).strip()
 
 
 for p in posts:
@@ -40,8 +65,8 @@ for p in posts:
     p["_date"] = date_cn(p["date"])
 
 posts_sorted = sorted(posts, key=lambda p: p["date"], reverse=True)
-pinned = [p for p in posts_sorted if p["id"] == 1872]
-hqta = [p for p in posts_sorted if "H问T答" in p["_title"] and p["id"] != 1872]
+pinned = [p for p in posts_sorted if PINNED_ID and p["id"] == PINNED_ID]
+hqta = [p for p in posts_sorted if SITE_MODE == "tulpa" and "H问T答" in p["_title"] and p["id"] != PINNED_ID]
 main_list = [p for p in posts_sorted if p not in pinned and p not in hqta]
 
 
@@ -49,7 +74,7 @@ def row(p, pinned_style=False):
     cls = "post-row pinned" if pinned_style else "post-row"
     title = html.escape(p["_title"])
     if pinned_style:
-        title = "t家使用指南【2025.5】"
+        title = PINNED_TITLE if PINNED_TITLE else title
     cats_text = " ".join(p["_cats"])
     return ('<div class="%s" data-search="%s"><a href="%s">%s</a>'
             '<span class="date">（%s）</span></div>'
@@ -65,6 +90,9 @@ CAT_FILE = {"Tulpa 教程": "guide.html", "入门 / 普及类": "cat-intro.html"
             "不知道看哪个就请点这里": "cat-web-guide.html", "归档": "cat-archived.html",
             "杂谈": "cat-zatan.html", "论文文献": "cat-thesis.html"}
 cat_count = {c["name"]: c.get("count", 0) for c in cats}
+if SITE_MODE != "tulpa":
+    cat_order = [c["name"] for c in cats]
+    CAT_FILE = {c["name"]: "cat-%d.html" % c["id"] for c in cats}
 cat_items = "".join('<li><a href="%s">%s</a> <span class="cnt">(%d)</span></li>'
                     % (CAT_FILE[c], html.escape(c), cat_count.get(c, 0)) for c in cat_order if c in cat_count)
 
@@ -248,11 +276,17 @@ document.querySelectorAll('[data-cat]').forEach(a => a.addEventListener('click',
 </script>
 </body></html>"""
 
+if SITE_MODE != "tulpa":
+    page = re.sub(r'<div class="card pad" id="intro">.*?</div>\s*<hr class="sep">\s*<div class="card pad" id="notice">.*?</div>\s*<hr class="sep">\s*', '', page, count=1, flags=re.S)
+    page = re.sub(r'<div class="card pad" id="hqta">.*?</div>\s*<hr class="sep">\s*', '', page, count=1, flags=re.S)
+    page = re.sub(r'<div class="card pad" id="about">.*?</div>\s*', '', page, count=1, flags=re.S)
+    page = page.replace('<a href="guide.html">教程</a><a href="deploy-help.html">恢复网站说明</a>', '')
+
 page = page.format(css=CSS, pinned="".join(row(p, True) for p in pinned),
                    main="".join(row(p) for p in main_list),
                    hqta="".join(row(p) for p in hqta),
                    cat_items=cat_items, page_items=page_items, total=len(posts))
-open(OUT, "w", encoding="utf-8").write(page)
+open(OUT, "w", encoding="utf-8").write(localize(page))
 print("生成:", OUT)
 print("置顶/主列表/H问T答:", len(pinned), len(main_list), len(hqta), "总计:", len(posts))
 
@@ -271,6 +305,8 @@ CAT_PAGES = [
     ("cat-zatan.html", "杂谈", {18}, ""),
     ("cat-thesis.html", "论文文献", {35}, ""),
 ]
+if SITE_MODE != "tulpa":
+    CAT_PAGES = [("cat-%d.html" % c["id"], c["name"], {c["id"]}, "") for c in cats]
 
 CAT_NAV = "".join('<a href="%s">%s</a>' % (f, n) for f, n, _, _ in CAT_PAGES)
 
@@ -344,7 +380,7 @@ for fname, title, ids, note_text in CAT_PAGES:
                           note=('<div class="note">' + note_text + '</div>') if note_text else '',
                           data=json.dumps(cdata, ensure_ascii=False))
     out = os.path.join(OUTDIR, fname)
-    open(out, "w", encoding="utf-8").write(page_html)
+    open(out, "w", encoding="utf-8").write(localize(page_html))
     print("生成:", fname, "文章:", len(sel))
 
 # ---------- 私有→公有恢复网站说明页 ----------
@@ -399,7 +435,7 @@ git push origin main</pre>
 </body></html>"""
 
 help_path = os.path.join(os.path.dirname(OUT), "deploy-help.html")
-open(help_path, "w", encoding="utf-8").write(HELP_TPL.format(css=CSS, extra=HELP_CSS))
+open(help_path, "w", encoding="utf-8").write(localize(HELP_TPL.format(css=CSS, extra=HELP_CSS)))
 print("生成:", help_path)
 
 # ---------- 搜索结果页（仿原站 /?s=关键词） ----------
@@ -534,7 +570,7 @@ document.getElementById('q2').addEventListener('keydown',e=>{{if(e.key==='Enter'
 cat_file_map = {name: CAT_FILE[name] for name in CAT_FILE}
 search_path = os.path.join(os.path.dirname(OUT), "search.html")
 open(search_path, "w", encoding="utf-8").write(
-    SEARCH_TPL.format(css=CSS, extra=SEARCH_CSS, cat_items=cat_items,
-                      cats=json.dumps(cat_file_map, ensure_ascii=False)))
+    localize(SEARCH_TPL.format(css=CSS, extra=SEARCH_CSS, cat_items=cat_items,
+                      cats=json.dumps(cat_file_map, ensure_ascii=False))))
 print("生成: search.html（全文检索版）")
 
