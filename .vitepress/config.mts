@@ -17,7 +17,7 @@ export default defineConfig({
     nav: [
       { text: '首页', link: '/' },
       { text: '归档', link: '/posts/' },
-      { text: '心屿手记', link: '/xinyu/' },
+      { text: '心屿手记', link: '/posts/xinyu/' },
       { text: '关于', link: '/about' }
     ],
 
@@ -36,45 +36,45 @@ export default defineConfig({
         text: '心屿手记 · 内容存档',
         collapsed: true,
         items: [
-          { text: '分区首页', link: '/xinyu/' },
+          { text: '分区首页', link: '/posts/xinyu/' },
           {
             text: '从零开始（17 章指南）',
             collapsed: true,
             items: [
-              { text: '从零开始 · 导读', link: '/xinyu/guide/' },
+              { text: '从零开始 · 导读', link: '/posts/xinyu/guide/' },
               {
                 text: '开始之前',
                 collapsed: true,
                 items: [
-                  { text: '做出决定：这不是一场游戏', link: '/xinyu/guide/01-做出决定-这不是一场游戏' },
-                  { text: '创造前的准备清单', link: '/xinyu/guide/02-创造前的准备清单' },
-                  { text: '认识 Tulpa：定义、原理与边界', link: '/xinyu/guide/03-认识-Tulpa-定义-原理与边界' },
-                  { text: '记录、节奏与里程碑', link: '/xinyu/guide/04-记录-节奏与里程碑' },
+                  { text: '做出决定：这不是一场游戏', link: '/posts/xinyu/guide/01-做出决定-这不是一场游戏' },
+                  { text: '创造前的准备清单', link: '/posts/xinyu/guide/02-创造前的准备清单' },
+                  { text: '认识 Tulpa：定义、原理与边界', link: '/posts/xinyu/guide/03-认识-Tulpa-定义-原理与边界' },
+                  { text: '记录、节奏与里程碑', link: '/posts/xinyu/guide/04-记录-节奏与里程碑' },
                 ]
               },
               {
                 text: '从零创造',
                 collapsed: true,
                 items: [
-                  { text: '第 1 步：人格设定', link: '/xinyu/guide/05-第-1-步-人格设定' },
-                  { text: '第 2 步：叙述与被动塑造', link: '/xinyu/guide/06-第-2-步-叙述与被动塑造' },
-                  { text: '第 3 步：形象描绘', link: '/xinyu/guide/07-第-3-步-形象描绘' },
-                  { text: '第 4 步：幻境与静心', link: '/xinyu/guide/08-第-4-步-幻境与静心' },
-                  { text: '第 5 步：成声与对话', link: '/xinyu/guide/09-第-5-步-成声与对话' },
-                  { text: '第 6 步：独立性与偏离', link: '/xinyu/guide/10-第-6-步-独立性与偏离' },
-                  { text: '把相处放进日常', link: '/xinyu/guide/11-把相处放进日常' },
+                  { text: '第 1 步：人格设定', link: '/posts/xinyu/guide/05-第-1-步-人格设定' },
+                  { text: '第 2 步：叙述与被动塑造', link: '/posts/xinyu/guide/06-第-2-步-叙述与被动塑造' },
+                  { text: '第 3 步：形象描绘', link: '/posts/xinyu/guide/07-第-3-步-形象描绘' },
+                  { text: '第 4 步：幻境与静心', link: '/posts/xinyu/guide/08-第-4-步-幻境与静心' },
+                  { text: '第 5 步：成声与对话', link: '/posts/xinyu/guide/09-第-5-步-成声与对话' },
+                  { text: '第 6 步：独立性与偏离', link: '/posts/xinyu/guide/10-第-6-步-独立性与偏离' },
+                  { text: '把相处放进日常', link: '/posts/xinyu/guide/11-把相处放进日常' },
                 ]
               },
               {
                 text: '进阶与安全',
                 collapsed: true,
                 items: [
-                  { text: '投影：五感训练', link: '/xinyu/guide/12-投影-五感训练' },
-                  { text: '附体：协商与信任', link: '/xinyu/guide/13-附体-协商与信任' },
-                  { text: '交换：完整的前台转移', link: '/xinyu/guide/14-交换-完整的前台转移' },
-                  { text: '平衡现实生活', link: '/xinyu/guide/15-平衡现实生活' },
-                  { text: '风险信号、接地与求助', link: '/xinyu/guide/16-风险信号-接地与求助' },
-                  { text: '常见问题与长期维护', link: '/xinyu/guide/17-常见问题与长期维护' },
+                  { text: '投影：五感训练', link: '/posts/xinyu/guide/12-投影-五感训练' },
+                  { text: '附体：协商与信任', link: '/posts/xinyu/guide/13-附体-协商与信任' },
+                  { text: '交换：完整的前台转移', link: '/posts/xinyu/guide/14-交换-完整的前台转移' },
+                  { text: '平衡现实生活', link: '/posts/xinyu/guide/15-平衡现实生活' },
+                  { text: '风险信号、接地与求助', link: '/posts/xinyu/guide/16-风险信号-接地与求助' },
+                  { text: '常见问题与长期维护', link: '/posts/xinyu/guide/17-常见问题与长期维护' },
                 ]
               },
             ]
@@ -83,28 +83,28 @@ export default defineConfig({
             text: '了解 · 文章（13 篇）',
             collapsed: true,
             items: [
-              { text: '文章 · 导读', link: '/xinyu/articles/' },
-              { text: '主动与被动：把相处放进日常', link: '/xinyu/articles/active-passive' },
-              { text: '平衡现实生活：别让幻境替你去生活', link: '/xinyu/articles/balance-life' },
-              { text: '偏离：当 TA 不再完全符合你的设定', link: '/xinyu/articles/deviation' },
-              { text: '写下第一篇手记', link: '/xinyu/articles/first-journal' },
-              { text: '第一次相处，从五分钟开始', link: '/xinyu/articles/first-session' },
-              { text: '投射与切换：进阶练习的边界', link: '/xinyu/articles/imposition-switching' },
-              { text: 'Tulpa、DID 与“幻听”不是一回事', link: '/xinyu/articles/misconceptions' },
-              { text: '附体与交换：信任之前，先约定安全', link: '/xinyu/articles/possession-safety' },
-              { text: 'T 语：听得见之前，先学会感受', link: '/xinyu/articles/tulpish' },
-              { text: '成声需要时间：如何面对“听不见”', link: '/xinyu/articles/vocality' },
-              { text: 'Tulpa 是什么？先放下“真假”的问题', link: '/xinyu/articles/what-is-tulpa' },
-              { text: '坚持不下去的时候', link: '/xinyu/articles/when-hard' },
-              { text: '幻境不是逃避：给关系一个可以回去的地方', link: '/xinyu/articles/wonderland' },
+              { text: '文章 · 导读', link: '/posts/xinyu/articles/' },
+              { text: '主动与被动：把相处放进日常', link: '/posts/xinyu/articles/active-passive' },
+              { text: '平衡现实生活：别让幻境替你去生活', link: '/posts/xinyu/articles/balance-life' },
+              { text: '偏离：当 TA 不再完全符合你的设定', link: '/posts/xinyu/articles/deviation' },
+              { text: '写下第一篇手记', link: '/posts/xinyu/articles/first-journal' },
+              { text: '第一次相处，从五分钟开始', link: '/posts/xinyu/articles/first-session' },
+              { text: '投射与切换：进阶练习的边界', link: '/posts/xinyu/articles/imposition-switching' },
+              { text: 'Tulpa、DID 与“幻听”不是一回事', link: '/posts/xinyu/articles/misconceptions' },
+              { text: '附体与交换：信任之前，先约定安全', link: '/posts/xinyu/articles/possession-safety' },
+              { text: 'T 语：听得见之前，先学会感受', link: '/posts/xinyu/articles/tulpish' },
+              { text: '成声需要时间：如何面对“听不见”', link: '/posts/xinyu/articles/vocality' },
+              { text: 'Tulpa 是什么？先放下“真假”的问题', link: '/posts/xinyu/articles/what-is-tulpa' },
+              { text: '坚持不下去的时候', link: '/posts/xinyu/articles/when-hard' },
+              { text: '幻境不是逃避：给关系一个可以回去的地方', link: '/posts/xinyu/articles/wonderland' },
             ]
           },
           {
             text: '了解 · 概念（24 条）',
             collapsed: true,
             items: [
-              { text: '概念 · 导读', link: '/xinyu/concepts/' },
-              { text: '全部词条（单页）', link: '/xinyu/concepts/all' },
+              { text: '概念 · 导读', link: '/posts/xinyu/concepts/' },
+              { text: '全部词条（单页）', link: '/posts/xinyu/concepts/all' },
             ]
           },
         ]
