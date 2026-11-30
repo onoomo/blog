@@ -115,26 +115,26 @@ export default defineConfig({
         collapsed: true,
         items: [
           { text: '分区首页', link: '/posts/tulpa-offline/' },
-          { text: '进入完整离线站', link: '/tulpa-offline/index.html' },
-          { text: '全文检索', link: '/tulpa-offline/search.html' },
+          { text: '进入完整离线站', link: '/tulpa-offline/index.html', target: '_blank' },
+          { text: '全文检索', link: '/tulpa-offline/search.html', target: '_blank' },
           {
             text: '分类（11）',
             collapsed: true,
             items: [
-                  { text: 'Tulpa 教程（42）', link: '/tulpa-offline/guide.html' },
-                  { text: '入门 / 普及类（31）', link: '/tulpa-offline/cat-intro.html' },
-                  { text: '杂谈（23）', link: '/tulpa-offline/cat-zatan.html' },
-                  { text: '附体 / 交换类（12）', link: '/tulpa-offline/cat-possession.html' },
-                  { text: '其他教程（11）', link: '/tulpa-offline/cat-others.html' },
-                  { text: '叙述 / 对话类（9）', link: '/tulpa-offline/cat-narration.html' },
-                  { text: '描绘 / 投影类（9）', link: '/tulpa-offline/cat-visualization.html' },
-                  { text: 'Tulpa 花名册（3）', link: '/tulpa-offline/cat-tupper.html' },
-                  { text: '不知道看哪个就请点这里（3）', link: '/tulpa-offline/cat-web-guide.html' },
-                  { text: '论文文献（3）', link: '/tulpa-offline/cat-thesis.html' },
-                  { text: '归档（1）', link: '/tulpa-offline/cat-archived.html' },
+                  { text: 'Tulpa 教程（42）', link: '/tulpa-offline/guide.html', target: '_blank' },
+                  { text: '入门 / 普及类（31）', link: '/tulpa-offline/cat-intro.html', target: '_blank' },
+                  { text: '杂谈（23）', link: '/tulpa-offline/cat-zatan.html', target: '_blank' },
+                  { text: '附体 / 交换类（12）', link: '/tulpa-offline/cat-possession.html', target: '_blank' },
+                  { text: '其他教程（11）', link: '/tulpa-offline/cat-others.html', target: '_blank' },
+                  { text: '叙述 / 对话类（9）', link: '/tulpa-offline/cat-narration.html', target: '_blank' },
+                  { text: '描绘 / 投影类（9）', link: '/tulpa-offline/cat-visualization.html', target: '_blank' },
+                  { text: 'Tulpa 花名册（3）', link: '/tulpa-offline/cat-tupper.html', target: '_blank' },
+                  { text: '不知道看哪个就请点这里（3）', link: '/tulpa-offline/cat-web-guide.html', target: '_blank' },
+                  { text: '论文文献（3）', link: '/tulpa-offline/cat-thesis.html', target: '_blank' },
+                  { text: '归档（1）', link: '/tulpa-offline/cat-archived.html', target: '_blank' },
             ]
           },
-          { text: '恢复网站说明', link: '/tulpa-offline/deploy-help.html' }
+          { text: '恢复网站说明', link: '/tulpa-offline/deploy-help.html', target: '_blank' }
         ]
       }
     ],
