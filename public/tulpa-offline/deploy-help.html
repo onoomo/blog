@@ -56,7 +56,67 @@ code{background:#f3f3f3;padding:1px 5px;border-radius:3px;font-size:14px}
 .steps{counter-reset:s;padding-left:0;list-style:none}
 .steps li{position:relative;padding:10px 0 10px 40px;border-bottom:1px solid #eee}
 .steps li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:10px;width:26px;height:26px;background:#1e88c8;color:#fff;border-radius:50%;text-align:center;line-height:26px;font-size:14px}
-</style></head><body>
+
+
+/* === 明暗切换：暗色主题 === */
+html.dark, html.dark body{background:#16181d!important;color:#d8dae0!important}
+html.dark :root{--bg:#16181d;--fg:#d8dae0;--muted:#9aa0ac;--line:#33363f;--accent:#e0a878;--accent-soft:#3a2f26;--card:#1e2128!important}
+/* 变量体系页面（文章页） */
+html.dark body{background:var(--bg)!important;color:var(--fg)!important}
+html.dark .article,html.dark .card,html.dark header.top,html.dark .widget,html.dark .toc,html.dark blockquote,html.dark pre,html.dark .tools a{background:#1e2128!important;color:var(--fg)!important;border-color:#33363f!important}
+html.dark .toc,html.dark blockquote,html.dark pre{background:#24272e!important}
+html.dark h1,html.dark h2,html.dark h3,html.dark h4,html.dark .content h2,html.dark .content h3{color:#e8eaf0!important}
+html.dark a,html.dark .brand,html.dark .post-row.pinned a{color:#7cb8e8!important}
+html.dark .meta,html.dark .date,html.dark .cnt,html.dark .hint,html.dark .ts-count,html.dark .brand small,html.dark .tools{color:#9aa0ac!important}
+html.dark .tag{background:#3a2f26!important;color:#e0a878!important}
+html.dark th,html.dark td{border-color:#33363f!important}
+html.dark .sep{background:#33363f!important}
+html.dark input,html.dark .search input,html.dark .topsearch input{background:#24272e!important;color:#e8eaf0!important;border-color:#444!important}
+html.dark .search button,html.dark .topsearch button{background:#2b7fb8!important;color:#fff!important}
+/* 硬编码站点页（首页/分类/搜索页） */
+html.dark header,html.dark #nav,html.dark .topsearch{background:#1e2128!important;border-color:#33363f!important}
+html.dark #nav a{color:#d8dae0!important}
+html.dark #nav a:hover{background:#2b2f38!important}
+html.dark .icon{background:#2b2f38!important;color:#d8dae0!important}
+html.dark .icon:hover{background:#363b46!important}
+html.dark .card,html.dark .widget,html.dark .widget h2{background:#1e2128!important;border-color:#33363f!important}
+html.dark .widget h2{background:#24272e!important}
+html.dark .widget li{border-color:#33363f!important}
+html.dark .post-row a,html.dark h2,html.dark h3{color:#d8dae0!important}
+html.dark .post-row.pinned a,html.dark .blue{color:#7cb8e8!important}
+html.dark .red{color:#e88a8a!important}
+html.dark .date,html.dark .cnt{color:#9aa0ac!important}
+/* 悬浮切换按钮 */
+#themeToggle{position:fixed;right:16px;bottom:18px;z-index:9999;width:46px;height:46px;border-radius:50%;border:1px solid #ddd;background:#fff;color:#333;font-size:21px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;line-height:1}
+html.dark #themeToggle{background:#2b2f38;color:#ffd479;border-color:#444;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+#themeToggle:hover{transform:scale(1.06)}
+@media(max-width:600px){#themeToggle{right:12px;bottom:12px;width:42px;height:42px;font-size:19px}}
+
+</style>
+
+<script>
+(function(){
+  var KEY='vitepress-theme-appearance';
+  var saved=localStorage.getItem(KEY);
+  var dark = saved ? saved==='dark' : false;
+  if(dark) document.documentElement.classList.add('dark');
+  function apply(d){
+    document.documentElement.classList.toggle('dark',d);
+    localStorage.setItem(KEY, d?'dark':'light');
+    var b=document.getElementById('themeToggle');
+    if(b) b.textContent = d?'\u2600':'\uD83C\uDF19';
+  }
+  window.__tulpaApplyTheme=apply;
+  document.addEventListener('DOMContentLoaded',function(){
+    var b=document.getElementById('themeToggle');
+    if(b) b.textContent = document.documentElement.classList.contains('dark')?'\u2600':'\uD83C\uDF19';
+  });
+})();
+</script>
+</head><body>
+<button id="themeToggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">🌙</button>
+
+
 <header><div class="brand">Tulpa之家(离线存档)</div><div class="icons"><button class="icon" id="menu" aria-label="目录">☰</button><a class="icon" href="index.html" aria-label="首页">⌂</a></div>
 <nav id="nav"><a href="index.html">返回首页</a><a href="guide.html">教程</a><a href="deploy-help.html">恢复网站说明</a></nav></header>
 <script>document.getElementById('menu').onclick=()=>document.getElementById('nav').style.display=(document.getElementById('nav').style.display==='block'?'none':'block');</script>
@@ -90,4 +150,4 @@ git push origin main</pre>
 <p class="small">完整 Markdown 版见仓库中的 <code>私有转公有后如何恢复网站.md</code>。<br>
 参考：<a href="https://docs.github.com/zh/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility" target="_blank" rel="noopener">GitHub：设置仓库可见性</a> · <a href="https://docs.github.com/articles/unpublishing-a-project-pages-site/" target="_blank" rel="noopener">GitHub：取消发布与重新启用站点</a></p>
 </div></div>
-</body></html>
+<script>document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('themeToggle');if(b)b.onclick=function(){window.__tulpaApplyTheme(!document.documentElement.classList.contains('dark'));};});</script></body></html>

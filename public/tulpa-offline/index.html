@@ -45,7 +45,67 @@ p{margin:12px 0}
 .red{color:#c62828}
 .blue{color:#1d87c4}
 @media(max-width:600px){.pad{padding:18px 18px}h2{font-size:22px}.brand{font-size:22px}.post-row a{font-size:15px}.post-row.pinned a{font-size:19px}}
-</style></head><body>
+
+
+/* === 明暗切换：暗色主题 === */
+html.dark, html.dark body{background:#16181d!important;color:#d8dae0!important}
+html.dark :root{--bg:#16181d;--fg:#d8dae0;--muted:#9aa0ac;--line:#33363f;--accent:#e0a878;--accent-soft:#3a2f26;--card:#1e2128!important}
+/* 变量体系页面（文章页） */
+html.dark body{background:var(--bg)!important;color:var(--fg)!important}
+html.dark .article,html.dark .card,html.dark header.top,html.dark .widget,html.dark .toc,html.dark blockquote,html.dark pre,html.dark .tools a{background:#1e2128!important;color:var(--fg)!important;border-color:#33363f!important}
+html.dark .toc,html.dark blockquote,html.dark pre{background:#24272e!important}
+html.dark h1,html.dark h2,html.dark h3,html.dark h4,html.dark .content h2,html.dark .content h3{color:#e8eaf0!important}
+html.dark a,html.dark .brand,html.dark .post-row.pinned a{color:#7cb8e8!important}
+html.dark .meta,html.dark .date,html.dark .cnt,html.dark .hint,html.dark .ts-count,html.dark .brand small,html.dark .tools{color:#9aa0ac!important}
+html.dark .tag{background:#3a2f26!important;color:#e0a878!important}
+html.dark th,html.dark td{border-color:#33363f!important}
+html.dark .sep{background:#33363f!important}
+html.dark input,html.dark .search input,html.dark .topsearch input{background:#24272e!important;color:#e8eaf0!important;border-color:#444!important}
+html.dark .search button,html.dark .topsearch button{background:#2b7fb8!important;color:#fff!important}
+/* 硬编码站点页（首页/分类/搜索页） */
+html.dark header,html.dark #nav,html.dark .topsearch{background:#1e2128!important;border-color:#33363f!important}
+html.dark #nav a{color:#d8dae0!important}
+html.dark #nav a:hover{background:#2b2f38!important}
+html.dark .icon{background:#2b2f38!important;color:#d8dae0!important}
+html.dark .icon:hover{background:#363b46!important}
+html.dark .card,html.dark .widget,html.dark .widget h2{background:#1e2128!important;border-color:#33363f!important}
+html.dark .widget h2{background:#24272e!important}
+html.dark .widget li{border-color:#33363f!important}
+html.dark .post-row a,html.dark h2,html.dark h3{color:#d8dae0!important}
+html.dark .post-row.pinned a,html.dark .blue{color:#7cb8e8!important}
+html.dark .red{color:#e88a8a!important}
+html.dark .date,html.dark .cnt{color:#9aa0ac!important}
+/* 悬浮切换按钮 */
+#themeToggle{position:fixed;right:16px;bottom:18px;z-index:9999;width:46px;height:46px;border-radius:50%;border:1px solid #ddd;background:#fff;color:#333;font-size:21px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;line-height:1}
+html.dark #themeToggle{background:#2b2f38;color:#ffd479;border-color:#444;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+#themeToggle:hover{transform:scale(1.06)}
+@media(max-width:600px){#themeToggle{right:12px;bottom:12px;width:42px;height:42px;font-size:19px}}
+
+</style>
+
+<script>
+(function(){
+  var KEY='vitepress-theme-appearance';
+  var saved=localStorage.getItem(KEY);
+  var dark = saved ? saved==='dark' : false;
+  if(dark) document.documentElement.classList.add('dark');
+  function apply(d){
+    document.documentElement.classList.toggle('dark',d);
+    localStorage.setItem(KEY, d?'dark':'light');
+    var b=document.getElementById('themeToggle');
+    if(b) b.textContent = d?'\u2600':'\uD83C\uDF19';
+  }
+  window.__tulpaApplyTheme=apply;
+  document.addEventListener('DOMContentLoaded',function(){
+    var b=document.getElementById('themeToggle');
+    if(b) b.textContent = document.documentElement.classList.contains('dark')?'\u2600':'\uD83C\uDF19';
+  });
+})();
+</script>
+</head><body>
+<button id="themeToggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">🌙</button>
+
+
 <header><div class="brand">Tulpa之家(离线存档)</div><div class="icons"><button class="icon" id="menu" aria-label="目录">☰</button><button class="icon" id="searchIcon" aria-label="搜索">🔍</button></div>
 <nav id="nav"><a href="guide.html">教程</a><a href="deploy-help.html">恢复网站说明</a><a href="#cats">分类</a></nav></header>
 <div id="topsearch" class="topsearch"><form id="topform"><span class="tsico">🔍</span><input id="tsq" type="search" placeholder="搜索文章…" autocomplete="off"><button type="submit">搜索</button></form></div>
@@ -169,4 +229,4 @@ document.querySelectorAll('[data-cat]').forEach(a => a.addEventListener('click',
   document.getElementById('latest').scrollIntoView({behavior:'smooth'});
 }));
 </script>
-</body></html>
+<script>document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('themeToggle');if(b)b.onclick=function(){window.__tulpaApplyTheme(!document.documentElement.classList.contains('dark'));};});</script></body></html>

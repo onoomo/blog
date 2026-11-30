@@ -59,7 +59,67 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;paddin
 .pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
 .count{color:var(--muted);font-size:13px;margin:4px 0 10px}
 @media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
-</style></head><body>
+
+
+/* === 明暗切换：暗色主题 === */
+html.dark, html.dark body{background:#16181d!important;color:#d8dae0!important}
+html.dark :root{--bg:#16181d;--fg:#d8dae0;--muted:#9aa0ac;--line:#33363f;--accent:#e0a878;--accent-soft:#3a2f26;--card:#1e2128!important}
+/* 变量体系页面（文章页） */
+html.dark body{background:var(--bg)!important;color:var(--fg)!important}
+html.dark .article,html.dark .card,html.dark header.top,html.dark .widget,html.dark .toc,html.dark blockquote,html.dark pre,html.dark .tools a{background:#1e2128!important;color:var(--fg)!important;border-color:#33363f!important}
+html.dark .toc,html.dark blockquote,html.dark pre{background:#24272e!important}
+html.dark h1,html.dark h2,html.dark h3,html.dark h4,html.dark .content h2,html.dark .content h3{color:#e8eaf0!important}
+html.dark a,html.dark .brand,html.dark .post-row.pinned a{color:#7cb8e8!important}
+html.dark .meta,html.dark .date,html.dark .cnt,html.dark .hint,html.dark .ts-count,html.dark .brand small,html.dark .tools{color:#9aa0ac!important}
+html.dark .tag{background:#3a2f26!important;color:#e0a878!important}
+html.dark th,html.dark td{border-color:#33363f!important}
+html.dark .sep{background:#33363f!important}
+html.dark input,html.dark .search input,html.dark .topsearch input{background:#24272e!important;color:#e8eaf0!important;border-color:#444!important}
+html.dark .search button,html.dark .topsearch button{background:#2b7fb8!important;color:#fff!important}
+/* 硬编码站点页（首页/分类/搜索页） */
+html.dark header,html.dark #nav,html.dark .topsearch{background:#1e2128!important;border-color:#33363f!important}
+html.dark #nav a{color:#d8dae0!important}
+html.dark #nav a:hover{background:#2b2f38!important}
+html.dark .icon{background:#2b2f38!important;color:#d8dae0!important}
+html.dark .icon:hover{background:#363b46!important}
+html.dark .card,html.dark .widget,html.dark .widget h2{background:#1e2128!important;border-color:#33363f!important}
+html.dark .widget h2{background:#24272e!important}
+html.dark .widget li{border-color:#33363f!important}
+html.dark .post-row a,html.dark h2,html.dark h3{color:#d8dae0!important}
+html.dark .post-row.pinned a,html.dark .blue{color:#7cb8e8!important}
+html.dark .red{color:#e88a8a!important}
+html.dark .date,html.dark .cnt{color:#9aa0ac!important}
+/* 悬浮切换按钮 */
+#themeToggle{position:fixed;right:16px;bottom:18px;z-index:9999;width:46px;height:46px;border-radius:50%;border:1px solid #ddd;background:#fff;color:#333;font-size:21px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;line-height:1}
+html.dark #themeToggle{background:#2b2f38;color:#ffd479;border-color:#444;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+#themeToggle:hover{transform:scale(1.06)}
+@media(max-width:600px){#themeToggle{right:12px;bottom:12px;width:42px;height:42px;font-size:19px}}
+
+</style>
+
+<script>
+(function(){
+  var KEY='vitepress-theme-appearance';
+  var saved=localStorage.getItem(KEY);
+  var dark = saved ? saved==='dark' : false;
+  if(dark) document.documentElement.classList.add('dark');
+  function apply(d){
+    document.documentElement.classList.toggle('dark',d);
+    localStorage.setItem(KEY, d?'dark':'light');
+    var b=document.getElementById('themeToggle');
+    if(b) b.textContent = d?'\u2600':'\uD83C\uDF19';
+  }
+  window.__tulpaApplyTheme=apply;
+  document.addEventListener('DOMContentLoaded',function(){
+    var b=document.getElementById('themeToggle');
+    if(b) b.textContent = document.documentElement.classList.contains('dark')?'\u2600':'\uD83C\uDF19';
+  });
+})();
+</script>
+</head><body>
+<button id="themeToggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">🌙</button>
+
+
 <header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/groups-list/" target="_blank" rel="noopener">原文</a></div></div></header>
 <div class="wrap"><article class="article"><h1>Tulpa之家群列表</h1>
 <div class="meta"><span>🗓 2024-12-02</span><span>📁 站点页面</span></div>
@@ -98,4 +158,4 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;paddin
 </div></article>
 <nav class="nav"><span></span><span></span></nav></div>
 <footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
-</body></html>
+<script>document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('themeToggle');if(b)b.onclick=function(){window.__tulpaApplyTheme(!document.documentElement.classList.contains('dark'));};});</script></body></html>
