@@ -21,8 +21,6 @@ export default defineConfig({
       { text: '归档', link: '/posts/' },
       { text: '心屿手记', link: '/posts/xinyu/' },
       { text: 'Tulpa之家离线', link: '/posts/tulpa-offline/' },
-      { text: '留言板', link: '/guestbook' },
-      { text: '账号登录', link: '/account' },
       { text: '关于', link: '/about' }
     ],
 
