@@ -1,0 +1,118 @@
+# 如何把在线网站的文章目录和文章更新离线到博客
+
+本文说明如何把在线站点 [tulpa.cn](https://tulpa.cn/) 的文章、目录（分类）、图片完整离线，并发布到本博客的「Tulpa之家离线」分区（`public/tulpa-offline/`）。
+
+## 一、整体原理
+
+在线站点是 WordPress 站点，它有公开的 REST API。离线流程就是：
+
+```
+tulpa.cn 的 REST API  →  抓成 4 个 JSON 数据  →  本地生成静态 HTML  →  推送到 GitHub 仓库  →  Pages 自动发布
+```
+
+- **不用爬网页**：直接调 WordPress 的 `wp-json/wp/v2/*` 接口拿到结构化数据（标题、正文、分类、日期、图片地址）。
+- **图片本地化**：脚本会把正文里的远程图片下载到 `assets/`，并把文章内的站内链接改成本地相对链接，断网也能看。
+- **纯静态**：产物是 118 个 HTML（96 篇文章 + 首页/分类页/搜索页/说明页）+ 63 张图片 + 1 个全文检索索引，不依赖任何后端。
+
+## 二、推荐使用：离线更新工具（exe）
+
+仓库 `offline-tools/` 目录里提供了打包好的工具。Windows 上双击 `Tulpa离线工具.exe` 即可，无需安装 Python。
+
+### 目录结构
+
+```
+offline-tools/
+├─ Tulpa离线工具.exe   ← Windows 双击运行（主程序）
+├─ 离线工具.py          ← 源码（Mac/Linux 或想改代码时用）
+├─ token.txt            ← 你自己创建，存放 GitHub token（仅推送时需要）
+├─ data/                ← 抓取下来的 JSON（工具自动生成）
+└─ site/                ← 生成的离线站（工具自动生成/更新）
+```
+
+### 第一次使用
+
+1. 在 `offline-tools/` 目录里新建文本文件 `token.txt`，粘贴你的 GitHub Personal Access Token（需要 `repo` 权限）。这个文件只在本机使用，别外传。
+2. 双击 `Tulpa离线工具.exe`（或 `python 离线工具.py`）。
+
+### 菜单说明
+
+| 选项 | 作用 | 什么时候用 |
+|---|---|---|
+| **1. 一键全流程** | 抓取 → 生成 → 注入主题 → 推送，一次做完 | 在线站点更新后，想把博客同步到最新 |
+| **2. 仅抓取最新数据** | 只从 tulpa.cn 重新拉文章/分类/标签 | 只想先更新本地数据看看 |
+| **3. 仅重新生成本地站** | 用现有 data/ 重新生成 HTML，不推送 | 改了样式或修了内容，先本地预览 |
+| **4. 仅推送到 GitHub** | 把 site/ 推到仓库 | 本地已生成好，只想发布上线 |
+| **5. 打开本地站点目录** | 打开 site/ 文件夹 | 想双击 index.html 本地看效果 |
+| **6. 查看/设置 token** | 配置推送用的 token | 第一次或换 token 时 |
+
+### 常见场景
+
+- **在线站发了新文章 / 改了文章** → 选 `1`（一键全流程）。脚本会重新抓全量数据、重新生成全部页面，再覆盖推送到仓库。约几分钟后 Pages 生效。
+- **只想更新本地、暂不发布** → 选 `2` 再选 `3`。
+- **只改了本地生成逻辑、数据没变** → 选 `3` 再选 `4`。
+
+> 说明：这是**全量重建**（每次重新抓 96 篇并覆盖），不是增量。好处是简单、不会残留旧数据；代价是每次约 1–2 分钟。
+
+## 三、不用 exe 的手动方式（Mac / Linux / 开发者）
+
+如果想自己跑脚本，安装依赖后用 Python 直接执行：
+
+```bash
+pip install requests beautifulsoup4
+cd offline-tools
+python 离线工具.py          # 交互菜单，功能与 exe 完全一致
+```
+
+也可以单独运行 `scripts/` 下的分步脚本（它们通过环境变量 `TULPA_TOOL_DIR` 定位目录）：
+
+```bash
+python scripts/00-fetch.py           # 抓取数据
+python scripts/01-build-articles.py  # 生成文章页 + 图片本地化
+python scripts/02-build-pages.py     # 生成首页/分类/搜索页
+python scripts/03-build-search.py    # 生成全文检索索引
+python scripts/04-inject-theme.py    # 注入明暗切换
+GITHUB_TOKEN=xxx python scripts/05-push.py   # 推送（token 也可放 token.txt）
+```
+
+## 四、数据与接口对照
+
+| 数据文件 | WordPress 接口 | 内容 |
+|---|---|---|
+| `posts.json` | `/wp-json/wp/v2/posts?per_page=100&page=N` | 文章（标题/正文/分类/日期/图片） |
+| `pages.json` | `/wp-json/wp/v2/pages?per_page=100` | 独立页面 |
+| `categories.json` | `/wp-json/wp/v2/categories?per_page=100` | 分类目录（用于生成分类页） |
+| `tags.json` | `/wp-json/wp/v2/tags?per_page=100` | 标签 |
+
+脚本会自动翻页（`X-WP-TotalPages`）抓全量，所以在线站新增文章后无需改代码。
+
+## 五、推送到博客的位置映射
+
+推送脚本把 `site/` 里的文件**原样**放到仓库的 `public/tulpa-offline/`：
+
+| 本地 | 仓库 | 线上地址 |
+|---|---|---|
+| `site/index.html` | `public/tulpa-offline/index.html` | `/blog/tulpa-offline/index.html` |
+| `site/post-*.html` | `public/tulpa-offline/post-*.html` | 文章页 |
+| `site/cat-*.html` | `public/tulpa-offline/cat-*.html` | 分类页 |
+| `site/search.html` + `search-data.js` | 同名 | 全文检索 |
+| `site/assets/*` | `public/tulpa-offline/assets/*` | 本地图片 |
+
+放在 `public/` 下是为了让 VitePress 不处理这些 HTML（否则 SPA 路由会把它们拦截成 404）。博客侧通过 `.vitepress/config.mts` 的导航和侧边栏链接到这些页面，链接都带 `target="_blank"` 新窗口打开。
+
+推送用 GitHub 的 Git Data API，一次性建 blob → tree → commit，避免大量小文件触发限流。推送后 GitHub Actions 会自动重新部署。
+
+## 六、注意事项与已解决的问题
+
+- **明暗切换**：所有页面注入了右下角悬浮按钮，明暗状态存在浏览器 `localStorage` 的 `vitepress-theme-appearance` key，与博客主站共享，下次进入自动记住。
+- **暗色样式坑**：暗色变量必须写在 `html.dark{...}`（不能写成 `html.dark :root{...}`，后者不生效）；分类页的 `.catnav`/`.entry` 等硬编码白底元素也需在暗色规则里覆盖。脚本已内置这些修复。
+- **置顶文章**：首页置顶的是「t家使用指南【2025.5】」（文章 ID 1872），如需更换，改 `scripts/02-build-pages.py` 里的置顶 ID。
+- **英文内容**：本站只离线中文内容，在线站的英文版本不纳入。
+- **token 安全**：`token.txt` 只在本机使用；如果 token 曾泄漏，请到 GitHub Settings 撤销并重新生成。
+- **链接 404**：如果点离线链接出现 404，确认链接指向 `/blog/tulpa-offline/...` 且带 `target="_blank"`（绕过 VitePress 的 SPA 拦截）。
+
+## 七、原站手动备份入口
+
+如果暂时不用工具，也可直接访问在线分类页核对离线结果：
+
+- 在线分类：<https://tulpa.cn/category/guide/>
+- 在线首页：<https://tulpa.cn/>
