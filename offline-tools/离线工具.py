@@ -296,8 +296,9 @@ class App:
     def _build_ui(self):
         r = self.root
         r.title('离线博客更新工具 · 多站点版')
-        r.geometry('1080x1000')
-        r.minsize(1000, 860)
+        r.geometry('1080x800')
+        r.minsize(680, 480)
+        r.resizable(True, True)
         r.configure(bg='#f4f6fb')
         try:
             r.tk.call('tk', 'scaling', 1.25)
@@ -311,97 +312,11 @@ class App:
         except Exception:
             pass
 
-        # ---------- 顶部标题区 ----------
-        head = tk.Frame(r, bg='#1e293b', height=104)
-        head.pack(fill='x')
-        head.pack_propagate(False)
-        tk.Frame(head, bg='#6366f1', width=6).pack(side='left', fill='y')
-        hbox = tk.Frame(head, bg='#1e293b')
-        hbox.pack(side='left', fill='both', expand=True, padx=(18, 0), pady=14)
-        tk.Label(hbox, text='离线博客更新工具',
-                 font=('Microsoft YaHei UI', 22, 'bold'), bg='#1e293b', fg='#f8fafc'
-                 ).pack(anchor='w')
-        tk.Label(hbox, text='填站点地址 · 抓取 · 生成 · 推送上线 —— 多站点独立目录，互不覆盖',
-                 font=('Microsoft YaHei UI', 10), bg='#1e293b', fg='#94a3b8'
-                 ).pack(anchor='w', pady=(4, 0))
-        badge = tk.Frame(head, bg='#334155')
-        badge.pack(side='right', padx=22)
-        tk.Label(badge, text='  多站点版 · v2  ', font=('Microsoft YaHei UI', 10, 'bold'),
-                 bg='#334155', fg='#a5b4fc').pack(pady=8)
-
         # ---------- 工作目录条 ----------
         bar = tk.Frame(r, bg='#e8edf7')
         bar.pack(fill='x')
         tk.Label(bar, text='  工作目录：' + BASE, font=('Consolas', 9),
                  bg='#e8edf7', fg='#475569', anchor='w').pack(fill='x', padx=8, pady=6)
-
-        # ---------- 站点配置卡片 ----------
-        card_sf = tk.Frame(r, bg='#ffffff', highlightbackground='#dbe3f0', highlightthickness=1)
-        card_sf.pack(fill='x', padx=20, pady=(14, 0))
-        shead = tk.Frame(card_sf, bg='#eef2ff')
-        shead.pack(fill='x')
-        tk.Label(shead, text='  站点配置', font=('Microsoft YaHei UI', 11, 'bold'),
-                 bg='#eef2ff', fg='#4338ca').pack(side='left', pady=8)
-        tk.Label(shead, text='填任意 WordPress 站点；多站点互不覆盖    ',
-                 font=('Microsoft YaHei UI', 9), bg='#eef2ff', fg='#94a3b8').pack(side='right', pady=8)
-        sf = tk.Frame(card_sf, bg='#ffffff')
-        sf.pack(fill='x', padx=18, pady=10)
-
-        def mbtn(parent, text, cmd, bg):
-            return tk.Button(parent, text=text, command=cmd, width=9, bg=bg, fg='white',
-                             activebackground=bg, activeforeground='white', bd=0, relief='flat',
-                             cursor='hand2', font=('Microsoft YaHei UI', 9, 'bold'))
-        def field(parent, width, mono=False, w=10):
-            return tk.Entry(parent, width=w, font=('Consolas', 10) if mono else ('Microsoft YaHei UI', 10),
-                            relief='flat', bg='#f8fafc', highlightthickness=1,
-                            highlightbackground='#cbd5e1', highlightcolor='#6366f1')
-
-        row1 = tk.Frame(sf, bg='white'); row1.pack(fill='x', pady=4)
-        tk.Label(row1, text='当前站点：', width=10, anchor='w', bg='white',
-                 font=('Microsoft YaHei UI', 10), fg='#334155').pack(side='left')
-        self.site_var = tk.StringVar()
-        self.site_combo = ttk.Combobox(row1, textvariable=self.site_var, state='readonly', width=24,
-                                       font=('Microsoft YaHei UI', 10))
-        self.site_combo.pack(side='left', padx=(0, 10))
-        self.site_combo.bind('<<ComboboxSelected>>', self._on_site_change)
-        mbtn(row1, '＋ 新建', self._new_site, '#059669').pack(side='left', padx=3)
-        mbtn(row1, '－ 删除', self._delete_site, '#dc2626').pack(side='left', padx=3)
-        mbtn(row1, '✓ 保存', self._save_site, '#4f46e5').pack(side='left', padx=3)
-
-        row2 = tk.Frame(sf, bg='white'); row2.pack(fill='x', pady=4)
-        tk.Label(row2, text='站点标识：', width=10, anchor='w', bg='white',
-                 font=('Microsoft YaHei UI', 10), fg='#334155').pack(side='left')
-        self.e_id = field(row2, 18, mono=True, w=18)
-        self.e_id.pack(side='left', padx=(0, 14), ipady=4)
-        tk.Label(row2, text='显示名称：', width=10, anchor='w', bg='white',
-                 font=('Microsoft YaHei UI', 10), fg='#334155').pack(side='left')
-        self.e_name = field(row2, 22, w=22)
-        self.e_name.pack(side='left', padx=(0, 14), ipady=4)
-        tk.Label(row2, text='模式：', bg='white', font=('Microsoft YaHei UI', 10), fg='#334155').pack(side='left')
-        self.e_mode = ttk.Combobox(row2, values=['generic', 'tulpa'], state='readonly', width=9,
-                                   font=('Microsoft YaHei UI', 10))
-        self.e_mode.pack(side='left')
-
-        row3 = tk.Frame(sf, bg='white'); row3.pack(fill='x', pady=4)
-        tk.Label(row3, text='站点地址：', width=10, anchor='w', bg='white',
-                 font=('Microsoft YaHei UI', 10), fg='#334155').pack(side='left')
-        self.e_url = field(row3, 48, mono=True, w=48)
-        self.e_url.pack(side='left', padx=(0, 10), ipady=4)
-        tk.Label(row3, text='例：https://example.com', bg='white', fg='#94a3b8',
-                 font=('Microsoft YaHei UI', 9)).pack(side='left')
-
-        row4 = tk.Frame(sf, bg='white'); row4.pack(fill='x', pady=4)
-        tk.Label(row4, text='置顶文章ID：', width=10, anchor='w', bg='white',
-                 font=('Microsoft YaHei UI', 10), fg='#334155').pack(side='left')
-        self.e_pin = field(row4, 10, mono=True, w=10)
-        self.e_pin.pack(side='left', padx=(0, 14), ipady=4)
-        tk.Label(row4, text='置顶标题：', bg='white', font=('Microsoft YaHei UI', 10), fg='#334155').pack(side='left')
-        self.e_pintitle = field(row4, 26, w=26)
-        self.e_pintitle.pack(side='left', padx=(0, 10), ipady=4)
-        tk.Label(row4, text='（通用模式填 0 不置顶）', bg='white', fg='#94a3b8',
-                 font=('Microsoft YaHei UI', 9)).pack(side='left')
-
-        self._refresh_sites()
 
         # ---------- 主体：操作 + 日志 ----------
         body = tk.Frame(r, bg='#f4f6fb')
@@ -417,6 +332,16 @@ class App:
 
         lpad = tk.Frame(left, bg='#ffffff')
         lpad.pack(fill='both', expand=True, padx=12, pady=(6, 12))
+
+        # 站点配置按钮（点击弹窗，不再固定上方）
+        site_btn = tk.Button(lpad, text='  站点配置', command=self._open_site_config,
+                             bg='#334155', fg='white', activebackground='#1e293b', activeforeground='white',
+                             bd=0, relief='flat', cursor='hand2', width=25,
+                             font=('Microsoft YaHei UI', 11, 'bold'))
+        site_btn.pack(fill='x', pady=(0, 10), ipady=9)
+        self.btns.append(site_btn)
+        tk.Label(lpad, text='新建/切换站点、填地址、设置置顶',
+                 font=('Microsoft YaHei UI', 8), bg='white', fg='#94a3b8').pack(anchor='w', pady=(0, 12))
 
         hero = tk.Button(lpad, text='  一键全流程（推荐）',
                          command=lambda: self._run(FLOW),
@@ -455,7 +380,7 @@ class App:
         tk.Label(tip, text='  快速上手', font=('Microsoft YaHei UI', 10, 'bold'),
                  bg='#f8fafc', fg='#4338ca').pack(anchor='w', pady=(7, 3))
         steps = [
-            ('1  填站点地址与名称，选模式，点「保存」', '#475569'),
+            ('1  点「站点配置」填地址并保存', '#475569'),
             ('2  推送前先点一次「设置 Token」', '#475569'),
             ('3  点「一键全流程」，等日志跑完', '#475569'),
             ('4  新站点自动进导航（关于上方）', '#059669'),
@@ -484,9 +409,9 @@ class App:
         sc.pack(side='right', fill='y')
         self.log.pack(side='left', fill='both', expand=True)
         self.log.configure(state='disabled')
-        self._log('工具已就绪。首次使用请先点「设置 Token」，再点「一键全流程」。\n')
+        self._log('工具已就绪。首次使用请先点「站点配置」填地址、「设置 Token」，再点「一键全流程」。\n')
 
-        # ---------- 底部状态栏 ----------
+        # 底部状态栏
         bottom = tk.Frame(r, bg='#1e293b', height=42)
         bottom.pack(fill='x', side='bottom')
         bottom.pack_propagate(False)
@@ -497,6 +422,102 @@ class App:
                  bg='#1e293b', fg='#64748b').pack(side='left')
         self.pbar = ttk.Progressbar(bottom, mode='indeterminate', length=130)
         self.pbar.pack(side='right', padx=18, pady=10)
+
+        # 先建好隐藏的站点配置弹窗（控件常驻），再刷新
+        self._build_site_dialog()
+        self._refresh_sites()
+
+    # ---------- 站点配置弹窗 ----------
+    def _build_site_dialog(self):
+        win = tk.Toplevel(self.root)
+        win.title('站点配置')
+        win.withdraw()
+        win.resizable(False, False)
+        win.configure(bg='#ffffff')
+        win.protocol('WM_DELETE_WINDOW', win.withdraw)
+        self._cfg_win = win
+
+        hd = tk.Frame(win, bg='#eef2ff')
+        hd.pack(fill='x')
+        tk.Label(hd, text='  站点配置', font=('Microsoft YaHei UI', 12, 'bold'),
+                 bg='#eef2ff', fg='#4338ca').pack(side='left', pady=9)
+        tk.Label(hd, text='填任意 WordPress 站点；多站点互不覆盖    ',
+                 font=('Microsoft YaHei UI', 9), bg='#eef2ff', fg='#94a3b8').pack(side='right', pady=9)
+
+        sf = tk.Frame(win, bg='#ffffff')
+        sf.pack(fill='x', padx=16, pady=12)
+
+        def mbtn(parent, text, cmd, bg):
+            return tk.Button(parent, text=text, command=cmd, width=9, bg=bg, fg='white',
+                             activebackground=bg, activeforeground='white', bd=0, relief='flat',
+                             cursor='hand2', font=('Microsoft YaHei UI', 9, 'bold'))
+        def field(parent, mono=False, w=10):
+            return tk.Entry(parent, width=w, font=('Consolas', 10) if mono else ('Microsoft YaHei UI', 10),
+                            relief='flat', bg='#f8fafc', highlightthickness=1,
+                            highlightbackground='#cbd5e1', highlightcolor='#6366f1')
+
+        row1 = tk.Frame(sf, bg='white'); row1.pack(fill='x', pady=4)
+        tk.Label(row1, text='当前站点：', width=10, anchor='w', bg='white',
+                 font=('Microsoft YaHei UI', 10), fg='#334155').pack(side='left')
+        self.site_var = tk.StringVar()
+        self.site_combo = ttk.Combobox(row1, textvariable=self.site_var, state='readonly', width=24,
+                                       font=('Microsoft YaHei UI', 10))
+        self.site_combo.pack(side='left', padx=(0, 10))
+        self.site_combo.bind('<<ComboboxSelected>>', self._on_site_change)
+        mbtn(row1, '＋ 新建', self._new_site, '#059669').pack(side='left', padx=3)
+        mbtn(row1, '－ 删除', self._delete_site, '#dc2626').pack(side='left', padx=3)
+        mbtn(row1, '✓ 保存', self._save_site, '#4f46e5').pack(side='left', padx=3)
+
+        row2 = tk.Frame(sf, bg='white'); row2.pack(fill='x', pady=4)
+        tk.Label(row2, text='站点标识：', width=10, anchor='w', bg='white',
+                 font=('Microsoft YaHei UI', 10), fg='#334155').pack(side='left')
+        self.e_id = field(row2, mono=True, w=18)
+        self.e_id.pack(side='left', padx=(0, 14), ipady=4)
+        tk.Label(row2, text='显示名称：', width=10, anchor='w', bg='white',
+                 font=('Microsoft YaHei UI', 10), fg='#334155').pack(side='left')
+        self.e_name = field(row2, w=22)
+        self.e_name.pack(side='left', padx=(0, 14), ipady=4)
+        tk.Label(row2, text='模式：', bg='white', font=('Microsoft YaHei UI', 10), fg='#334155').pack(side='left')
+        self.e_mode = ttk.Combobox(row2, values=['generic', 'tulpa'], state='readonly', width=9,
+                                   font=('Microsoft YaHei UI', 10))
+        self.e_mode.pack(side='left')
+
+        row3 = tk.Frame(sf, bg='white'); row3.pack(fill='x', pady=4)
+        tk.Label(row3, text='站点地址：', width=10, anchor='w', bg='white',
+                 font=('Microsoft YaHei UI', 10), fg='#334155').pack(side='left')
+        self.e_url = field(row3, mono=True, w=48)
+        self.e_url.pack(side='left', padx=(0, 10), ipady=4)
+        tk.Label(row3, text='例：https://example.com', bg='white', fg='#94a3b8',
+                 font=('Microsoft YaHei UI', 9)).pack(side='left')
+
+        row4 = tk.Frame(sf, bg='white'); row4.pack(fill='x', pady=4)
+        tk.Label(row4, text='置顶文章ID：', width=10, anchor='w', bg='white',
+                 font=('Microsoft YaHei UI', 10), fg='#334155').pack(side='left')
+        self.e_pin = field(row4, mono=True, w=10)
+        self.e_pin.pack(side='left', padx=(0, 14), ipady=4)
+        tk.Label(row4, text='置顶标题：', bg='white', font=('Microsoft YaHei UI', 10), fg='#334155').pack(side='left')
+        self.e_pintitle = field(row4, w=26)
+        self.e_pintitle.pack(side='left', padx=(0, 10), ipady=4)
+        tk.Label(row4, text='（通用模式填 0 不置顶）', bg='white', fg='#94a3b8',
+                 font=('Microsoft YaHei UI', 9)).pack(side='left')
+
+        bf = tk.Frame(win, bg='white')
+        bf.pack(fill='x', pady=(0, 12))
+        tk.Button(bf, text='关闭', command=win.withdraw, width=10, bg='#64748b', fg='white',
+                  activebackground='#475569', activeforeground='white', bd=0, relief='flat',
+                  cursor='hand2', font=('Microsoft YaHei UI', 9, 'bold')).pack(side='right', padx=16)
+
+    def _open_site_config(self):
+        self._sync_inputs()
+        w = self._cfg_win
+        w.update_idletasks()
+        # 相对主窗口居中
+        x = self.root.winfo_x() + (self.root.winfo_width() - w.winfo_width()) // 2
+        y = self.root.winfo_y() + (self.root.winfo_height() - w.winfo_height()) // 2
+        w.geometry('+%d+%d' % (max(0, x), max(0, y)))
+        w.deiconify()
+        w.lift()
+        w.focus_force()
 
     # ---------- 日志 ----------
     def _log(self, s):
