@@ -10,6 +10,8 @@ export default defineConfig({
   srcExclude: ['README.md'],
   // 仓库名是 blog（非 <username>.github.io），站点挂在子路径 /blog/ 下，必须设置 base
   base: '/blog/',
+  // 外观：默认浅色锁定（不跟随系统），手动切换后记忆到 localStorage，与离线站共享
+  appearance: 'light',
   themeConfig: {
     // 左上角站点名旁边的图标
     logo: '/logo.svg',
