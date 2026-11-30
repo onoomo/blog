@@ -115,6 +115,7 @@ export default defineConfig({
         collapsed: true,
         items: [
           { text: '分区首页', link: '/posts/tulpa-offline/' },
+          { text: '如何更新离线内容', link: '/posts/tulpa-offline/how-to-update.html' },
           { text: '进入完整离线站', link: '/tulpa-offline/index.html', target: '_blank' },
           { text: '全文检索', link: '/tulpa-offline/search.html', target: '_blank' },
           {
