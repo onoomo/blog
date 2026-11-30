@@ -16,23 +16,37 @@ tulpa.cn 的 REST API  →  抓成 4 个 JSON 数据  →  本地生成静态 HT
 
 ## 二、推荐使用：离线更新工具（exe）
 
-仓库 `offline-tools/` 目录里提供了打包好的工具。Windows 上双击 `Tulpa离线工具.exe` 即可，无需安装 Python。
+仓库 `exe/` 文件夹里提供了打包好的 `Tulpa离线工具.exe`。Windows 上下载它双击即可，无需安装 Python。
 
 ### 目录结构
 
 ```
+exe/
+└─ Tulpa离线工具.exe      ← Windows 双击运行（由 GitHub Actions 自动构建）
 offline-tools/
-├─ Tulpa离线工具.exe   ← Windows 双击运行（主程序）
-├─ 离线工具.py          ← 源码（Mac/Linux 或想改代码时用）
-├─ token.txt            ← 你自己创建，存放 GitHub token（仅推送时需要）
-├─ data/                ← 抓取下来的 JSON（工具自动生成）
-└─ site/                ← 生成的离线站（工具自动生成/更新）
+├─ 离线工具.py            ← 源码（Mac/Linux 或想改代码时用）
+├─ 一键打包exe.bat        ← 在自己 Windows 上重新打包（备选）
+├─ scripts/               ← 分步脚本（原理/二次开发用）
+├─ token.txt              ← 你自己创建，存放 GitHub token（仅推送时需要）
+├─ data/                  ← 抓取下来的 JSON（工具自动生成）
+└─ site/                  ← 生成的离线站（工具自动生成/更新）
 ```
+
+### exe 从哪来：GitHub Actions 自动构建
+
+exe 不需要你自己装打包环境。仓库配置了 `.github/workflows/build-exe.yml`，让 GitHub 在它的 Windows 服务器上打包：
+
+1. 打开本仓库 → **Actions** 标签页；
+2. 左侧选「**构建离线工具 exe**」→ 右侧点 **Run workflow** → 确认；
+3. 等 2–4 分钟跑完，构建好的 `Tulpa离线工具.exe` 会自动提交到仓库的 `exe/` 文件夹；
+4. 进入 `exe/` 文件夹，点 `Tulpa离线工具.exe` 下载到本地。
+
+> 备选：如果你想在自己 Windows 电脑上打包，进入 `offline-tools/` 双击 `一键打包exe.bat`，生成的 exe 在 `dist/` 目录。
 
 ### 第一次使用
 
-1. 在 `offline-tools/` 目录里新建文本文件 `token.txt`，粘贴你的 GitHub Personal Access Token（需要 `repo` 权限）。这个文件只在本机使用，别外传。
-2. 双击 `Tulpa离线工具.exe`（或 `python 离线工具.py`）。
+1. 把下载的 `Tulpa离线工具.exe` 放到一个单独的文件夹；在同一文件夹新建文本文件 `token.txt`，粘贴你的 GitHub Personal Access Token（需要 `repo` 权限）。这个文件只在本机使用，别外传。
+2. 双击 `Tulpa离线工具.exe`（或 `python 离线工具.py`）。工具会在 exe 所在目录自动生成 `data/` 和 `site/`。
 
 ### 菜单说明
 
