@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>投影专题解答 · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2021/03/08/%e6%8a%95%e5%bd%b1%e4%b8%93%e9%a2%98%e8%a7%a3%e7%ad%94/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>投影专题解答</h1>
+<div class="meta"><span>🗓 2021-03-08</span><span>📁 Tulpa 教程 / 描绘 / 投影类</span></div>
+<details class="toc"><summary>本文目录（4 节）</summary><ol><li><a href="#sec-0">一、前言</a></li><li><a href="#sec-1">二、什么是投影</a></li><li><a href="#sec-2">三、投影的方法</a></li><li><a href="#sec-3">四、投影的常见误区以及问题解答。</a></li></ol></details>
+<div class="content">
+<p class="wp-block-paragraph">by 公孙明</p>
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-8f761849 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:100%">
+<div class="wp-block-group"><div class="wp-block-group__inner-container is-layout-flow wp-block-group-is-layout-flow">
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-8f761849 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:100%">
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-8f761849 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:100%">
+<p class="wp-block-paragraph"><strong>目录</strong></p>
+<p class="wp-block-paragraph"><strong>一、前言</strong></p>
+<p class="wp-block-paragraph"><strong>二、什么是投影</strong></p>
+<p class="wp-block-paragraph">1.假性幻觉</p>
+<p class="wp-block-paragraph">2.练习投影所必备的条件</p>
+<p class="wp-block-paragraph"><strong>三、投影的方法</strong></p>
+<p class="wp-block-paragraph"><strong>四、投影的常见误区以及问题解答</strong></p>
+<p class="wp-block-paragraph">1.投影后tulpa的视角</p>
+<p class="wp-block-paragraph">2.投影的清晰度</p>
+<p class="wp-block-paragraph">3.Tulpa可以投影吗</p>
+<p class="wp-block-paragraph">4.投影与幻觉的区别</p>
+<p class="wp-block-paragraph">5.关于内投影</p>
+<p class="wp-block-paragraph"></p>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+</div>
+</div>
+<h2 class="wp-block-heading" id="sec-0">一、前言</h2>
+<p class="wp-block-paragraph"><span class="has-inline-color has-vivid-red-color">投影：即在现实中获得你想象中的感官。例如看见你的t在现实的路口向你招手。</span></p>
+<p class="wp-block-paragraph">关于投影，我们普遍认为这是一个难度非常大的技能。<span class="has-inline-color has-vivid-red-color">练习时长大概是以年来计算。</span>因为想要掌握这项技能，你就必须想方设法地欺骗自己的大脑，这可不简单。</p>
+<p class="wp-block-paragraph"><span class="has-inline-color has-vivid-red-color">鉴于投影的难度太大，国内至今还没有多少人拥有这项技能，所以我可供咨询的人很少，大多都是我自己个人的经验与见解。</span>所以，关于这篇教程想必是会出现漏洞的。如果你对我接下来要讲的内容有不同的见解，欢迎到Tulpa主群找我讨论，我们可以一起修改这篇教程。</p>
+<p class="wp-block-paragraph"><span class="has-inline-color has-vivid-cyan-blue-color">笔者qq：1461222304</span></p>
+<p class="wp-block-paragraph"><span class="has-inline-color has-vivid-cyan-blue-color">我们需要更多的反馈来完善。</span></p>
+<p class="wp-block-paragraph">接下来，开始我们的正篇。</p>
+<h2 class="wp-block-heading" id="sec-1">二、什么是投影</h2>
+<p class="wp-block-paragraph"><strong>1.假性幻觉</strong></p>
+<p class="wp-block-paragraph">在聊什么是投影之前，我们先来讲讲什么是幻觉。</p>
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"><p>幻觉(hallucination)是指没有相应的客观刺激时所出现的知觉体验。换言之，幻觉是一种主观体验，主体的感受与知觉相似。这是一种比较严重的知觉障碍。幻觉与错觉不同之处在于前者没有客观刺激存在。</p><p>幻觉也能通过暗示方式产生。如过去文献中所的有些沉溺于宗教狂热的人，声称见到了“ 观音菩萨”或“耶稣基督”等，并不一定有病理意义。但是，应当说，幻觉大多是病理性的。</p><cite>援引自百度百科-幻觉 词条</cite></blockquote>
+<p class="wp-block-paragraph">在这里，我们要讲的投影就是一种通过暗示产生的幻觉。<span class="has-inline-color has-vivid-red-color">与病理性的幻觉不同，这种幻觉相对安全，相对可控。</span>当然，如果你还是心存芥蒂，害怕失控，那么我建议你放弃练习投影。<span class="has-inline-color has-vivid-red-color">投影不是创造tulpa过程中的必需品，它只是你提高你与tulpa生活质量的一种方式而已，没有这种方式并不会对你和你tulpa的生活造成过大的负面影响。</span></p>
+<p class="wp-block-paragraph">讲完了幻觉，我们现在来讲讲幻觉的分类：真性幻觉与假性幻觉。</p>
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"><p>真性幻觉是指患者体验到的幻觉形象鲜明，如同外界<a href="https://baike.baidu.com/item/%E5%AE%A2%E8%A7%82%E4%BA%8B%E7%89%A9/4682421" rel="noreferrer noopener" target="_blank">客观事物</a>形象一样，存在于外部客观空间，是通过<a href="https://baike.baidu.com/item/%E6%84%9F%E8%A7%89%E5%99%A8%E5%AE%98/4215691" rel="noreferrer noopener" target="_blank">感觉器官</a>而获得的。病人常叙述这是他亲眼看到的，亲耳听到的。因而病人常常坚信不疑，并对<a href="https://baike.baidu.com/item/%E5%B9%BB%E8%A7%89/226973" rel="noreferrer noopener" target="_blank">幻觉</a>作出相应的情感与行为反应。</p><cite>援引自百度百科-真性幻觉 词条，原文援引自 郝伟；于欣，许毅，吴爱勤．精神病学第6版：人民卫生出版社，2008</cite></blockquote>
+<p class="wp-block-paragraph">当然，我们要重点讲述的是假性幻觉，也就是我们普遍认为的投影的幻觉种类。</p>
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"><p>假性幻觉是指幻觉形象不够鲜明生动，产生于患者的主观空间如脑内、体内。幻觉不是通过感觉器官而获得，如听到肚子里有说话的声音，可以不用自己的眼睛就能看到头脑里有一个人像。虽然幻觉的形象与一般知觉不同，但是患者却往往非常肯定地认为他的确是听到了或看到了，因而对此坚信不疑。</p><cite>援引自百度百科-假性幻觉 词条，原文援引自 郝伟；于欣，许毅，吴爱勤．精神病学第6版：人民卫生出版社，2008</cite></blockquote>
+<p class="wp-block-paragraph"><em>注：很多人认为投影的成功就是真真切切的用眼睛看到用，耳朵听到，其实不然。由于假性幻觉是跳过了感官直接由脑获得的感觉，所以他和真实的感受是有一定的差别的。此处以听觉为例，听觉投影并不是有人在你耳边说话，而是似乎有谁在你的脑内连麦。如果你一定要打比方，那么它更类似于高阶的梦。</em></p>
+<p class="wp-block-paragraph"><strong>2.练习投影所必备的条件</strong></p>
+<p class="wp-block-paragraph">练习投影中，最基础的条件便是<span class="has-inline-color has-vivid-red-color">描绘</span>。如果看到这里的你的描绘能力不过关，那么我劝你暂时先放弃投影，先去练习描绘。但如果你已经十分熟悉使用描绘这项技能了，还请继续看下去吧。</p>
+<p class="wp-block-paragraph">大部分人认为练习投影，首先需要一个成熟的tulpa。但我要在这篇教程里，告诉那些人以及你，其实并非是那样。就算是完全没有接触过t圈的普通人，也是同样可以练习描绘以及投影的。</p>
+<p class="wp-block-paragraph">另外，还有一个我个人认为对投影有帮忙的条件：容易接受暗示。毕竟大部分投影是通过心理暗示等手段后，所产生的幻觉。</p>
+<h2 class="wp-block-heading" id="sec-2">三、投影的方法</h2>
+<p class="wp-block-paragraph">对那些不擅长描绘的“你”的建议：如果你像上文所述那般，并不熟练于描绘；但却想了解投影的相关知识，请直接跳转到第四点。</p>
+<p class="wp-block-paragraph"><em><span class="has-inline-color has-black-color">注：在第三点中，我重点讲述视觉方面的投影。其实投影按照分类一共有5种：视觉、味觉、嗅觉、听觉、触觉。这5种投影练习的方法大同小异，我会放在一起讲。</span></em></p>
+<p class="wp-block-paragraph">在我的练习方法中，我一共将投影分为了以下几步：置入描绘，放松，强调，投影。接下来，我会逐步分析这些步骤。</p>
+<p class="wp-block-paragraph"><strong>置入描绘</strong></p>
+<p class="wp-block-paragraph">这是一个共识：置入是描绘的基础，而描绘是投影的基础。</p>
+<p class="wp-block-paragraph">用通俗的语言来讲：置入就是记忆。其次，关于描绘，描绘就是将你置入的记忆，重组并展现的过程。</p>
+<p class="wp-block-paragraph">当你记住某一样东西的时候，便是在记忆库中置入了这样的东西。而描绘，举个例子；当你想象一个带了紫色礼帽的北极熊时，其实就已经是描绘了。（将紫色礼帽与北极熊重组并展现）。</p>
+<p class="wp-block-paragraph">关于置入和描绘的练习，你可以拿毛巾作为辅助。（事实上你可以拿任何你想拿的东西，比如苹果、被子等。）首先，仔细观察一下这个毛巾的样子，并尝试记住他。当你感觉差不多的时候，闭上眼睛在脑海中描绘他的样子；又或者，你可以用手轻轻的抚摸它，感受粗糙的质感。但有一点需要注意，在这里的练习并不是要你五感并用。而是指，练习什么投影就置入什么感官。比如你想练习视觉投影，那么只需要记住它的样子就可以了。</p>
+<p class="wp-block-paragraph">但光在脑海中想象出他的样子是不够的，这就是为什么我一再强调描绘一定要过关：我们需要的是模拟。在脑海中建造出毛巾的模型，你需要翻转它、折叠它、揉搓它，甚至想象它干燥的样子和浸了水的样子。要多角度与多空间的去想象它，直到这个模型烂熟于心。这一步，在后面的投影中有很大的作用。</p>
+<p class="wp-block-paragraph">这一步的练习是对你置入的记忆进行一个扩充，同时也在锻炼你的空间感和想象能力。</p>
+<p class="wp-block-paragraph">以此类推，如果你所练习的是听觉投影，那么在置入过程中，你只要记住这个音色就足够了。而在描绘练习中，你需要用这个音色来讲述各种的语句。其他感官的投影同理。</p>
+<p class="wp-block-paragraph"><strong>放松</strong></p>
+<p class="wp-block-paragraph">其实这一步单独拎出来显得有些多余，但我仔细思考过后，觉得还是有必要的。</p>
+<p class="wp-block-paragraph">在前期的练习中，你可能会需要一个安静密闭的环境。这会帮助你放松，达到集中注意力的目的。如果可以，我希望你排绝外界的一切干扰，最好不要有任何人或者任何声音能够来打扰你。</p>
+<p class="wp-block-paragraph"><em>注：这是前期练习。在你初次投影成功之后，接下来你需要做的事情不是欣喜，而是稳定巩固你的技能。这个时候你就要主动加强外界的干扰，然后继续用以上的方法练习，直到你在外界干扰的情况下也可以正常投影，这才能算是掌握了这项技能。</em></p>
+<p class="wp-block-paragraph">我推荐在睡前睡后进行练习，这段时间是最放松的时间。不过，如果你是用睡前时间练习的话，请一定要以完全清醒的时候为准。如果将睡前幻觉错认为投影成功的话，那并不是我们希望看到的成功。</p>
+<p class="wp-block-paragraph">在其他时间段，你可以采取其他的措施进行放松。在这里不会赘述，具体情况还是由你自己去寻找最适合自己的方法。</p>
+<p class="wp-block-paragraph"><em>注：同理，前期练习的时候可以适当放松。但是在初次成功之后，你需要跳过放松这个阶段，直接进行投影，直到你在日常生活中也可以自由掌握这个技能。</em></p>
+<p class="wp-block-paragraph"><strong>强调</strong></p>
+<p class="wp-block-paragraph">这是投影中极为关键的一步。如果前面两步只能算是事前准备的话；那么，从这一步开始，你才算真正进入到了投影的阶段。</p>
+<p class="wp-block-paragraph">还记得在第1步中你们掌握的模型吗？现在是时候使用模型了。强调，顾名思义。就是指强调这个模型带给你的感觉，其中以触觉投影最为明显（其他感官的投影当然也是适用于这个方法）：在这个模型的基础上，想象他给你带来的触感，进行延伸。举一个不恰当的例子，如果你置入的只是触摸针尖的感觉，那么你甚至可以延伸到用小刀划破指尖。只要合理，任你怎么延伸。</p>
+<p class="wp-block-paragraph">这处还是以毛巾为例。从手指触摸毛巾带来的粗糙感到用毛巾擦拭手臂。在延伸的期间，你要不停的想象这个触感，从而来到最后一步“强调”：现在不只是想象了，你要在现实中模拟这个触感。</p>
+<p class="wp-block-paragraph">如果前面是以脑内空间为舞台模拟触觉，那么接下来，该让舞台转移到现实中的手臂上了，就好像真的有毛巾在擦拭你的手臂一样。你可以看着你的手臂，将你之前模拟的触感接到手臂上。</p>
+<p class="wp-block-paragraph">可能一开始，你什么感觉都不会有，还有可能发现原本在脑中可以十分流畅想象出的触感，现在已经想象不出来了。这是正常的，到了后来你可能会发现手臂隐隐约约的感觉痒痒的，或者是有些异状，这些都说明你正在慢慢地掌握投影这项技能。</p>
+<p class="wp-block-paragraph">而你要做的，便是强调这份感觉。让这份异样的感觉变得越来越明显。到最后，要像有真的毛巾在擦拭你的手臂似的。</p>
+<p class="wp-block-paragraph">但只到了这一步的话，还不够。</p>
+<p class="wp-block-paragraph"><strong>投影</strong></p>
+<p class="wp-block-paragraph">其实到强调已经算是成功了。我单独划分出这样一个阶段，是为了给投影润色，让投影的真实度更高。</p>
+<p class="wp-block-paragraph">这一步可以算是一个提升。此处还是以触觉为例：到这一步时，你可以不单单只想象毛巾擦拭手臂，而是在这一步进行另一个延伸。</p>
+<p class="wp-block-paragraph">摩擦生热，这是一个很简单的原理。渐渐的，你可以模拟出温度来。你可以感觉到手臂在发热或是毛巾，由一开始的冰凉到了现在的温热。这一步可以在强调之中同时进行。</p>
+<p class="wp-block-paragraph">多角度同时进行，不会让你的投影练习更加复杂；而是相辅相成，互相完善。</p>
+<p class="wp-block-paragraph">同理，如果你在练习的是听觉投影，你可以模拟他说话时候的呼吸声，以及不同的语调，甚至是话语中隐含的情绪。</p>
+<p class="wp-block-paragraph">我认为，只到强调那一步是远远不够的。所以，我在命名的过程中给这一步才命名了投影。（我想你也不希望，在练习许久之后得来的听觉投影，只是个没有感情的棒读机器。）</p>
+<p class="wp-block-paragraph">在这一步中，我要单独将视觉投影拿出来讲讲。</p>
+<p class="wp-block-paragraph">你可能发现，在前一步中似乎对视觉投影没有多大的用处。这是正常的，因为在所有的投影当中，视觉投影属于最困难的类型。</p>
+<p class="wp-block-paragraph">你缺少的可能是那份空间感。</p>
+<p class="wp-block-paragraph">在模拟和强调的过程中，你还必须要做到的，就是建立一个空间感。你要相信一件事：你的想象已经不再只是单纯的想象，而是真实存在于这个空间。你可以从多个角度看见与感受他。</p>
+<p class="wp-block-paragraph">这一步，我也不知道该怎么讲。因为每个人建立空间感的方式都不一样。有的人会拿真实的物品作为参照，丰富自己的模型；有的人会单纯的想象，以建模的方式进行丰富。至于我呢，则是以绘画的方式进行。</p>
+<p class="wp-block-paragraph">将现实比作画布，我会在现实这个画布中，画出我想要投影的东西。我的方法与厚涂类似，先画出一个轮廓，再往上添加细节。因此，我个人的投影不是一次性就成功的，而是分为几步，慢慢来的。</p>
+<p class="wp-block-paragraph">关于视觉投影的空间感，还请诸位自行寻找最适合自己的方法。而关于另外四种投影，本篇教程所讲述的方法足够了。</p>
+<h2 class="wp-block-heading" id="sec-3">四、投影的常见误区以及问题解答。</h2>
+<p class="wp-block-paragraph"><strong>1.投影后Tulpa的视角</strong></p>
+<p class="wp-block-paragraph">这个问题，我认为让我的tulpa来解答最为合适。</p>
+<p class="wp-block-paragraph">“和阿明的视角是一样的。我并不会有另外一个视角，也不会看到他所看不到的东西。如果要举例的话，大概是第3人称游戏那种。”</p>
+<p class="wp-block-paragraph">“我可以看到他投影后我的形象，我也可以控制这个形象。但我无法进入这个形象，就像你们在玩游戏的时候，无法进入到角色里面当中……不然的话就成穿越了。”</p>
+<p class="wp-block-paragraph">我总结一下就是：投影后Tulpa的视角和宿主是一样的。因此，如果你们以后见到那种自称投影后t的视角和宿主不一样的人，小心为妙。</p>
+<p class="wp-block-paragraph"><strong>2.投影的清晰度。</strong></p>
+<p class="wp-block-paragraph">你想要有多清晰就可以有多清晰。你可以投影出一块墙，然后数上面有多少块砖；过分一点，你甚至可以和你家的tulpa下五子棋。这是完全可行的。</p>
+<p class="wp-block-paragraph"><strong>3.Tulpa可以投影吗？</strong></p>
+<p class="wp-block-paragraph">当然，tulpa同样能够进行投影。但是呢，在他投影之前需要必须经过你的同意。同理，如果你看见那种tulpa投影不经过宿主本人同意而且十分不可控的情况，记得小心并且考虑一下那个人的话的真实度了。</p>
+<p class="wp-block-paragraph"><strong>4.投影和幻觉的区别。</strong></p>
+<p class="wp-block-paragraph"><span class="has-inline-color has-vivid-red-color">投影就是一种幻觉。但它比起传统的幻觉来说，更安全更稳定，且受你控制。我暂时还没有听到过投影失控的案例。</span></p>
+<p class="wp-block-paragraph"><span class="has-inline-color has-vivid-red-color">但从来没有过投影失控的案例，不代表以后也永远不会有。如果你担忧于这个问题，那么不练习投影也是可以的。</span></p>
+<p class="wp-block-paragraph"><span class="has-inline-color has-vivid-red-color">投影不是必需品！</span></p>
+<p class="wp-block-paragraph"><strong>5.关于内投影。</strong></p>
+<p class="wp-block-paragraph">关于内投影的概念在这里不会细讲。具体可以上tulpa之家看看交换的教程。</p>
+<p class="wp-block-paragraph"><span class="has-inline-color has-vivid-red-color">而在我的上篇教程中，我将投影分为内投影和外投影。但是现在我们普遍认为内投影其实就是高阶的描绘。</span></p>
+<p class="wp-block-paragraph"><span class="has-inline-color has-vivid-red-color">我和圈内的几位会投影的人讨论过，我们一致认为，内投影比起投影更偏向是描绘。内投影能做到的，描绘都能做到。</span></p>
+</div></article>
+<nav class="nav"><a href="post-584.html"><span>← 更早</span>无身体的意识——就Leviaiz《从意识形态角度谈何为tulpa》的争论</a><a href="post-597.html" style="text-align:right"><span>更新 →</span>六技能科普 by公孙明 沅空</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

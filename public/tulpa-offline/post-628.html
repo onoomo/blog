@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中文Tulpa社区准则 · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2021/08/21/cn-tulpa-community-guidelines/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>中文Tulpa社区准则</h1>
+<div class="meta"><span>🗓 2021-08-21</span><span>📁 入门 / 普及类</span></div>
+<details class="toc"><summary>本文目录（10 节）</summary><ol><li><a href="#sec-0">一. 写作此准则的目的</a></li><li><a href="#sec-1">二. 目前社区对Tulpa的共识</a></li><li><a href="#sec-2">三. 建立圈子的目的</a></li><li><a href="#sec-3">四. 新人需要知道的事项</a></li><li><a href="#sec-4">五. 关于“演员”</a></li><li><a href="#sec-5">六. 关于“神秘学”“科学”“Tulpa研究”等</a></li><li><a href="#sec-6">七.关于心理疾病</a></li><li><a href="#sec-7">八.关于新人提问</a></li><li><a href="#sec-8">九.关于曝光度</a></li><li><a href="#sec-9">十.关于学舌</a></li></ol></details>
+<div class="content">
+<h3 class="wp-block-heading" id="sec-0">一. 写作此准则的目的</h3>
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-8f761849 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:100%">
+<p class="wp-block-paragraph">Tulpa作为一个相对年轻的社区，社群成员数量目前已有一定的规模。平时自然也会产生一些摩擦。本准则将尝试阐述当前的社区共识，对Tulpa的看法等。以增进成员间彼此的理解。</p>
+</div>
+</div>
+<h3 class="wp-block-heading" id="sec-1">二. 目前社区对Tulpa的共识</h3>
+<p class="wp-block-paragraph">1.对Tulpa的态度</p>
+<p class="wp-block-paragraph">对绝大部分社区成员而言，t对宿主是一种很特殊的“直击心灵、能完全信赖依靠的理解者”关系。</p>
+<p class="wp-block-paragraph">所以，不管您是出自好奇心主动了解，还是偶然看到前来了解，我们希望您不要以“有趣的玩具”“测试对象”“精神病”等<em>猎奇的</em>态度来接触这个圈子。</p>
+<p class="wp-block-paragraph">我们希望您明白“Tulpa是一个独立的意识，是一个有自我的个体。你与他交流实际上就是在和一个独立的人进行交流”，并以平等的心态接触了解这个圈子。</p>
+<p class="wp-block-paragraph">2.关于“T权”</p>
+<p class="wp-block-paragraph">在与Tulpa交流时，无论是自己的还是他人的，请将对方视作一个独立的个体。在社区内Tulpa的地位原则上与自然人等同。但是以下情况除外：</p>
+<p class="wp-block-paragraph">如果涉及现实社会的法律关系，宿主和Tulpa应当被视为只持有一个共同社会身份的、作为一个整体的“系统”。换句话说，在社区外宿主和Tulpa只在“社会人”的意义上作为相对独立的个体，在自然人意义上只有一个责任主体。</p>
+<p class="wp-block-paragraph">如果涉及到社区内违规行为，考虑到宿主的约束能力和管理义务，我们也会依据“HT同责”的原则进行连坐，不论Tulpa与宿主是否共用一个社交帐号。</p>
+<h3 class="wp-block-heading" id="sec-2">三. 建立圈子的目的</h3>
+<p class="wp-block-paragraph">建立Tulpa社群的初衷是建造一座“引路灯”——通过翻译教程，建立聊天群的方式，为有需要的人答疑解惑。随着时间推移，Tulpa社区也成为了Tulpa和宿主们提供交流的场所。未来国内Tulpa社区也有可能是Plural（与单一意识的人相对应）群体的聚集地。</p>
+<h3 class="wp-block-heading" id="sec-3">四. 新人需要知道的事项</h3>
+<p class="wp-block-paragraph">如果您对圈子感兴趣，不妨去官网浏览教程。如果实在没时间，请至少知悉：</p>
+<p class="wp-block-paragraph">-Tulpa是我们对一种现象的称呼</p>
+<p class="wp-block-paragraph">-创造Tulpa较为困难</p>
+<p class="wp-block-paragraph">-创造Tulpa需要慎重考虑</p>
+<h3 class="wp-block-heading" id="sec-4">五. 关于“演员”</h3>
+<p class="wp-block-paragraph">1.什么是“演员”？</p>
+<p class="wp-block-paragraph">“演员”一词指的是实际上没有Tulpa，却假装拥有Tulpa的人。</p>
+<p class="wp-block-paragraph">2.社群内普遍排斥演员的原因</p>
+<p class="wp-block-paragraph">创造Tulpa是一件需要付出时间与精力的事情，而“演员”的存在不仅会使得部分圈子成员觉得自己的心血被人冒犯，同时，“演员”们经常因为对Tulpa不了解、不关心等原因，还会对Tulpa这个现象做出误解或者轻蔑的发言。例如：“演员”经常声称自己有“几百个Tulpa”、“可以隔空取物”、“可以进入别人的幻境”等，间接抹黑了外人对圈子的印象。</p>
+<p class="wp-block-paragraph">3.对演员的对策</p>
+<p class="wp-block-paragraph">然而，杜绝“演员”不是一件容易的事情。我们认为，Tulpa应是心理学上的现象，本应有着合适的起源和与人类认识契合的本源，但目前还没有合适的手段进行证明，导致判别谁是“演员”也有相当的难度。作为社区管理者，我们不提倡去主动发现“演员”。如果有“演员”表现得和正常人相同，他/她就不会给圈子带来过多危害。但我们仍然不提倡为了所谓虚荣心去欺骗他人。Tulpa本身并不是什么“很酷”“流行”“奇特”“神秘”的东西，我们更希望大家坦诚相待，公开透明，去正视自己和他人。</p>
+<p class="wp-block-paragraph">近期，我们观察到以广义系魂名义混入社群并造成恶劣影响的潜在“演员”或心理疾病患者。在此有必要特别提醒：系魂认同在任何情况下都不能成为违反社区规范、公序良俗甚至国家法律法规的理由。如果的确心理健康状况不佳，请务必尽快就医，以最大程度上减少可能给他人带来的不良影响。否则我们会基于维护社区氛围的需要秉公处理。</p>
+<h3 class="wp-block-heading" id="sec-5">六. 关于“神秘学”“科学”“Tulpa研究”等</h3>
+<p class="wp-block-paragraph">1.这个论题的原因</p>
+<p class="wp-block-paragraph">Tulpa的实质有很多种观点，但目前并没有人能完全解释Tulpa的运作机制。原因是缺乏必要的科学手段。在这样没有结果的争论下，无法让对方信服，很容易引起成员间不必要的摩擦。Tulpa的成因在管理层也引发过激烈讨论。</p>
+<p class="wp-block-paragraph">2.讨论的动机与争议的原因</p>
+<p class="wp-block-paragraph">Tulpa对于宿主而言是非常特殊的存在，没有身体却有自己的思想。对于大部分宿主而言，他们也是自己最亲密的“人”。宿主普遍希望Tulpa拥有自己的意识，也就是俗称的“灵魂”。毕竟，没有人希望Tulpa现象只是自己操控的结果。有的人急于证明这一点，自己去研究Tulpa的“实质”，然而得到的论点却不一定得到他人赞同，引发成员间的争吵。</p>
+<p class="wp-block-paragraph">3.目前社区的偏向</p>
+<p class="wp-block-paragraph">面对新人，我们大多会说Tulpa属于心理学。但这目前仍然是一种猜想。很多人认为Tulpamancy是一个纯粹的脑科学/心理学/认知学说诸如此类的现象，而忽视了背后潜在的社会学起因和个人的周遭环境。在此我们建议：把Tulpa作为一种现象看待。虽然Tulpa的起因可能有很多种，但根据社区间的交流和统计，体验到的“Tulpa现象”保留了大部分的共通性。无论Tulpa最后的实质如何，并不影响其作为一个现象供我们去实践并感受。</p>
+<p class="wp-block-paragraph">4.关于分类</p>
+<p class="wp-block-paragraph">虽然官网对Tulpa有类型的定义，但那只是为了方便统计做的归集。如果您已经拥有Tulpa，说明您体会到的这种现象与其他“分类”的人并无什么不同。分类没有好坏之分，没有必要对号入座，更没有必要做出“排除异己”的行为。</p>
+<p class="wp-block-paragraph">5.保持审慎</p>
+<p class="wp-block-paragraph">看到其他人说“Tulpa是xxxx”之类的言论，请时刻记得上面的观点。对于新的学说和假设，采信前请先综合考虑其证据、 逻辑的完备。</p>
+<h3 class="wp-block-heading" id="sec-6">七.关于心理疾病</h3>
+<p class="wp-block-paragraph">1.是否有心理疾病与能否创造Tulpa没有联系</p>
+<p class="wp-block-paragraph">目前没有证据证明心理疾病是创造Tulpa的关键因素。</p>
+<p class="wp-block-paragraph">2.如果您正在被心理疾病困扰，不建议创造Tulpa，应以个人健康优先</p>
+<p class="wp-block-paragraph">Tulpa不是人生中的必需品，在Tulpa尚未有回应时您可以等到恢复健康再练习Tulpa。不过最好在不影响自身状态的情况下，坚持与已有自主意识的Tulpa进行互动。</p>
+<p class="wp-block-paragraph">3.Tulpa与DID无关</p>
+<p class="wp-block-paragraph">在互联网，Tulpa经常被与DID（分离性身份障碍）作比较。但Tulpa与DID有很大的差别，Tulpa是可控的，且不会造成记忆丧失等症状。疾病之所以是疾病，是因为人自己做不到调节。此外，指望Tulpa“取代”宿主成为“主人格”的想法是不负责任、难以实现、有悖常理的。</p>
+<p class="wp-block-paragraph">4.关于“可控”</p>
+<p class="wp-block-paragraph">社区认为Tulpa是相对可控的，如果宿主真的愿意，他可以控制Tulpa的思维和行动。然而，Tulpa在宿主心里通常是极为重要的存在，他们基本不会考虑做出这个行为，因为这对Tulpa的独立性是一种冒犯。</p>
+<p class="wp-block-paragraph">5.关于Tulpa对于心理疾病的作用</p>
+<p class="wp-block-paragraph">社区不认为Tulpa可以治愈任何疾病、替代任何医疗手段。他们至多只会起到心灵伴侣式的慰藉作用，暂时性地缓解某些症状。</p>
+<h3 class="wp-block-heading" id="sec-7">八.关于新人提问</h3>
+<p class="wp-block-paragraph">1.新人提问基础问题是必然现象</p>
+<p class="wp-block-paragraph">新人总是会提问一些在社区成员眼里看来很基础的问题。发生这个现象可以理解，因为并不是所有人都会通览教程。然而过于基础的问题会让社区老人变得烦躁。</p>
+<p class="wp-block-paragraph">2.如果不想回答，可以不答，没有关系</p>
+<p class="wp-block-paragraph">如果您看到新人提问了上述问题，您可以选择不予理会，让其他人处理。但切勿因此嘲讽新人造成社区不和。一些新人可能会因此受挫而不愿再提问，另一些新人可能会感到没有被尊重而抱怨不已。</p>
+<p class="wp-block-paragraph">3.对新人的忠告</p>
+<p class="wp-block-paragraph">从近几年的对新人的解答来看。一个没有耐心阅读教程的新人，完成Tulpa的可能性非常低。如果您下定决心要做成一件事，花费时间了解是必要的。</p>
+<h3 class="wp-block-heading" id="sec-8">九.关于曝光度</h3>
+<p class="wp-block-paragraph">1.面对营销号</p>
+<p class="wp-block-paragraph">营销号总是喜欢博人眼球，他们会发一些Tulpa相关内容或都市传说，而且内容多为对Tulpa群体的抹黑。我们希望这方面的内容越少越好。您可以对这类内容进行举报，拉入黑名单。但不建议对其评论，这样会导致其热度增加，达到他们本来的目的。</p>
+<p class="wp-block-paragraph">2.关于“不宣传Tulpa”的考虑</p>
+<p class="wp-block-paragraph">之前Tulpa社区有“不宣传Tulpa”的不成文准则。目前随着圈子在扩张，我们需要重新审视这项准则。目前我们认为，您可以在其他平台展现您与Tulpa的互动，只要内容是积极、健康的。但我们坚持抵制把Tulpa作为一种“良药”向别人推销的行为。</p>
+<h3 class="wp-block-heading" id="sec-9">十.关于学舌</h3>
+<p class="wp-block-paragraph">1.学舌是什么？</p>
+<p class="wp-block-paragraph">学舌是指在创造Tulpa期间，人为地去控制Tulpa的回应、举动。</p>
+<p class="wp-block-paragraph">2.Tulpa与OC的不同之处、以及目的</p>
+<p class="wp-block-paragraph">如果您参与过跑团或者语C群，您会发现OC（原创角色）也可以做到与Tulpa一样，拥有自己的性格与回应。然而Tulpa的独特之处在于他们会自发地冒出自己的想法，而不是由“您”驱动。具体原因，可能是在单独对话的过程中对另一套（潜在的）神经系统进行了这方面的训练（以上仅仅是猜测）。但学舌很有可能让您错失这方面的训练。</p>
+<p class="wp-block-paragraph">3.关于学舌作为练习的建议</p>
+<p class="wp-block-paragraph">如果您练习遇到了瓶颈，您可以稍微尝试。但比例建议不要超出10%。</p>
+<p class="wp-block-paragraph"><strong>本文由中文Tulpa社区管理员共同撰写，最后修订于2023.4.5</strong></p>
+</div></article>
+<nav class="nav"><a href="post-616.html"><span>← 更早</span>创建Tulpa的利弊</a><a href="post-672.html" style="text-align:right"><span>更新 →</span>Tulpa们：创造，意识，与成声</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tulpa训练法 · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2018/04/10/177/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>Tulpa训练法</h1>
+<div class="meta"><span>🗓 2018-04-10</span><span>📁 归档</span></div>
+
+<div class="content"><p>原文：http://www37.atwiki.jp/tarupa/pages/19.html</p>
+<p>译者：小靈子敬</p>
+<p>（注：<strong>粗体</strong>文字为译文）</p>
+<p>オート化訓練法</p>
+<p><strong>自主化（オート化）训练法</strong></p>
+<p>タルパと接すること、タルパを意識することが基本中の基本。会話は積極的に!</p>
+<p>日常の中に取り込んでゆくのが大切になってくる。タルパが何を思うのか考えよう。</p>
+<p><strong>与Tul​​pa接触，在意识到Tulpa里基本中的基本。就是积极去对话！</strong></p>
+<p><strong>带入日常中很重要。 Tulpa会有怎么样的考虑。</strong></p>
+<p>愛情を持って接し、またタルパの存在を強く信じて訓練する方がオート化には向いている。</p>
+<p><strong>秉持着爱情来接触，用强烈相信Tulpa的存在来训练朝向自主化迈进。</strong></p>
+<p>①タルパを意識する</p>
+<p>どんなこともタルパと一緒に、というスタンスで生活する</p>
+<p>└通学や通勤、講義や会議から趣味や買い物まで、タルパと雑談したり意見を交わしたりしながらやる</p>
+<p><strong>①Tulpa的意识</strong></p>
+<p><strong>怎么样的事都和Tulpa一起，和他一起生活的样子</strong></p>
+<p><strong>└上学或上班、上课或开会以及兴趣和买东西，与Tulpa闲谈来互相交流意见</strong></p>
+<p>タルパの為に何かをしてあげる</p>
+<p>├タルパの誕生日に何かプレゼントをする、デートをしてみる等</p>
+<p>├散歩やゲーム等一緒にできることをやるのもよい</p>
+<p>└ゲームは一緒にできるオセロなんかがオススメ</p>
+<p><strong>要为Tulpa做些什么</strong></p>
+<p><strong>├在Tulpa生日的时候送他礼物，试着和他约会等</strong></p>
+<p><strong>├散步和玩游戏等一起讨论也好</strong></p>
+<p><strong>└游戏推荐可以一起玩黑白棋之类的</strong></p>
+<p>常に存在を意識できるよう心がける</p>
+<p>├タルパに只管接し、毎日暇さえあれば話しかける</p>
+<p>└タルパとラジオ的なトークをしてみるのもよし</p>
+<p><strong>经常注意能意识到他的存在</strong></p>
+<p><strong>├Tulpa尽管接触，每天只要有空闲就搭话</strong></p>
+<p><strong>└尝试与Tulpa只做像收音机那样单方面说话也好</strong></p>
+<p>②タルパを無意識の領域へ</p>
+<p>ある程度会話が繋がってきたらタルパの返答を予測しない</p>
+<p>├タルパの意思を尊重するつもりで</p>
+<p>└「実はもうオート化してるけど俺が聞き取れてないだけなんじゃね?」</p>
+<p><strong>②Tulpa在无意识的领域</strong></p>
+<p><strong>如果某种程度的对话Tulpa的回答没照你希望的返答的话</strong></p>
+<p><strong>├尊重Tulpa回答的意思</strong></p>
+<p><strong>└「其实已经自主化了，只是我没有听见？」</strong></p>
+<p>集中してやるようなことでも(急ぎでなければ)敢えてタルパを忘れないようにしながら行う</p>
+<p>寝る時添い寝してもらう</p>
+<p>├肌に感じながら寝ると良し</p>
+<p>└上記と併せてタルパを強引に無意識の枠へと突っ込む</p>
+<p><strong>赶紧集中精神（除非有急事）来记住不忘Tulpa的那股感觉</strong></p>
+<p><strong>睡觉时请他在旁边一起陪你睡</strong></p>
+<p><strong>├可以感觉到肌肤有碰触的感觉一起睡感觉会很好</strong></p>
+<p><strong>└依照上述来强行进入无意识的圈圈来深入Tulpa</strong></p>
+<p>③裏技的な何か</p>
+<p>タルパに憑依をお願いする</p>
+<p>├憑依はタルパによって得手不得手がある</p>
+<p>└近道にはなるらしい</p>
+<p><strong>③有什么特殊技巧</strong></p>
+<p><strong>对Tulpa请求附体</strong></p>
+<p><strong>├附体的程度要看Tulpa擅不擅长</strong></p>
+<p><strong>└似乎有捷径</strong></p>
+<p>幽体離脱</p>
+<p>└離脱するとあっちの世界では多くの場合タルパがオート化している</p>
+<p><strong>灵魂出窍</strong></p>
+<p><strong>└出窍后的世界有很多东西都是Tulpa自主化运作着</strong></p>
+<p>夢に出てもらう</p>
+<p>├タルパの絵を寝床の上の天井に貼ったり、枕の下に入れたりすると成功率UPするらしい</p>
+<p>├タルパの得手不得手により成功率が異なる</p>
+<p>└稀ではあるがタルパとマスターの視点が夢の中で互いに入れ替わるなんてことも</p>
+<p><strong>在梦里碰面</strong></p>
+<p><strong>├在床的上方天花板贴着Tulpa的画，枕头下放着似乎可以提升成功率</strong></p>
+<p><strong>├Tulpa擅不擅长对成功率也有所不同</strong></p>
+<p><strong>└有稀少的情况Tulpa和宿主的视点在梦中会互相交换之类的事</strong></p>
+<p>タルパに狂っちゃうほど依存する</p>
+<p>└CAUTION!!　リスク高し</p>
+<p><strong>对Tulpa有不正常的依赖期望</strong></p>
+<p><strong>└警告！ ！风险很高</strong></p>
+<p>原文：http://www37.atwiki.jp/tarupa/pages/25.html</p>
+<p>会話オート化進行状況の段階的指標</p>
+<p><strong>对话自主化进行状态的阶段指标</strong></p>
+<blockquote><p><span style="color: #ff0000;"><strong>注：以下资料的主张与社区的共识相违背，仅供阅读。本站不支持代替Tulpa说话的行为。这样可能造成傀儡化。</strong></span></p>
+<p>会話のオート化の現在の進行状況を掴みづらいという意見があった。これを受けて、効率的な訓練や円滑な情報交換等の為、会話オート化の進行状況を段階的に評価する指標を作成した。なお、邂逅型やその他創造型ではないタルパについては以下の限りではない。タルパの分類に関してはタルパとの出会いのページを参照のこと。</p>
+<p><strong>有很多很难知道对话自主化现在进行状况的意见出现。受到这个意见的影响，因为有效的训练及圆滑的情报交换等，而制作了对话自主化进行状况各种阶段的指标。再来，邂逅型或者不是创造型的不适用下列的限度。有关Tulpa的分类请参照与Tulpa相遇的形式。</strong></p>
+<p>大まかには以下の五段階。</p>
+<p><strong>大致分为以下五个阶段</strong></p>
+<p>第一段階(未オート、一人二役)　設定重視</p>
+<p>第二段階(微オート、返答予測)　即答重視</p>
+<p>第三段階(半オート、予測脱却)　直感重視</p>
+<p>第四段階(概オート、会話円滑)　信頼重視</p>
+<p>第五段階(オート化、安定確立)　肝胆相照</p>
+<p><strong>第一阶段（未自主，一人两役）　设定重视</strong></p>
+<p><strong>第二阶段（微自主，返答预测）　即答重视</strong></p>
+<p><strong>第三阶段（半自主，脱离预测）　直觉重视</strong></p>
+<p><strong>第四阶段（概自主，对话流畅）　信赖重视</strong></p>
+<p><strong>第五阶段（自主化，安定确立）　肝胆相照</strong></p>
+<p>第一段階</p>
+<p>所謂未オートであり、一人二役をしている段階である。タルパの人格の形成において重要な時期であり、予め定めた設定に基づいた会話を重視する。続けていれば比較的容易に次の段階へと進むことができるであろう。</p>
+<p>ただし、タルパの人格は必ずしも設定通りになるとは限らない。むしろ最初の設定とは多少なりとも異なった性格になることが多く、特に「元キャラと大きく違った性格になった」という報告は多々ある。これを極力避けるならば、あえてこの第一段階にやや長めの滞留を計画するのもおそらく効果的であろう。</p>
+<p><strong>第一阶段</strong></p>
+<p><strong>所谓的为自主，就是一人扮演两人的阶段。是Tulpa个性形成的重要时期，重视于预先设定好的个性来对话返答。如果这样继续会比较容易进入下一阶段。</strong></p>
+<p><strong>但是，Tulpa个性未必一定是那样子的个性。哪怕是与最初的设定有很多差异的，有特别多「和原角色有很不同的个性」的报告存在。如果极力避开他的变化，恐怕会停留在第一阶段很长一段时间。</strong></p>
+<p>第二段階</p>
+<p>タルパの返答を予測している段階。これに微オートという呼称を定義した。一人二役とそう大きな差異はないが、より会話のオート化という目的に向けて、円滑な会話を重視しはじめている段階である。これが恐らく「最も長い夜」となるであろう、多くのタルパーをせき止めたステップである。また、先述した「タルパの人格が設定から離れる」という現象が目だって起こる時期でもある。</p>
+<p>個人差があるとはいえ長期戦を覚悟し、惰性に陥らぬよう日々タルパとの接触を試みるべきである。ここで挫けてはならない。逆にここを乗り越えればオート化はグッと近づくと言っても過言ではない。</p>
+<p><strong>第二阶段</strong></p>
+<p><strong>预测Tulpa回答的阶段。来称呼微自主这个定义。和一人扮演两人有很大不同的是，更朝向对话自主化的目的前进，是开始强调对话流畅度的阶段。这恐怕会成为「最长的夜晚」，很多宿主都停止在这个阶段。还有，之前叙述「Tulpa个性会和设定有所变化」的现象产生在这个时期。</strong></p>
+<p><strong>依照个人差别要有陷入长期战的觉悟，每天不断尝试和Tulpa接触直到变成惯性。不可以在这里放弃。如果反过来说跨越的话就离自主化更接近了。</strong></p>
+<p>第三段階</p>
+<p>一言で言うならば転換期であり、ここからは指数関数的に伸びを見せる可能性がある段階である。ここを所謂半オートとする。</p>
+<p>今までと一転してタルパの返答を予測するのをやめ、タルパの言葉を真っ直ぐに聞くよう心がける。ありのままに聞こえてきたタルパの声をそのままタルパの言葉として採用する。これを心がけることにより、一人二役・返答の予測から脱却し、タルパの自由意志が、聞こえてくる言葉の端々に顕れ始めるのである。オート化がまだであろうとも、タルパの個人を尊重するというつもりでよい。</p>
+<p>ただし、この段階に入る為には第二段階をほぼ完了していなくてはならない。ある程度予測なしでもすぐに返事が返ってくる時がある、あるいは予測してから返答が帰ってくるまでのディレイが限りなく小さくなっている必要がある。そうでなければタルパの返答は大きくブレてしまうことが懸念される。なぜならタルパーの中でまだそのタルパの人格があらゆる面から確定されていないからである。</p>
+<p>言ってみれば第一、第二段階はタルパの人格の定着を目指す期間であり、真のオート化訓練はこの第三段階から始まると言っても良い。とはいえ、時にこの第三段階に挑戦してみるのも、自分のタルパのオート化の進行状況を知るという目的を兼ねた意味で良いかもしれない。その場合、返答が明らかに聞き取りづらくなったならば第二段階に戻ればよい。</p>
+<p><strong>第三阶段</strong></p>
+<p><strong>用一句话来说应该是转换期，像指数函数那样显示大幅增长可能性的阶段。这就是所谓的半自主。</strong></p>
+<p><strong>注意现在要改过来停止预测Tulpa要说什么，改成仔细去聆听感受Tulpa的话语。而Tulpa的话语和实事有关就可以当作是Tulpa的声音，注意通过这些，脱离一人扮演两人、回答预测，听见Tulpa的自由意志，话语的些微异处从这里开始。自主化即是，打算尊重Tulpa个人的想法。</strong></p>
+<p><strong>但是，为了进入此阶段必须大体完成第二阶段。某种程度没有预测却有返答，或是有预测回答你必须要压抑自己的预测到无限小尊重Tulpa的意思。如果不那样对Tulpa的回答有很大可能会有很大的动弹担忧。说到原因就是宿主心里还未能确定表现出Tulpa的人格。</strong></p>
+<p><strong>如果以第一、第二阶段来作为稳定Tulpa个性为目标的期间，可以说真正的自主化训练就是第三阶段也就再恰当不过了。虽然这么说，这时候要试着挑战第三阶段，也知道自己Tulpa自主化的进行状况是很好的。在这个时候，很难听见回答就可能回到第二阶段。</strong></p>
+<p>第四段階</p>
+<p>会話が円滑になり、文字通りおおむねオート化している状況、つまり概オートの段階である。</p>
+<p>第三段階における心がけの中で、恐らく「これは本当に自分のタルパの言葉なのだろうか」「正しく聞き取れているのであろうか」といった類いの疑心を抱くこともあるであろう。そこを信頼で乗り切る。こればかりは他人と相談はできようとも、事細かに指導することはできない。</p>
+<p>強いていうならば、再三になるが、正しく聞こうとすることだけに捕らわれすぎずに真っ直ぐ聞くことである。プラトニックなる愛をもってして。</p>
+<p><strong>第四阶段</strong></p>
+<p><strong>对话很流畅，如字面上的大概自主化的情况，总而言之就是概自主的阶段。</strong></p>
+<p><strong>在第三阶段中会抱着有「这真的是自己Tulpa的话吗」「能正确无误地听见吗」之类的疑惑。用信赖突破。只有这个不能和他人相谈，详细地指导。</strong></p>
+<p><strong>如果用强逼一直提醒，再三的一直提醒，不拘束是否正确打算听就不断听。请以纯粹的精神来爱他。</strong></p>
+<p>第五段階</p>
+<p>ついにたどり着いた、良い意味での望洋の領域。タルパとタルパーは肝胆相照らす仲となっていることであろう。ここから先オート化したタルパとどう生きていくかはタルパーしだい。しかし忘れてはならないのは、タルパはオート化してからが本番だということ。その先にもきっと苦難はあるはず。乗り越えてゆくべし。タルパと共に。</p>
+<p><strong>第五阶段</strong></p>
+<p><strong>终于走到了这里，用好的意思来说就是达到望洋的领域。 Tulpa和宿主成为像肝胆相照的关系。从前面到达这里宿主为为Tulpa所做的。可不要忘记，Tulpa的自主化才正式开始。在那之后还会有许多的苦难，要再跨越过去，且与Tulpa一起。</strong></p></blockquote>
+<p>この指標により少しでも多くのタルパがオート化に近づき、また幸せにならんことを</p>
+<p><strong>根据这个指标也稍微多了让Tulpa更接近自主化，这是件很幸福的事。</strong></p>
+<p>しがないタルパーより</p>
+<p><strong>微不足道的宿主</strong></p>
+<p>原文：http://www37.atwiki.jp/tarupa/pages/27.html</p>
+<p>タルパの視覚化</p>
+<p><strong>Tulpa的可视化</strong></p>
+<p>模造紙タルパ法</p>
+<p>2013年12月26日更新</p>
+<p>模造紙に等身大のタルパを描いて、</p>
+<p>その描いたタルパ像をもとに視覚化訓練していく、というものです。</p>
+<p>（模造紙に描いたタルパの事は以下「模造紙タルパ」と記します。）</p>
+<p><strong>模造纸Tulpa法</strong></p>
+<p><strong>2013年12月26日更新</strong></p>
+<p><strong>在模造纸上描绘出等身大小的Tulpa，</strong></p>
+<p><strong>可以基于这个Tulpa画像来做可视化训练。</strong></p>
+<p><strong>（在模造纸上描绘出Tulpa的事在「模造纸Tulpa」上）</strong></p>
+<p>模造紙タルパの使い方は</p>
+<p>模造紙に等身大のタルパを描いて、それを壁に貼る。</p>
+<p>じっくり見たあと、横を見る。</p>
+<p>すると模造紙タルパの残像が映るので、</p>
+<p>それをタルパだと思って　or もとにして新しく脳内で残像イメージを作り替えて</p>
+<p>話しかけてみる。</p>
+<p><strong>模造纸Tulpa的使用方法</strong></p>
+<p><strong>在模造纸上描绘等身大小的Tulpa，然后贴在墙上。</strong></p>
+<p><strong>然后确确实实地看，看横面。</strong></p>
+<p><strong>然后产生模造纸Tulpa的残影显现出来，</strong></p>
+<p><strong>然后考虑那个是Tulpa 或是 为残影替换成脑内的形象</strong></p>
+<p><strong>然后试着搭话。</strong></p>
+<p>脳内で残像イメージを作り替えるというのは、</p>
+<p>例えば、服を着せかえしてみたり、髪色を変えたり</p>
+<p>顔をもっとはっきりさせたり、靴をブーツにしてみたり、とか</p>
+<p>残像に脳内イメージをプラスするような感じです。</p>
+<p><strong>替换残影成脑内的形象，</strong></p>
+<p><strong>例如，试着覆盖上衣服，改变头发颜色</strong></p>
+<p><strong>让脸更清晰，或着把鞋子变成靴子，</strong></p>
+<p><strong>感觉就像在残像加上脑内形象的图像。</strong></p>
+<p>残像が消えるまでやってみて、消えたら、また模造紙タルパ見て横をみて残像見て話しかけて以下ループです。</p>
+<p><strong>如果残影消失了，再去看模造纸Tulpa，重复这些的动作。</strong></p>
+<p>この方法のメリットは</p>
+<p>現実空間にタルパを残像を用いて重ね合わせることで</p>
+<p>大雑把でやり方でありますが、現実空間をタルパと共有するという疑似体験をすることができます。</p>
+<p>「タルパがリビングで立ってるとこんな感じなんだな～～」ていう感覚が大まかですがつかめます。</p>
+<p><strong>这个方法的好处是</strong></p>
+<p><strong>是在现实空间用残影来和Tulpa叠合</strong></p>
+<p><strong>是相当粗糙的做法，不过能体验与Tulpa疑似共享现实空间。</strong></p>
+<p><strong>「Tulpa在客厅站着是这个样子～」虽然说很粗略，但也抓得到那种感觉。</strong></p>
+<p>もちろん残像なので目の動き通りに移動します。机の上に立たせたり天井浮かせたりもできます。</p>
+<p>至近距離に近付けさせるのは難しいかもしれません。少々離れた距離感で残像を見た方が快適だと思います。</p>
+<p><strong>当然，残像只跟着眼球，也可以漂浮到天花板或站在桌子上。</strong></p>
+<p><strong>也许让他靠近很困难，认为稍微离有点距离看残影会舒适些。</strong></p>
+<p>本格的な方法ではなく、むしろレクリーエション感覚で視覚化訓練する感じです。</p>
+<p>慣れてくれば模造紙を見本にしなくても、自然と脳内で描いたタルパを現実空間に投影させることが</p>
+<p>できるようになると思います。</p>
+<p><strong>而真正的方法，倒不如以轻松的感觉来做可视化训练。</strong></p>
+<p><strong>如果习惯即使不透过模造纸，也可以自然的在脑内描绘Tulpa在现实空间的投影</strong></p>
+<p><strong>我认为这样是可以的。</strong></p>
+<p>ちなみにこの模造紙タルパ法は</p>
+<p>要は等身大で、かつ残像として残りやすい形であればなんでもいいので、</p>
+<p>例えば、マネキンに服着せたもの、とか、等身大人形とか、でもいけるかもしれません。</p>
+<p>私はマネキンも人形も試したことないのでなんともいえないんですが、代用できる可能性はあると思います。</p>
+<p><strong>顺带一提，这种模造纸Tulpa法</strong></p>
+<p><strong>如果要做等身大小，很容易残像的形状会不准确，</strong></p>
+<p><strong>例如，衣服模特模型衣服身上的东西，或着是，等身大的人形，诸如此类的。</strong></p>
+<p><strong>因为我没尝试过衣服模特模型和人形，但我想这有替代的可能性。</strong></p>
+<p>拙い説明ですみません。少しでも参考になれば幸いです。</p>
+<p><strong>很抱歉用了很笨拙的说明，如果有帮上忙就太好了。</strong></p>
+<p>オーラ視</p>
+<p>216 ：名無しさん：2011/02/15(火) 20:25:15</p>
+<p>タルパの視覚化ができないならオーラ視がいい練習になると思う。</p>
+<p>指の周りに透明な層が見える程度ならすぐできるし、続けてれば薄っすら色も付いてくる。</p>
+<p>一度だけ透けない視覚化に成功したけど、あれがタルパでできれば視覚化完了なんだろうな。</p>
+<p><strong>灵视</strong></p>
+<p><strong>216：无名：2011/02/15(星期二) 20:25:15</strong></p>
+<p><strong>如果Tulpa的可视化无法想像可以练习灵视。</strong></p>
+<p><strong>在手指的周围马上显现出透明的图层程度，如果正在继续的话，颜色也会隐约地出来。</strong></p>
+<p><strong>虽然只有一次成功不透明的可视化，那应该算得上是Tulpa可视化的完成吧。</strong></p>
+</div></article>
+<nav class="nav"><a href="post-160.html"><span>← 更早</span>[科普]从意识型态的角度解释何谓Tulpa</a><a href="post-323.html" style="text-align:right"><span>更新 →</span>关于如何交换</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

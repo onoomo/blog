@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>创建Tulpa的利弊 · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2021/05/29/pros-cons/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>创建Tulpa的利弊</h1>
+<div class="meta"><span>🗓 2021-05-29</span><span>📁 入门 / 普及类</span></div>
+
+<div class="content">
+<p class="wp-block-paragraph">文章出处：https://tulpa.io/pros-cons</p>
+<p class="wp-block-paragraph">译者：看山、檬虎</p>
+<p class="wp-block-paragraph">译者注：</p>
+<p class="wp-block-paragraph">System，可以指代脑子中的意识系统，此处翻译为脑中系统或系统</p>
+<p class="wp-block-paragraph">就像在创建Tulpa需要考虑很多一样，最值得考虑的应该是创造Tulpa是否为最好的决定。这里有些值得考虑的优点和缺点（不一定完整）。</p>
+<p class="wp-block-paragraph"><strong>优点</strong><strong>:</strong></p>
+<ul class="wp-block-list"><li><strong>友谊</strong>。宿主创建Tulpa后很少孤独。一个Tulpa可以在情感上支持你。因为他们随时在你身边，他们可以在你有困难的时候倾听你并帮助你。</li><li><strong>Tulpa们通常比你更加了解你自己。</strong>因为Tulpa和宿主互相理解的程度比脑内系统外任何人的程度都深，因此他们的感情会很深。</li><li>Tulpa让你<strong>更能适应周遭环境。</strong>一个身体里有多个具有不同兴趣和才能的人可以让人在工作和学习上更多才多艺。（注：技能需要学习，创造一个科学家tulpa并不会让你（们）凭空多出相应的知识，你们的知识库是共享的。）</li><li>Tulpa和宿主可以从不同的方面来帮助解决问题，并从不同角度来思考问题。比如说一起做一道数学题或者写电脑程序。</li><li><strong>第二意见。</strong>Tulpa和宿主之间有着不同的意识形态和价值观。他们可以提供建议，想法，和批评，并阐明宿主出于偏见而不会考虑的观点。(但是，这项能力无法与现实里的他人相比，尤其是少数群体。就好比说，如果有人想了解女性的经历，他们就不应该为了这个目的而创造一个女性的Tulpa，而应该倾听来自不同背景的女性的经历)</li><li><strong>洞察力</strong>：Tulpa可以帮助宿主反省，铭记，自我改进，他们也可以直接帮助你冥想和做清明梦。帮助冥想和清明梦的能力因t而异（因人而异）。</li><li>更敏锐的记忆：Tulpa的记忆权限通常没有宿主那么高，但是他们可以负责想起或者保存宿主没有注意的细节</li><li>附加合作。Tulpa在学会附体、在前方掌管身体、交换等技能后，在可以在负责的程度上，帮助宿主来分担一些工作上的问题和日常任务。但是创建Tulpa的目的绝对不能是仅仅为了让另一个人做所有的活，或者被强迫去干宿主的工作。</li></ul>
+<p class="wp-block-paragraph"><strong>缺点及重要考虑事项</strong><strong></strong></p>
+<ul class="wp-block-list"><li>Tulpa<strong>不会总是同意</strong>宿主，做宿主让他们干的事情，或者甚至赞同宿主做的事。由于通过Tulpa语精简交流的方式，他们也许能够比人类更容易理解你的动机，但是这并不意味着他们总会同意你的感受和逻辑。</li><li><strong>交流很重要。</strong>仅仅是因为Tulpa和你共享大脑和使用Tulpa语，并不代表他们可以自动理解任何事。许多问题的出现都是由于缺乏沟通。因此准备好多交流并且学会坦诚相待。</li><li>Tulpa们有时候会很自私，很残忍，就像一个实体的人可以做到的一样。<strong>争论和误解</strong>可能会发生在Tulpa和宿主身上，并且像之前提到的一样，重要的是，Tulpa和宿主要相互沟通他们的愿望和需求，就像他们与其他人一样。</li><li>Tulpa有可能想要一段自己掌握肉体的时间，但是宿主不一定乐意或者无法提供。如果Tulpa想要和物质世界互动，那么<strong>时间管理</strong>非常重要。</li><li><strong>隐私</strong>对Tulpa和宿主而言很难协商。Tulpa可能会在宿主想要独处的时候粘着他，反之亦然。记忆共享意味着双方之间没有任何秘密或很少秘密。当一方正在控制身体，而另一方无法脱离对身体的感知时，隐私在一个人在控制身体，而另一个控制者只能选择紧紧跟随身体知觉时不存在。即使没有控制身体的人有可能达到一个非常休眠的状态，但是他们很可能仍然有发生的事情的记忆。</li><li></li><li>总的来说投影，甚至Tulpa练习本身，需要<strong>打破许多精神上的壁垒</strong>，其中一些是有充分理由的。即使通过投影产生的幻觉是可控制的，且自身诱发精神分裂症是荒诞的说法，但是在极端状况中，投影不会促进痛苦是不能被担保的，或者至少让人分心。通过练习改变一个人对感官输入的知觉时，一定要保持小心和自制力。</li><li>一个Tulpa可能有着与宿主截然不同的兴趣，或者是就这一点而言，相互冲突的兴趣。</li><li>创建Tulpa需要<strong>时间，努力和承诺</strong>。一个成熟的Tulpa能够离开宿主一段时间。然而，就像现实生活中的友谊一样，如果他们太久不交流，Tulpa和宿主可能会彼此疏远。</li><li>创建Tulpa是一个<strong>终生的决定</strong>。除非Tulpa消散，Tulpa将会陪伴你一生。撇开所有的道德问题不谈，消散并不总是万无一失，同样一个有知觉的、根深蒂固的Tulpa也不会总是轻易消失，或者就此悄无声息地消失。</li><li>Tulpa练习本身会在非常非常深的层次上重新塑造大脑，而且长期的效果到现在仍是未知。</li><li>Tulpa是或者非常像另一个蛰居在大脑里的意识。消散牵扯到很多<strong>道德伦理</strong>的问题，并且最重要的是如果肉体出现了什么问题，Tulpa随之而去。</li><li>和宿主一样，Tulpa也会有自己的<strong>精神和情感问题</strong>。这些问题往往不能简单地“赶走”，就像宿主不能“就这样赶走”抑郁或焦虑一样。主人也必须善待和尊重他们的Tulpa。Tulpa，不管他们是否“真正”有意识，会与有肉体的人以相同的方式运作。虐待Tulpa会导致他们的情感上被伤害，就像一个被虐待的肉体所显示的一样。</li></ul>
+<p class="wp-block-paragraph">如果你是目前以一个人的形式在身体内存在，因为你正在让自己变成多意识体，<strong>造一个</strong><strong>Tulpa</strong><strong>可能会给你带来污名</strong>（不止一个人共享一个身体）。这种污名来自社会和医学界。在社交上,人们被告知幻灵术后会感到恐惧和无知。你可能会经历失去工作、排挤等。人们把Tulpa等同为DID（此前名人格分裂），OSDD（此前名DDNOS）（DDNOS：共享记忆但是不同意识占据身体，导致痛苦的障碍—译者注）是很常见的事，并且他们会尝试给你一个虚无的诊断，无论你呈现给了他们多少相反的证据。<strong></strong></p>
+<p class="wp-block-paragraph"><strong>不要因为以下原因创造一个Tulpa</strong>用于治疗抑郁或焦虑。Tulpa们不是治疗任何痛苦的万灵药，就像任何有躯体的人一样。(注意:创建一个Tulpa来“治愈”抑郁与创建一个Tulpa或在抑郁时得到一个Tulpa的支持是不同的。)</p>
+<p class="wp-block-paragraph">   用来治疗孤独或孤立。Tulpa可能会有所帮助，但它们不能取代真实社交生活。</p>
+<p class="wp-block-paragraph">   类似:代替一个有肉体的人。</p>
+<p class="wp-block-paragraph">   作为一种让死去的亲人“活着”的方式。</p>
+<p class="wp-block-paragraph">   作为被虐待对象。</p>
+<p class="wp-block-paragraph">   成为“现实生活中的[虚构人物]”。(注:这与Tulpa的外形和/或性格与虚构人物相似是不一样的。)</p>
+<p class="wp-block-paragraph">   让别人替你做你所有的工作，或者把你不想要的任务强加给别人。(注:这与Tulpa想和宿主（原文：系统中的成熟成员—译者注）自愿分担责任和任务不同。)</p>
+</div></article>
+<nav class="nav"><a href="post-597.html"><span>← 更早</span>六技能科普 by公孙明 沅空</a><a href="post-628.html" style="text-align:right"><span>更新 →</span>中文Tulpa社区准则</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

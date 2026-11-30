@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>杂谈 · TULPA之家 离线存档</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f3f5;color:#333;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;font-size:16px;line-height:1.75}
+a{color:#1d87c4;text-decoration:none}
+a:hover{text-decoration:underline}
+header{background:#fff;border-bottom:1px solid #e5e5e5;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:10}
+.brand{font-size:26px;font-weight:600;color:#1b6fc4;letter-spacing:.5px}
+.icons{display:flex;gap:10px}
+.icon{width:42px;height:42px;background:#f3f3f3;border:0;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#444;cursor:pointer}
+.icon:hover{background:#e9e9e9}
+#nav{display:none;position:absolute;right:22px;top:60px;max-height:70vh;overflow-y:auto;background:#fff;border:1px solid #ddd;box-shadow:0 4px 14px rgba(0,0,0,.12);padding:8px 0;min-width:170px}
+#nav a{display:block;padding:8px 18px;font-size:15px;color:#333}
+#nav a:hover{background:#f5f8fb;text-decoration:none}
+.wrap{max-width:780px;margin:18px auto 40px;padding:0 12px}
+.card{background:#fff;border:1px solid #e3e3e3;border-radius:2px}
+.pad{padding:22px 28px}
+h2{font-size:25px;font-weight:500;color:#333;margin:0 0 18px}
+h3{font-size:20px;font-weight:500;color:#444;margin:26px 0 10px}
+p{margin:12px 0}
+.meta{display:flex;align-items:center;gap:22px;color:#909090;font-size:14px;padding:12px 0;border-top:1px solid #eee;border-bottom:1px solid #eee;margin-bottom:18px}
+.sep{height:5px;background:#d9d9d9;margin:0;border:0}
+.date{color:#555;font-size:15px;margin-left:2px}
+.post-row{margin:7px 0;line-height:1.85}
+.post-row.pinned{margin:14px 0 18px}
+.post-row.pinned a{font-size:22px;font-weight:700;color:#1779b8}
+.post-row a{font-size:16px}
+.widget{background:#fff;border:1px solid #e3e3e3;margin:16px 12px}
+.widget h2{font-size:18px;margin:0;padding:12px 18px;background:#fafafa;border-bottom:1px solid #eee}
+.widget ul{list-style:none;margin:0;padding:0}
+.widget li{border-bottom:1px solid #eee;padding:9px 18px;font-size:15px}
+.widget li:last-child{border-bottom:0}
+.cnt{color:#999;font-size:14px}
+.search{display:flex;gap:8px;padding:14px 16px}
+.search input{flex:1;padding:9px 12px;border:1px solid #ccc;font-size:15px;outline:none}
+.search button{background:#1e88c8;color:#fff;border:0;padding:0 20px;font-size:15px;cursor:pointer}
+.hint{color:#888;font-size:13px;padding:0 16px 14px}
+.topsearch{display:none;background:#f6f6f6;border-bottom:1px solid #e5e5e5;padding:9px 16px}
+.topsearch form{display:flex;gap:8px;max-width:780px;margin:0 auto;align-items:center}
+.topsearch .tsico{font-size:18px;color:#888}
+.topsearch input{flex:1;min-width:0;padding:8px 10px;border:1px solid #ddd;background:#fff;font-size:15px;outline:none}
+.topsearch button{background:#1e88c8;color:#fff;border:0;padding:8px 18px;font-size:15px;cursor:pointer}
+.ts-count{color:#888;font-size:13px;margin:0 0 12px}
+.small{font-size:15px}
+.red{color:#c62828}
+.blue{color:#1d87c4}
+@media(max-width:600px){.pad{padding:18px 18px}h2{font-size:22px}.brand{font-size:22px}.post-row a{font-size:15px}.post-row.pinned a{font-size:19px}}
+
+.entry{background:#fff;border:1px solid #e3e3e3;padding:20px 24px;margin-bottom:14px}
+.entry h2{font-size:22px;font-weight:600;margin:0 0 10px}
+.entry .excerpt{color:#555;font-size:15px;line-height:1.85}
+.entry .continue{display:inline-block;margin-top:8px;font-size:15px}
+.entry .postmeta{color:#999;font-size:13px;margin-top:12px;padding-top:10px;border-top:1px solid #eee}
+.entry .postmeta a{color:#1d87c4;font-size:13px}
+.note{background:#fff;border:1px solid #e3e3e3;padding:18px 24px;margin-bottom:16px;color:#444}
+.pager{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:22px 0}
+.pager button{border:1px solid #ccc;background:#fff;color:#1d87c4;padding:6px 12px;font-size:14px;cursor:pointer}
+.pager button.cur{background:#1e88c8;color:#fff;border-color:#1e88c8}
+.catnav{background:#fff;border:1px solid #e3e3e3;padding:12px 18px;margin-bottom:16px;font-size:14px;line-height:1.9}
+.catnav b{color:#555}
+.catnav a{display:inline-block;margin-right:14px;color:#1d87c4}
+</style></head><body>
+<header><div class="brand">Tulpa之家(离线存档)</div><div class="icons"><button class="icon" id="menu" aria-label="目录">☰</button><a class="icon" href="index.html" aria-label="首页">⌂</a></div>
+<nav id="nav"><a href="index.html">返回首页</a><a href="guide.html">教程</a><a href="deploy-help.html">恢复网站说明</a></nav></header>
+<script>document.getElementById('menu').onclick=()=>document.getElementById('nav').style.display=(document.getElementById('nav').style.display==='block'?'none':'block');</script>
+<div class="wrap"><div class="card pad">
+<h2>杂谈</h2>
+<div class="meta"><span>类别</span><span><a href="index.html">订阅</a></span></div>
+
+</div>
+<div class="catnav"><b>分类导航：</b><a href="guide.html">Tulpa 教程</a><a href="cat-intro.html">入门 / 普及类</a><a href="cat-others.html">其他教程</a><a href="cat-narration.html">叙述 / 对话类</a><a href="cat-visualization.html">描绘 / 投影类</a><a href="cat-possession.html">附体 / 交换类</a><a href="cat-tupper.html">Tulpa 花名册</a><a href="cat-web-guide.html">不知道看哪个就请点这里</a><a href="cat-archived.html">归档</a><a href="cat-zatan.html">杂谈</a><a href="cat-thesis.html">论文文献</a></div>
+<div id="entries"></div>
+<div class="pager" id="pager"></div>
+</div>
+<script>
+const DATA = [{"title": "你真的要出多意识体柜吗？", "file": "post-2091.html", "excerpt": "作者：Elythra-Elether、Ellie-Elether 本文仅代表个人当前主观观点，存在局…", "date": "2026-9-6", "cats": ["杂谈"]}, {"title": "H问T答25年中秋版——生活篇", "file": "post-1995.html", "excerpt": "前言：   本系列文章整理至2025年中秋假期期间在Tulpa社区群聊内开展的H问T答活动…", "date": "2025-11-29", "cats": ["杂谈"]}, {"title": "H问T答25年中秋版——Host篇", "file": "post-1988.html", "excerpt": "前言：   本系列文章整理至2025年中秋假期期间在Tulpa社区群聊内开展的H问T答活动…", "date": "2025-11-29", "cats": ["杂谈"]}, {"title": "H问T答25年中秋版——自我篇", "file": "post-1982.html", "excerpt": "前言：   本系列文章整理至2025年中秋假期期间在Tulpa社区群聊内开展的H问T答活动…", "date": "2025-11-28", "cats": ["杂谈"]}, {"title": "H问T答25年中秋版——沟通相处篇", "file": "post-1974.html", "excerpt": "前言： 本系列文章整理至2025年中秋假期期间在Tulpa社区群聊内开展的H问T答活动文档。顾名思义…", "date": "2025-11-27", "cats": ["杂谈"]}, {"title": "H问T答25年中秋版——技能练习篇", "file": "post-1970.html", "excerpt": "前言：   本系列文章整理至2025年中秋假期期间在Tulpa社区群聊内开展的H问T答活动…", "date": "2025-11-25", "cats": ["杂谈"]}, {"title": "H问T答25年中秋版——体验篇", "file": "post-1964.html", "excerpt": "前言：   本系列文章整理至2025年中秋假期期间在Tulpa社区群聊内开展的H问T答活动…", "date": "2025-11-23", "cats": ["杂谈"]}, {"title": "什么是幻想朋友以及如何将幻想朋友塑造为tulpa", "file": "post-1930.html", "excerpt": "作者：Frank 修改意见：Rose,  Khthonios，TNN，鸢语，空，Nobod…", "date": "2025-9-16", "cats": ["Tulpa 教程", "入门 / 普及类", "杂谈"]}, {"title": "请不要随意为他人鉴定多意识体", "file": "post-1854.html", "excerpt": "作者：猜，轩轩，黑窗花海系统，鸢语系统， Lognosis·Elether，芭芭拉 （按参与写作的先…", "date": "2025-4-28", "cats": ["杂谈"]}, {"title": "谈侵入性思维/意象", "file": "post-1845.html", "excerpt": "作者：鸢语系统（茕怀）排版、修改：Elythra-Elether 前言：写这篇文章的初衷是因为看到很…", "date": "2025-4-7", "cats": ["杂谈"]}, {"title": "记忆，身份与世界——再论系魂和tulpa", "file": "post-1445.html", "excerpt": "By Lalpha＆Pathylia，Omniverse Collective. 校对，勘误：轩轩 …", "date": "2023-10-31", "cats": ["杂谈"]}, {"title": "Tulpa技能危险性及常见误区及私货", "file": "post-1432.html", "excerpt": "目录 □六大技能 □前言 □描绘类技能：（描绘、投影、内投影） □附体类技能：（附体、交换） □并行…", "date": "2023-9-30", "cats": ["杂谈"]}, {"title": "Hostulproblemaniacs", "file": "post-1159.html", "excerpt": "前言： 这篇问答杂谈是受到了之前“tulpa们的问答二十题”的启发而新创作的独立采访企划，邀请了更多…", "date": "2023-4-26", "cats": ["杂谈"]}, {"title": "Tulpamancy及多意识体研究现状略述", "file": "post-1094.html", "excerpt": "neubulae星云子 著 Lorem ipsum dolor sit…", "date": "2023-3-8", "cats": ["杂谈"]}, {"title": "从Median到Tulpa", "file": "post-926.html", "excerpt": "梦寒 [作者] 源歴流，nobody [提供帮助] 檬虎，芭芭拉[提供重大帮助、校对] 一、人格架构…", "date": "2022-11-26", "cats": ["杂谈"]}, {"title": "HT关系的有机统一是怎么样的？——对HT系统的总体性哲学思考", "file": "post-786.html", "excerpt": "Tulpa之家：这篇文章是对《导言》的补充。没有看过《导言》的读者，请先看完《导言》再来阅读此文。 …", "date": "2022-9-26", "cats": ["杂谈"]}, {"title": "为什么要在T的主要生活意义里为H保留一席之地？", "file": "post-789.html", "excerpt": "Tulpa之家：这篇文章是对《导言》的补充。没有看过《导言》的读者，请先看完《导言》再来阅读此文。本…", "date": "2022-9-26", "cats": ["杂谈"]}, {"title": "从身份认同出发结合系魂概念探讨Tulpa的背景设定和幻境世界的重要性", "file": "post-711.html", "excerpt": "Tulpa之家：阅读此文之前请先对Tulpa本身有一定了解。文中提到的“Tulpa分类”讨论在社区内…", "date": "2022-3-10", "cats": ["杂谈"]}, {"title": "《对成熟Tulpa和良性Host-Tulpa关系培养的哲学思考与批判》导言", "file": "post-681.html", "excerpt": "（本文发表于22.1.30，最后一次修订于23.5.11） 梶御酒良実（光辉），夢観（梦寒），秉烛系…", "date": "2022-1-30", "cats": ["杂谈"]}, {"title": "无身体的意识——就Leviaiz《从意识形态角度谈何为tulpa》的争论", "file": "post-584.html", "excerpt": "by 斯叶特和卡拉 编者注：下文中的斯叶特是宿主，卡拉是tulpa。 （上文见http://tulp…", "date": "2021-3-5", "cats": ["杂谈"]}, {"title": "针对国内Tulpa社区实际宿主人数的统计调查", "file": "post-517.html", "excerpt": "【总人数不过百】 　　国内Tulpa社区第一次‘人口’普查现已结束，截止2020年6月23日，国…", "date": "2020-6-23", "cats": ["杂谈"]}, {"title": "幻想伙伴的几种种类和详细特点", "file": "post-507.html", "excerpt": "作者：歌者（Cantor） 原帖链接：https://tieba.baidu.com/p/66667…", "date": "2020-6-20", "cats": ["杂谈"]}, {"title": "[科普]从意识型态的角度解释何谓Tulpa", "file": "post-160.html", "excerpt": "作者：Leviaiz Tulpa是什么? 请把所有的Tulpa当作「思考个体」, 然後一个人的所有意…", "date": "2018-4-7", "cats": ["Tulpa 教程", "杂谈"]}];
+const PER = 10;
+let page = 1;
+const pages = Math.ceil(DATA.length / PER);
+function render() {
+  const box = document.getElementById('entries');
+  box.innerHTML = '';
+  DATA.slice((page-1)*PER, page*PER).forEach(x => {
+    const cats = x.cats.map(c => '<a href="index.html">' + c + '</a>').join(', ');
+    box.insertAdjacentHTML('beforeend',
+      '<div class="entry"><h2><a href="' + x.file + '">' + x.title + '</a></h2>' +
+      '<div class="excerpt">' + x.excerpt + '…</div>' +
+      '<a class="continue" href="' + x.file + '">继续阅读 ' + x.title + '</a>' +
+      '<div class="postmeta">发表于：' + x.date + '<br>分类：' + (cats || '杂谈') + '</div></div>');
+  });
+  const p = document.getElementById('pager'); p.innerHTML = '';
+  for (let i = 1; i <= pages; i++) {
+    const b = document.createElement('button'); b.textContent = i;
+    if (i === page) b.className = 'cur';
+    b.onclick = () => { page = i; render(); window.scrollTo({top:0, behavior:'smooth'}); };
+    p.appendChild(b);
+  }
+}
+render();
+</script></body></html>

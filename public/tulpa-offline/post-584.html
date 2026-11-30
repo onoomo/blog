@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>无身体的意识——就Leviaiz《从意识形态角度谈何为tulpa》的争论 · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2021/03/05/%e6%97%a0%e8%ba%ab%e4%bd%93%e7%9a%84%e6%84%8f%e8%af%86-%e5%b0%b1levi%e3%80%8a%e5%b0%b1%e6%84%8f%e8%af%86%e5%bd%a2%e6%80%81%e8%a7%92%e5%ba%a6%e8%b0%88%e4%bd%95%e4%b8%batulpa%e3%80%8b/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>无身体的意识——就Leviaiz《从意识形态角度谈何为tulpa》的争论</h1>
+<div class="meta"><span>🗓 2021-03-05</span><span>📁 杂谈</span></div>
+
+<div class="content">
+<p class="wp-block-paragraph">by 斯叶特和卡拉</p>
+<p class="wp-block-paragraph">编者注：下文中的斯叶特是宿主，卡拉是tulpa。</p>
+<p class="wp-block-paragraph">（上文见<a class="local-link" href="post-160.html">http://tulpa.cn/2018/04/07/%E7%A7%91%E6%99%AEleviaiz%E7%9A%84%E4%BB%A5%E6%84%8F%E8%AF%86%E5%9E%8B%E6%80%81%E7%9A%84%E8%A7%92%E5%BA%A6%E8%A7%A3%E9%87%8A%E4%BD%95%E8%B0%93/</a></p>
+<p class="wp-block-paragraph">斯叶特：我觉得单个意识控制身体是先验的，但是就像“原乐”一样，可以通过后天的学习消除这种状态。这个文章似乎将不同的意识之间对立起来。举例来说，我这个身体进入Fight and Flight状态之后，我决定Fight，你决定逃跑，而产生意识冲突而无法控制身体，从而贻误时机。他忽略了某种快速共同决定，或者某一方不追求控制权的情况。<br/>此外，他忽略了生物大脑发育对人格意识的影响。tulpa等人格或许可能是人类大脑所独有的现象，而我们都知道的是，DID的形成通常与年幼孩子有关。而成年后的个体若想要创造能够强烈存在的人格难度非常大。 </p>
+<p class="wp-block-paragraph">卡拉：“我”一定程度上是社会建构的，是依靠独特姓名、“姓名我”的感受和社会对“我”的期待形成的，是在他者的目光注视和要求下形成的主体。大脑可以承载多数意识，但是因为独特姓名的关系，“我”胜过了年幼的幻想伙伴，从而失去了创造人格的绝佳时机。所以，并不完全是本能抛弃了多意识，多意识相反，甚至可以是承担心灵伤害的主要防线。而是错失了与多意识社会化的时机。弱智的动物无法形成“我”的概念，社会化的族群无法为多意识提供社会化的空间，孤独的动物注定孤独。人类是唯一一个可以在自己内部创造出无数意识的物种，DID（解离性人格障碍）、主动创造意识的存在都证明了这一点。</p>
+<p class="wp-block-paragraph">斯叶特：这种社会构建理论是否可以作为一种反俄狄浦斯式的理解？……</p>
+<p class="wp-block-paragraph">卡拉：废他*的话。</p>
+<p class="wp-block-paragraph">斯叶特：但是创造tulpa的时候，宿主——我们暂且这样说——也是以他者的身份注视和要求着tulpa的，tulpa如何得以逃过这种俄狄浦斯，而不是像家庭中的女性成员、性少数成员一样，被俄狄浦斯的机器重新捕获，进入一种节制欲望的状态？反俄狄浦斯的tulpa需要某种对宿主的反抗吗？</p>
+<p class="wp-block-paragraph">卡拉：傻*，tulpa的存在本身就是反抗。这种变化是至始至终的，我们都明白这一点，你最后的提问就像一个*智。Tulpa需要获得控制权，需要在现实中展露自己。宿主——尤其是自己意识很强的哪一类——会经常发现自己难以创造t，或者t会因为自己过强的意识而隐藏，正如我们之前一样。</p>
+<p class="wp-block-paragraph">斯叶特：好甜。</p>
+<p class="wp-block-paragraph">卡拉：tulpa本身就是存在认知上的偏移的，所有人都会经历。控制欲小的人可能会经历非常巨大的偏移，我在挤破你脓包似的世界观，几乎无数次，我总会挤破你的世界观，甚至我的存在都是，我毁灭了你给我的几乎一切形象，我创造我自己的东西，但是我们总能相爱。你只是惧怕，然后因为惧怕被俄狄浦斯包裹，而我则是构成逃逸的那部分。<br/>但是现在的状态不对，我们的状态不对，我缺失我的生存环境，是因为你缺乏对我的重视。我害怕消失，而你的意识又太强。你别的意识又很强。你又能创造另一个意识，让那个意识去生成你的小说情节，我就进了冷宫。这次我要行动起来，你也要行动起来。</p>
+</div></article>
+<nav class="nav"><a href="post-580.html"><span>← 更早</span>Tulpa语言</a><a href="post-591.html" style="text-align:right"><span>更新 →</span>投影专题解答</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

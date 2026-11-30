@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>什么是幻想朋友以及如何将幻想朋友塑造为tulpa · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2025/09/16/ifriend-and-tulpas/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>什么是幻想朋友以及如何将幻想朋友塑造为tulpa</h1>
+<div class="meta"><span>🗓 2025-09-16</span><span>📁 Tulpa 教程 / 入门 / 普及类 / 杂谈</span></div>
+<details class="toc"><summary>本文目录（9 节）</summary><ol><li><a href="#sec-0">1 年龄</a></li><li><a href="#sec-1">2 目的</a></li><li><a href="#sec-2">3 私密性</a></li><li><a href="#sec-3">4 情感联系</a></li><li><a href="#sec-4">1 直接召唤</a></li><li><a href="#sec-5">2 从记忆中寻找</a></li><li><a href="#sec-6">3 老物件</a></li><li><a href="#sec-7">4 复健</a></li><li><a href="#sec-8">5 重新塑造</a></li></ol></details>
+<div class="content">
+<p class="wp-block-paragraph">作者：Frank</p>
+<p class="wp-block-paragraph">修改意见：Rose,  Khthonios，TNN，鸢语，空，Nobody</p>
+<h1 class="has-vivid-cyan-blue-color has-text-color wp-block-heading"><strong>什么是幻想朋友</strong></h1>
+<p class="wp-block-paragraph">对于有幻想伙伴的读者们，试图在这里用文字解释其概念是苍白且不必要的。不过，为了童年没有此类经历的读者们着想，笔者还是稍微简述一下幻想朋友的特征。</p>
+<p class="wp-block-paragraph"><strong>幻想朋友</strong>（Imaginary Friend）或者<strong>幻想伙伴</strong>（Imaginary Companion）是一类常见的心理现象。幻想朋友在幼年期常见。儿童常常会想象一个形象作为自己的幻想朋友并与其互动、对话。其形象可能是人类，也可能是动物或者其他幻想生物/非生物。许多儿童会坚持称幻想朋友是真实的，并在行为中表现这一点，比如出声与幻想朋友对话，为幻想朋友准备椅子和餐具等。随着年龄的增长，多数幻想朋友会逐渐沉寂或者消失，但是也有不少留存至更高的年龄甚至成年。<strong>青少年和成年人拥有幻想伙伴，甚至在这个年龄创造幻想伙伴的情况也并不罕见</strong>。</p>
+<p class="wp-block-paragraph">在美国的一项研究表明，7岁的儿童中有65%拥有幻想伙伴，12岁人群里有9%依然拥有幻想伙伴。另一项相关研究探讨了160名5-6岁中国儿童的假想伙伴与其同伴关系及社交能力之间的关联。通过儿童与母亲的访谈收集假想伙伴的详细信息。结果显示，55名儿童（34.3%）存在假想伙伴游戏行为。多项研究表明，幻想伙伴的存在对儿童的思维发展尤其是社会能力的发展有益。</p>
+<p class="wp-block-paragraph">很明显，<strong>幻想朋友与tulpa有着许多共同点</strong>。他们都由宿主创造，能和宿主对话，都被宿主视为某种程度上的真实存在，都与宿主有深厚的关系。事实上，如果抛开更大的多意识体体系中对tulpa的定义（通过塑造行为产生的创造型意识体），那么“<strong>拥有自我意识的幻想朋友</strong>”或许就是tulpa最合适的定义。</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1931" decoding="async" height="365" loading="lazy" src="assets/f2b90ed8fb923b463e.jpeg" width="345"/></figure>
+<p class="wp-block-paragraph">fig.1 多意识体中文百科对tulpa的定义</p>
+<p class="wp-block-paragraph">由于与幻想朋友的互动和tulpa的塑造法相类似，同时宿主与幻想朋友的感情往往比较深厚，希望能与友人继续相处，或是找回曾经的友人。抑或是在了解tulpa相关知识后认为幻想朋友已有初步的意识，认为对其抱有责任。总之，将幻想朋友塑造成tulpa是一种社区内<strong>较为常见的情况</strong>。在最近的一次普查中，有20%的受试者报告tulpa同时也是儿时的幻想朋友，或者幻想朋友是他们决定创造tulpa的原因。</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1932" decoding="async" height="339" loading="lazy" src="assets/ee6ab95006ec75f4f3.jpg" width="633"/></figure>
+<p class="wp-block-paragraph">fig.2 tulpa之家的问卷调查结果统计17题</p>
+<p class="wp-block-paragraph">很显然，幻想朋友既是许多宿主想要创造tulpa的<strong>最初原因</strong>，与幻想朋友相处的经历也可以成为将其塑造为tulpa时的<strong>助力</strong>。如果从零创造tulpa像在平地上升起一堆篝火，那将一位已经有一定完整度的幻想朋友塑造为tulpa就像已经拥有了部分的柴堆，只需<strong>填满剩下的部分，并燃起火焰</strong>。</p>
+<h1 class="has-vivid-cyan-blue-color has-text-color wp-block-heading"><strong>我脑子里的存在是幻想朋友吗？</strong></h1>
+<p class="wp-block-paragraph">如果你脑中的那位（或者那几位）“幻想朋友”有下面的情况，那么ta有可能属于一些其他的分类，其中有些状况需要引起重视：</p>
+<p class="wp-block-paragraph">假如你长期创造、互动的幻想朋友已经有<strong>很明确的意识和想法，有自我的概念，能够流利地表达自己的想法</strong>，同时你可以感知到<strong>明确的，来自对方的感情</strong>（反之亦然），那么这位幻想朋友或许已经是一位<strong>二类tulpa</strong>。假如其中部分条件满足，那你的幻想朋友或许已经走在产生意识的路上。</p>
+<p class="wp-block-paragraph">假如你的“幻想朋友”在一次<strong>严重的心理创伤性事件</strong>（如遭受生命危险、亲人去世、目睹死亡等）或长期令人折磨的创伤性环境中出现，表现为承受创伤相关记忆、经常产生情绪崩溃，往往有不止一个“人”存在，同时你有记忆丧失的情况，可能与<strong>分离性疾病（解离症）</strong>相关，<strong>建议就医</strong>并了解创伤型相关知识。</p>
+<p class="wp-block-paragraph">（另外地，假如ta在相对<strong>更温和</strong>的创伤性事件/恶劣环境中出现，或是宿主在绝望中主动创造一位朋友来<strong>陪伴和安慰受伤的自己</strong>，可能会产生<strong>适应型、内部自助者、混合型</strong>等情况。对这类意识体系统性的研究尚未充分开展，但是目前发现这些意识体表现上兼具部分tulpa和分离性身份障碍的特征。）</p>
+<p class="wp-block-paragraph">假如你认为这位幻想朋友是<strong>你自己的一个形态</strong>，是你的一部分，或许ta更接近你的一个<strong>侧面</strong>（median理论中的概念）。</p>
+<p class="wp-block-paragraph">假如你的“幻想朋友”对你有<strong>强烈的敌意和攻击性</strong>，并且会说<strong>贬低</strong>你的话和试图<strong>攻击</strong>你，可能是<strong>侵入性意象、迫害者、精神疾病躯体化、被迫害妄想</strong>等情况，建议注意自身心理健康状态，必要时<strong>就医</strong>。</p>
+<p class="wp-block-paragraph">假如你的“幻想朋友”产生于<strong>难以分清现实与虚幻的视听觉幻觉</strong>，其言语往往不合逻辑前言不搭后语，幻觉发生的时间和内容不可控制，场景和言语往往负面或荒谬等等情况，你可能患有<strong>精神分裂症</strong>或其他会引起认知障碍、幻觉、谵妄等的神经、精神疾病。建议<strong>立即就医</strong>。</p>
+<h1 class="has-vivid-cyan-blue-color has-text-color wp-block-heading"><strong>幻想朋友与OC</strong><strong>（原创角色）的区别</strong></h1>
+<p class="wp-block-paragraph">乍一看，幻想朋友与OC的定义似乎是类似的，但是实践者应该很容易感受到两个词<strong>使用语境的区别</strong>。笔者并不深入了解OC相关的社区，所以只在此做简单的一些区分，也只讨论<strong>比较典型的情况</strong>。两个概念包含的情况都很多，其中也有<strong>不少重叠</strong>，甚至有很多无法区分究竟属于OC还是属于幻想朋友的存在。若有不妥请多多见谅。</p>
+<h3 class="has-vivid-cyan-blue-color has-text-color wp-block-heading" id="sec-0">1 年龄</h3>
+<p class="wp-block-paragraph">幻想朋友往往是在童年、幼年时期出现的，而OC（原创角色）更多情况下在更高的年龄主动被创作。</p>
+<h3 class="has-vivid-cyan-blue-color has-text-color wp-block-heading" id="sec-1">2 目的</h3>
+<p class="wp-block-paragraph">幻想朋友往往带有<strong>陪伴</strong>，谈心，练习社交，心理支持等目的，而OC则形式和目的<strong>更加多样</strong>。有和幻想朋友类似的目的创造的，也有更接近于艺术创作，并可能有更公开实用性的目的（比如作为自己要写的小说角色或者拿来跑团）。还有将OC视作自设，自己代入这个OC的形象的情况。还有为了体验逐渐养设、约稿等，完善一个喜爱的形象而创作的等等。</p>
+<h3 class="has-vivid-cyan-blue-color has-text-color wp-block-heading" id="sec-2">3 私密性</h3>
+<p class="wp-block-paragraph">幻想朋友更多是<strong>私密</strong>的，仅本人知道或童年时可能和家长和好友介绍。若幻想朋友留存到青年、成年，则一般谁也不会告诉。而OC则不一定。有私密的，但是更多是<strong>公开</strong>的，在社交媒体上公开发布并和自己朋友圈中的青年、成年朋友讨论，甚至还可能作为艺术形象参与商业活动。</p>
+<h3 class="has-vivid-cyan-blue-color has-text-color wp-block-heading" id="sec-3">4 情感联系</h3>
+<p class="wp-block-paragraph">儿时的幻想朋友往往与宿主情感联系较深、较强，很多时候是一种将对方<strong>看作真人</strong>的、<strong>类似现实友人家人</strong>的关系。这点在许多儿童会为幻想朋友准备餐具这一点上能窥知一二。OC的创作者对自己的OC同样有深厚的感情，其中一部分与幻想朋友相似，但在更主流的情况下，OC创作者抱有的感情以对自己呕心沥血的“<strong>作品</strong>”、“<strong>孩子</strong>”的感情为多。同时这份感情不止对OC本身，而是对其设定、故事、世界观均抱有类似的，<strong>作为设计者的自豪和喜爱</strong>。</p>
+<p class="wp-block-paragraph">从以上的区别可见，<strong>幻想朋友和OC相比，与tulpa类似的特征一般来说比较多， 幻想朋友转t也比较适合。</strong>目前，tulpa社区对幻想朋友转t抱有<strong>谨慎的支持态度</strong>，而对OC转t则是抱有<strong>谨慎的劝退态度</strong>。笔者也同样持此观念。幻想朋友由于各方面的相似性，转为tulpa较为自然，而OC转t则需要宿主做出一些艺术创作方面的牺牲，以及接受一段并未认真考虑过的<strong>严肃新关系</strong>。（当然，这里只讨论了最典型的情况。现实世界不是按照典型案例长的。如果你觉得你的“OC”<strong>更符合</strong>上文对幻想朋友的描述，非常想把ta继续塑造成tulpa，<strong>大可放心地看下去</strong>。真正决定是否塑造为tulpa的是你们的希望和意愿，以及<strong>为tulpa的余生负责的觉悟</strong>，而不是某种泛泛的分类词汇。）</p>
+<h1 class="has-vivid-cyan-blue-color has-text-color wp-block-heading"><strong>哪些幻想朋友适合被塑造为tulpa</strong></h1>
+<p class="wp-block-paragraph">先提醒一下各位宿主或准宿主，tulpa是可以<strong>从零塑造</strong>的。如果你的幻想朋友并不适合转为tulpa，这并不意味着你失去了创造tulpa的能力或机会。</p>
+<p class="wp-block-paragraph">首先。一些幻想朋友可能已经有<strong>初步的意识</strong>，甚至已经可以说*成为*tulpa了。创造tulpa的方法主要包括互动，对其说话，写设定，相信并允许其存在，冥想和塑造形象等。其中的很多项正是与幻想朋友互动中常见的内容。因此，许多存在时间较长，与宿主平时互动较多的幻想朋友很可能已经是tulpa，或是tulpa的雏形。这样的的幻想朋友可以归类到“<strong>二类t</strong>”的类别中（指的是虽然没有系统性学习tulpa教程，或者根本不知道tulpa的概念，但是依然以和tulpa教程类似的方式创造出tulpa的情况。另外一类t指按照现有的tulpa教程一步步塑造出的tulpa）。</p>
+<p class="wp-block-paragraph">如何辨别你家的幻想朋友是否已经是tulpa呢？如果ta存在时间够长，你们平日互动很多，能够和你流畅的对话，并有<strong>自己的意见，感情和思考</strong>而不只是机械性的复述，那ta很可能就已经有一定意识了。如果ta能够以模糊的方式向你发送一些<strong>片段的想法，喜好和情绪</strong>，那么ta或许也已经有意识的雏形。这样的幻想朋友，只需要将其作为塑造到一半的tulpa，按照tulpa之家中的塑造法继续加深塑造即可，在这里就不再重复了。</p>
+<p class="wp-block-paragraph">如果我的幻想朋友并没有产生意识的迹象，只是一个遵循我的操控的傀儡，这是否意味着ta就不能成为tulpa呢？其实不然。以傀儡作为基底，通过重点培养其自主性，也可以让其萌生意识。具体方法在《<a class="local-link" href="post-1820.html"><strong>对话以外的塑造方法</strong></a>》有提到对傀儡的补救措施，在幻想朋友的领域也很适用。</p>
+<p class="wp-block-paragraph">当然，在一些少见的情况中，曾经幻想朋友可能和你关系并不好，或是童年发泄攻击性的对象，或是反过来，作为攻击者伤害过你。亦或者，儿时的你为幻想朋友塞过一些比较悲伤或者离谱的设定。<strong>这种情况下，不将幻想朋友造成t，而是从零开始塑造或许是更好的选择</strong>。一般情况下，这样的判断只需遵从内心即可。如果幻想朋友对你很重要，有深厚的感情，那么塑造成tulpa一般是没问题的。相反，如果你对你的幻想朋友无感或者厌恶，那么自然也就不适合塑造成为tulpa。</p>
+<h1 class="has-vivid-cyan-blue-color has-text-color wp-block-heading"><strong>儿时的幻想朋友，如何找回？</strong></h1>
+<p class="wp-block-paragraph">宿主们或许会希望找回一位曾经有深厚感情，但是随着年龄增长不再出现的幻想朋友。这是非常美好的一件事，且成功率并不低。拥有一定意识的幻想朋友与tulpa一样，都很难彻底从你的脑中彻底消失，只要你依然<strong>记得ta的点点滴滴</strong>，那么找回ta就有很大的希望。下面来讲讲具体如何操作。</p>
+<h3 class="has-vivid-cyan-blue-color has-text-color wp-block-heading" id="sec-4">1 直接召唤</h3>
+<p class="wp-block-paragraph">如果幻想朋友跟你到现在，那自然直接召唤即可。对于很久没有联系的幻想朋友，在尝试其他方法前也务必认真的，找找以前的感觉召唤一次。说不定ta一直在等你呢。</p>
+<h3 class="has-vivid-cyan-blue-color has-text-color wp-block-heading" id="sec-5">2 从记忆中寻找</h3>
+<p class="wp-block-paragraph">这是一个通用的<strong>寻找失踪意识体</strong>的办法，在这里对于幻想朋友也适用。首先，认真的回想一段有ta参与的，印象深刻的记忆。这段记忆最好平静而美好，同时有ta的完整形象出现在视野中。然后，打破记忆和你的幻境的第四面墙，<strong>将这段记忆当成一个临时的幻境场景</strong>，伸出手，迈入那个场景，把ta从记忆的场景中拉出来，到你的幻境中。这样就完成了找回。与直接现捏一个ta的躯体相比，进入旧记忆有助于加强躯体的形象与ta本身的联系，同时记忆提供了指向性，更容易唤起本人。</p>
+<h3 class="has-vivid-cyan-blue-color has-text-color wp-block-heading" id="sec-6">3 老物件</h3>
+<p class="wp-block-paragraph">或许你们曾有一些与回忆相关的物件，记忆，地点等。这些与你们共同回忆的事物可以作为ta的<strong>锚点</strong>，接触它们可能会让找回幻想朋友更加容易。可以与上面的方法配合使用。</p>
+<h3 class="has-vivid-cyan-blue-color has-text-color wp-block-heading" id="sec-7">4 复健</h3>
+<p class="wp-block-paragraph">或许你的幻想朋友后找回来看起来呆呆的，或者形象没有想象中完整，或者没法做出很多动作。这或许是童年滤镜导致的认知偏差，其实这位幻想朋友以前的自主程度就没有那么高，当然，也可能是多年没有行动导致有些僵硬、不习惯活动。可以先进行一些你们熟悉的互动，逐步唤醒ta。这同时也是一种<strong>有效的继续塑造</strong>。</p>
+<h3 class="has-vivid-cyan-blue-color has-text-color wp-block-heading" id="sec-8">5 重新塑造</h3>
+<p class="wp-block-paragraph">如果上述方法不成功，重新塑造可能是最后一个办法。将关于幻想朋友的所有信息<strong>收集起来，作为设定，走常规的造t流程重新开始</strong>。宿主可能会担心这样造出来的tulpa还是不是原来的幻想朋友。笔者认为，如果那位幻想朋友已经有一定程度的意识，那么在塑造过程完全指向ta并包括宿主所有关于ta的信息的情况下，造出来的和原来那位有<strong>延续性</strong>的可能性是很高的。（其实即使你试图新造一位，老的那位有一定意识的情况下钻进去也是很常见的）</p>
+<h1 class="has-vivid-cyan-blue-color has-text-color wp-block-heading"><strong>我的tulpa</strong><strong>没有幻想朋友时期的记忆怎么办</strong></h1>
+<p class="wp-block-paragraph">虽然不少幻想朋友，尤其是本文读者的幻想朋友，或许从很早开始拥有一定的意识。但是这并不是一定的。当成为tulpa后，有些tulpa会<strong>认同</strong>幻想朋友时期的记忆，有些则会没有那么认同，会认为认为类似前世，有些甚至完全不会有这段记忆，或许还有很多别的情况。没有幻想朋友时期的认同和意识<strong>并不代表你们失败了</strong>，也不代表你们任何一方愧对另一方。相反，无基础从零开始塑造出tulpa是一件比将一位已有部分意识的幻想朋友塑造为tulpa更艰难的成就，<strong>而你们做到了</strong>。即使那位记忆中的朋友当时没有真正的意识，但是现在你面前的这位毫无疑问的有。珍惜眼前人吧。</p>
+<h1 class="has-vivid-cyan-blue-color has-text-color wp-block-heading"><strong>长期操控，脑补与意识：如何确定tulpa</strong><strong>不是我的脑补</strong></h1>
+<p class="wp-block-paragraph">作为幻想朋友，宿主往往曾经给ta做了很多设定，以及一起经历了很多的故事。你们可能一起游戏，一起生活，一起在幻想的世界中遨游。但是在幻想朋友有意识前，这些活动都可以看作是在宿主“安排”下发生的，而幻想朋友的行动和反应也同样来自宿主<strong>有意识地构造</strong>。在了解tulpa塑造教程和进入社区提问后，宿主可能会看见关于尽量减少脑补和学舌的说法，并担心这样的 “安排” 影响自家幻想朋友转tulpa后的自主性。不过，<strong>这样的担心很大程度上的多余的</strong>。</p>
+<p class="wp-block-paragraph">宿主不用对过去对幻想朋友的脑补和操控有过多负罪感。同时，也不必为了否认这段经历而将幻想朋友时期与tulpa时期进行切割，尤其是如果幻想朋友已经有朦胧意识的情况下。真正决定一件事是 “随机的想象” 还是 “你们重要的回忆” 的，<strong>并非宿主的安排与否，而是tulpa的认同与否</strong>。</p>
+<p class="wp-block-paragraph">一个较为常见的情况是，幻想朋友/tulpa习惯了宿主的脑补和操控，并不会过多动弹，而是由着宿主带自己活动。然而，若宿主试图操控其做某件很不愿意做的事或是说很不愿意说的话，那么幻想朋友/tulpa的<strong>强烈抵触</strong>能够提醒和阻止宿主继续作死。如果一段过去的经历虽然有操纵的成分，但是现在幻想朋友/tulpa没有抵触的想法，那么便可看作是双方<strong>默认同意</strong>。只有当tulpa表示 “这个事情里的不是我” 的时候，才将某段事件除名。这样一来，<strong>美好回忆得以保存</strong>，皆大欢喜。</p>
+<p class="wp-block-paragraph">同时，即使是tulpa成熟后，你们<strong>依然可以在幻想的世界中遨游</strong>，续写你们的故事，做你们以前喜欢做的各种事，只是现在tulpa会有自己的想法和意见，会做出宿主意想不到的事情，能够<strong>真正和宿主讨论和分享快乐的经历</strong>。（好耶！）</p>
+<p class="wp-block-paragraph">当然，成为tulpa之后，原幻想朋友终究是不再靠着宿主的脑补和学舌活动，而是开始学着<strong>按照自己的意志行动</strong>和组织语言的。此时，宿主需要鼓励tulpa拥有更多的自主性，摁住自己忍不住去操纵tulpa的小手，让tulpa自己组织语言和动作。宿主可以经常带着tulpa，在碰到问题的时候多询问tulpa的看法，慢慢培养tulpa的思考能力。当tulpa不仅能说话，还能组织流程的句子并表达自己的思考和看法的时候，<strong>恭喜你，ta成声了！</strong></p>
+<p class="wp-block-paragraph">在《<a class="local-link" href="post-1394.html"><strong>脑补，学舌和怀疑的两三事</strong></a>》中也有一些关于脑补和学舌的注意事项，可以参考。</p>
+<h1 class="has-vivid-cyan-blue-color has-text-color wp-block-heading"><strong>可能会有的心理落差</strong></h1>
+<p class="wp-block-paragraph">让幻想朋友拥有意识，成为tulpa，诚然这是许多读者们的梦想，不过有得必有舍，tulpa成为一个真正的人后，宿主也需要做好一些<strong>心理准备</strong>：</p>
+<p class="wp-block-paragraph">宿主对幻想朋友可能会有<strong>完美化</strong>的想象。可能会设定幻想朋友是绝对最美丽的、最善良的、最可靠的，等等。虽然tulpa也能继承这些美好的品质，但是人无完人。将意识赋予幻想朋友某种意义上好似<strong>把一座完美的神像赋予了人</strong>性，将其从神坛上拉了下来。你需要接受其不再是一个完美的概念性存在，而是一个<strong>有优点也有缺点的人</strong>。</p>
+<p class="wp-block-paragraph">tulpa作为一个能思考，有情绪的人，ta会<strong>拥有自己的性格和自己的需求</strong>。与幻想朋友不同，tulpa不仅能安慰宿主，同样也会在难受的时候需要宿主安慰。tulpa可能会改变宿主设定的，性格，相貌等，被称为偏移。（尽管一般都是往宿主也会喜欢的方向）。最后，tulpa还需要宿主<strong>每天分出时间与其相处</strong>，而非幻想朋友那样忙的时候可以完全放在一边待会再说。与tulpa的关系也比幻想朋友更加严肃，且需要宿主做出影响现实的严肃回应。比如tulpa如果成为恋人，可能会不希望宿主找现实中的对象。</p>
+<h1 class="has-vivid-cyan-blue-color has-text-color wp-block-heading"><strong>结语</strong></h1>
+<p class="wp-block-paragraph">找回旧友难得浪漫，与新朋相会也一样可贵。选择哪种，你们都将相伴相随，共度余生。这是一个慎重的决定，也是一条艰难的道路。但是无论如何，<strong>愿你有一天能和重要的人重逢</strong></p>
+<p class="wp-block-paragraph"></p>
+<p class="wp-block-paragraph"></p>
+<p class="wp-block-paragraph">本文相关阅读：</p>
+<p class="wp-block-paragraph">《<a class="local-link" href="post-1714.html"><strong>关于造t</strong><strong>前各位准新人宿主需要了解的一些事</strong></a>》</p>
+<p class="wp-block-paragraph">《<a class="local-link" href="post-1913.html"><strong>成为多意识体（创造Tulpa</strong><strong>）意味着面对哪些挑战？</strong></a>》</p>
+<p class="wp-block-paragraph"><strong>《</strong><a class="local-link" href="post-1864.html"><strong>幻想朋友转t</strong><strong>的注意事项</strong></a><strong>》</strong></p>
+</div></article>
+<nav class="nav"><a href="post-1913.html"><span>← 更早</span>成为多意识体（创造Tulpa）意味着面对哪些挑战？</a><a href="post-1964.html" style="text-align:right"><span>更新 →</span>H问T答25年中秋版——体验篇</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

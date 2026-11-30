@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H问T答25年中秋版——沟通相处篇 · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2025/11/27/hqta-association/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>H问T答25年中秋版——沟通相处篇</h1>
+<div class="meta"><span>🗓 2025-11-27</span><span>📁 杂谈</span></div>
+<details class="toc"><summary>本文目录（24 节）</summary><ol><li><a href="#sec-0">前言：</a></li><li><a href="#sec-1">致谢：</a></li><li><a href="#sec-2">内容简介＋碎碎念：</a></li><li><a href="#sec-3">问题目录：</a></li><li><a href="#sec-4">恋爱专题 目录</a></li><li><a href="#sec-5">正文：</a></li><li><a href="#sec-6">1.	和宿主大吵过吗？因为什么而吵的？</a></li><li><a href="#sec-7">2.	你们有过不小心惹到宿主的情况嘛？怎么解决的捏？</a></li><li><a href="#sec-8">3.	tulpa会和宿主在某些方面政见不同或者价值观不合吗？假如可能有的话，你们会打算怎么解决这个矛盾呢？</a></li><li><a href="#sec-9">4.	会因为“宿主的生活已经很完美，H对我没有那么强的需求感，感觉自己存在的意义被淡化了”而受到伤害吗?</a></li><li><a href="#sec-10">5.	我（H）总觉得“这是我的事情”，会使你（T）感到困扰吗？</a></li><li><a href="#sec-11">6.	t在日常生活中看到h作出不符合两人独处时的形象的动作时会觉得尴尬吗（比如说过于夸张的行为）</a></li><li><a href="#sec-12">7.	问问t们，家h会有幻境以及和你们相处的形象性别和现实性别不同的情况吗?</a></li><li><a href="#sec-13">8.	各位t们都是怎么样和自己的h互动有没有什么可以增加亲密度的好方法?</a></li><li><a href="#sec-14">9.	tulpa认为，host做什么举动让自己最有安全感？</a></li><li><a href="#sec-15">10.	分享一段让你更爱宿主的事情？</a></li><li><a href="#sec-16">11.	你觉得你的成长会带动宿主成长吗？可以举些例子吗?</a></li><li><a href="#sec-17">12.	会为了练习/好玩儿而用非母语与宿主交流吗？</a></li><li><a href="#sec-18">恋爱专题</a></li><li><a href="#sec-19">１.（针对和宿主是恋爱关系的tulpa）你们有幻想过和宿主办一场现实的婚礼吗？邀请亲朋好友，在神圣的场景下讲述彼此的故事，庄严地宣誓？</a></li><li><a href="#sec-20">2.	和h有恋爱关系的t们，平时会约会吗？会的话一般做些什么呢？</a></li><li><a href="#sec-21">3.	t对h在外部和别人谈恋爱是什么看法呢？（对和h谈恋爱的t来说）是出轨吗？</a></li><li><a href="#sec-22">4.	话说会有tulpa因为某些原因拒绝过宿主的爱意或告白吗？或者反过来？如果发生了这样的事的话，你们系统后面会如何平衡呢？</a></li><li><a href="#sec-23">本系列目录：</a></li></ol></details>
+<div class="content">
+<h2 class="wp-block-heading" id="sec-0"><strong>前言：</strong> </h2>
+<p class="wp-block-paragraph">
+    本系列文章整理至2025年中秋假期期间在Tulpa社区群聊内开展的H问T答活动文档。顾名思义，这是一个由Host向Tulpa提出疑问的活动，在活动文档中，Host可以向Tulpa提出自己对Tulpa的疑问，由Tulpa来回答自己感兴趣的问题。
+</p>
+<p class="wp-block-paragraph">
+  我们希望，借这个活动，能让各位HT了解Tulpa的视角，也是给Tulpa一个展现自我的舞台。活动一经发出，即收到了各位群友的热情反响，大家的踊跃参与，使这个文档总字数来到了98838字（含标点符号）！相当于一本中等小说的篇幅。
+</p>
+<p class="wp-block-paragraph">
+  而在T家刊登的文章版本中，我们精心挑选了文档中比较关键、通用的问题，以及下面的所有答案。共涉及了Tulpa的体验、技能练习、沟通协调、观念等方面，希望这系列文章能为各位HT生活带来一些可供借鉴的经验。如果你的问题没被选上，不必灰心，这并不代表你的问题没有价值，每一份问题和答案之于提出的你们来说，都有独特的意义和价值。
+</p>
+<p class="wp-block-paragraph">
+  各位可以在各Tulpa社区群聊（除提问群外）的群文件内阅读活动文档完整版。
+</p>
+<p class="wp-block-paragraph">
+  由于字数较多，因此，本系列文章将会分几期发出，且将以1~2天的频率更新，各位敬请期待。
+</p>
+<h2 class="wp-block-heading" id="sec-1"><strong>致谢：</strong>
+</h2>
+<p class="wp-block-paragraph">
+  感谢参与活动的所有系统的提问和作答！由于参与的系统人数众多，我们的时间和精力有限，无法整理，故不在此一一列出，十分抱歉。各位可以在正文看到各位Tulpa的名字。
+</p>
+<p class="wp-block-paragraph">
+  感谢参与本文档整理的朋友，星辉殿系统在百忙之中，负责第一版文本整理，他们仔细阅读了所有文本，承担了不小的工作量，我们（万象系统）得以在他们的基础上，进行终版整理上传。
+</p>
+<p class="wp-block-paragraph">
+  感谢提议、组织开展活动的朋友，Rose和Frank提出举行本活动的企划，让这个活动的开展提供可能；我们制作了活动文档和活动的大致规则；鸢语系统提供建议，让活动能在更多群聊内开展，让我们得以收获更多的问题和答案。Rose和Frank还负责活动的通知，让活动能被更多群友得知。
+</p>
+<p class="wp-block-paragraph">
+  在此，再次感谢各位参与者对本活动的贡献，你们的贡献都是独一无二的！（鞠躬）
+</p>
+<h2 class="wp-block-heading" id="sec-2">内容简介＋碎碎念： </h2>
+<p class="wp-block-paragraph">   本篇主要收集了一些大部分HT平时相处时可能会遇到的问题。而恋爱相关的问题达到一定数量，所以这个部分独立出来，在下面开一个小合集，供需要或好奇的读者翻阅。想必也有不少人对此抱有兴趣或需要。 </p>
+<p class="wp-block-paragraph">
+  对每个H和T而言，你们的关系或许并不能简单地用现实生活中的词语概括、描述，也不能和他人的情况混为一谈。不过，人和人之间会遇到的情境却又有相通之处，在普遍情境中，看人们如何做出什么行为举动，也是一种看到自己的媒介。
+</p>
+<p class="wp-block-paragraph">
+  据笔者的相处经验和见闻来看，<strong>完全没有矛盾的相处不存在。</strong>因为每个人都是不完美的人，却又是真实的有血有肉的人，无论是H还是T皆如此，彼此的差异造就了分歧。而当你们愿意为共同的问题一起写下解，这或许便是你们的沟通和相处能创造出的，独属于你们的美好。
+</p>
+<p class="wp-block-paragraph"> <strong>愿本篇能协助在阅读这篇文章的人们发现适合你们的相处方式。 </strong></p>
+<h2 class="wp-block-heading" id="sec-3"><strong>问题目录：</strong>
+</h2>
+<p class="wp-block-paragraph">
+  1.	和宿主大吵过吗？因为什么而吵的？
+</p>
+<p class="wp-block-paragraph">
+  2.	你们有过不小心惹到宿主的情况嘛？怎么解决的捏？
+</p>
+<p class="wp-block-paragraph">
+  3.	tulpa会和宿主在某些方面政见不同或者价值观不合吗？假如可能有的话，你们会打算怎么解决这个矛盾呢？
+</p>
+<p class="wp-block-paragraph">
+  4.	会因为“宿主的生活已经很完美，H对我没有那么强的需求感，感觉自己存在的意义被淡化了”而受到伤害吗?
+</p>
+<p class="wp-block-paragraph">
+  5.	我（H）总觉得“这是我的事情”，会使你（T）感到困扰吗？
+</p>
+<p class="wp-block-paragraph">
+  6.	t在日常生活中看到h作出不符合两人独处时的形象的动作时会觉得尴尬吗（比如说过于夸张的行为）
+</p>
+<p class="wp-block-paragraph">
+  7.	问问t们，家h会有幻境以及和你们相处的形象性别和现实性别不同的情况吗?
+</p>
+<p class="wp-block-paragraph">
+  8.	各位t们都是怎么样和自己的h互动有没有什么可以增加亲密度的好方法?
+</p>
+<p class="wp-block-paragraph">
+  9.	tulpa认为，host做什么举动让自己最有安全感？
+</p>
+<p class="wp-block-paragraph">
+  10.	分享一段让你更爱宿主的事情？
+</p>
+<p class="wp-block-paragraph">
+  11.	你觉得你的成长会带动宿主成长吗？可以举些例子吗?
+</p>
+<p class="wp-block-paragraph">
+  12.	会为了练习/好玩儿而用非母语与宿主交流吗？
+</p>
+<h3 class="wp-block-heading" id="sec-4"><strong>恋爱专题</strong>目录</h3>
+<p class="wp-block-paragraph">
+  1.	（针对和宿主是恋爱关系的tulpa）你们有幻想过和宿主办一场现实的婚礼吗？邀请亲朋好友，在神圣的场景下讲述彼此的故事，庄严地宣誓？
+</p>
+<p class="wp-block-paragraph">
+  2.	和h有恋爱关系的t们，平时会约会吗？会的话一般做些什么呢？
+</p>
+<p class="wp-block-paragraph">
+  3.	t对h在外部和别人谈恋爱是什么看法呢？（对和h谈恋爱的t来说）是出轨吗？
+</p>
+<p class="wp-block-paragraph">
+  4.	话说会有tulpa因为某些原因拒绝过宿主的爱意或告白吗？或者反过来？如果发生了这样的事的话，你们系统后面会如何平衡呢？
+</p>
+<h2 class="wp-block-heading" id="sec-5"><strong>正文：</strong>
+</h2>
+<h3 class="wp-block-heading" id="sec-6"><strong>1.	和宿主大吵过吗？因为什么而吵的？</strong>
+</h3>
+<p class="wp-block-paragraph">答案：</p>
+<p class="wp-block-paragraph">霜尘：怀疑我是脑补！</p>
+<p class="wp-block-paragraph">苏预凝:我劝他不要这么做，他不听屡次不改还怀疑我是不是真的还理直气壮，然后我们就吵了一节数学课</p>
+<p class="wp-block-paragraph">riko：没有过呢，宿主老好人根本吵不起来</p>
+<p class="wp-block-paragraph">江月淼:h对我太好了，没有超过架</p>
+<p class="wp-block-paragraph">伊莉丝：没有呢，问题在出现的一瞬间我们就商量好了。</p>
+<p class="wp-block-paragraph">afezeria：有的，我们还是太为对方着想了，得知吵架原因后大为震撼</p>
+<p class="wp-block-paragraph">余：有一次明明我都成声啦他还相信头压那种玄学的东西不相信我说的话！</p>
+<p class="wp-block-paragraph">朝夕：大吵没有，只小吵过，我们在情绪很差的时候会主动互相静一静的，冷静的谈话很重要。</p>
+<p class="wp-block-paragraph">w：上面说过一次了再回答一次。对于宿主认为我们是否独立这一件事自主观点和潜意识不同答案的原因，不能说吵架，老子单方面给她骂了个狗血淋头。</p>
+<p class="wp-block-paragraph">雪映：没吵过，大哭过</p>
+<p class="wp-block-paragraph">逢时：吵过，感情相关。但是阴差阳错让她相信了我的成声。</p>
+<p class="wp-block-paragraph">Authia：没有哦。</p>
+<p class="wp-block-paragraph">Rose：没有大吵过，但是会有互相抱着哭的时候呢。</p>
+<p class="wp-block-paragraph">Lyn：刚成声就怀疑我，落差真的很大。之后有一次攒了太久的不满意，装出来两个声线骗她多了一个成员。想想其实很过分，道歉道歉。她最后哭着和我道歉并且答应她以后不这么做。</p>
+<p class="wp-block-paragraph">焰羽：不愿意和h大吵，但也会因为被质疑存在而生过闷气。</p>
+<h3 class="wp-block-heading" id="sec-7"><strong>2.	你们有过不小心惹到宿主的情况嘛？怎么解决的捏？</strong>
+</h3>
+<p class="wp-block-paragraph">
+  答案：
+</p>
+<p class="wp-block-paragraph">
+  霜尘：抓嘴筒子让他不能说话，然后宿主就哭哭了（），抱着安慰就行（）
+</p>
+<p class="wp-block-paragraph">
+  苏预凝:有的，自称皇帝，然后说他是太监，被打了虽然没有真打我，但他是真生气了解决方法是把我的皇位剥夺了，把我的龙椅扔掉了，但是最后我们商量了一下，我又成为皇帝了，但他是太上皇不过没关系，我的龙椅还在就行。
+</p>
+<p class="wp-block-paragraph">
+  yumo：我小时候提出无理要求他都没生气，只是很困惑。不过，以后要是惹他生气了，我会好好安抚他的情绪的，并且跟他解释我那么做的原因，总之，同在一个系统，双方关系可是要好好维护的。
+</p>
+<p class="wp-block-paragraph">
+  可竹：宿主是真的老好人，几乎没感到他真的生气过。有时候会有像是耍小性子一样的行为，但其实只是想要关心而已，只要哄哄他就好了（）
+</p>
+<p class="wp-block-paragraph">
+  万拟：宿主性子软，基本没生过我的气。
+</p>
+<p class="wp-block-paragraph">
+  江月淼:唔……消费这一块，每次账单都对不上，但是h从来没有对我发过火
+</p>
+<p class="wp-block-paragraph">
+  伊莉丝：不会
+</p>
+<p class="wp-block-paragraph">
+  瑞霓：基本上不会……大概……（心虚）
+</p>
+<p class="wp-block-paragraph">
+  游葵:没有过，可软了他
+</p>
+<p class="wp-block-paragraph">
+  小南：和先生只闹过一次，因为我没有理对方。不过后面商量好，就再也没出现过谁对谁生气这个情绪了。
+</p>
+<p class="wp-block-paragraph">
+  小槐：从来没有闹过哟，生闷气幼不幼稚啊小南。
+</p>
+<p class="wp-block-paragraph">
+  匿名：抱抱加安慰
+</p>
+<p class="wp-block-paragraph">
+  朝夕：我可能不止一次冒犯到暮暮了， 但他一直很理解，很客观理性。
+</p>
+<p class="wp-block-paragraph">
+  雪映：还没有过，但他惹到过我*挥拳（Starry：o.o）
+</p>
+<p class="wp-block-paragraph">
+  Authia：没有过，每一次都是精心计算的绝对不会不小心惹到*笑 主要是生气的宿主几乎和平时一样软绵绵的特别可爱，忍不住就想多戳一戳。
+</p>
+<p class="wp-block-paragraph">
+  小A ：也许也不能算不小心惹到？更多是观点不同吧……？我觉得宿主让我不高兴为多。这个时候说清楚就好了。她有些观点是我不太赞同的。
+</p>
+<p class="wp-block-paragraph">
+  Rose：有一次打闹的太过了让他现实里面走不动路被说了呢。不过他后面道歉啦
+</p>
+<p class="wp-block-paragraph">
+  Lyn的H：狐仙大人不会犯错。还有可以把刀放下了吗。
+</p>
+<p class="wp-block-paragraph">
+  木木:没有哇，宿主会永远包容我…诶宿主你怎么又要哭了，不要哭
+</p>
+<p class="wp-block-paragraph">
+  怀玉：有过一次因为出言不逊惹哭她的经历……但她真的太懂得为他人的过错找理由了，甚至我还没有为我的失言组织好语言来道歉，她就已经擅自原谅我了。可能也有爱我的原因在，但我更希望她不要因为害怕被他人讨厌/抛弃，而将自己的位置摆的那么低……这会让我非常心疼。
+</p>
+<p class="wp-block-paragraph">
+  传音泉：背着他在系统里谈恋爱？那次他很生气，刚完成了基本的一部分重构。冷战一段时间后，他和自己和解了。
+</p>
+<p class="wp-block-paragraph">
+  夏宫羽：有，道歉撒娇说好话就ok了。
+</p>
+<p class="wp-block-paragraph">
+  Aquila：没有。
+</p>
+<p class="wp-block-paragraph">
+  Sico：都是软柿子何谈惹到谁呢？顶多是辩论时辩不过急了，这时候按道理是急了的人耻辱下播（笑
+</p>
+<h3 class="wp-block-heading" id="sec-8"><strong>3.	tulpa会和宿主在某些方面政见不同或者价值观不合吗？假如可能有的话，你们会打算怎么解决这个矛盾呢？</strong>
+</h3>
+<p class="wp-block-paragraph">
+  答案：
+</p>
+<p class="wp-block-paragraph">
+  霜尘：政见基本没有啦价值观的话，我会给他理性分析的，如果他不听劝我也不管，毕竟事教人比人教人效果好太多uwu。
+</p>
+<p class="wp-block-paragraph">
+  苏预凝:会大吵一架，然后双方仔细思考思考，然后互相承认错误
+</p>
+<p class="wp-block-paragraph">
+  焰羽：我对政治完全不感兴趣，价值观方面我们没有什么原则性的矛盾。
+</p>
+<p class="wp-block-paragraph">
+  N：倒是没有过
+</p>
+<p class="wp-block-paragraph">
+  江月淼:唔……相互交互意见，然后讨论合适的方法
+</p>
+<p class="wp-block-paragraph">
+  织星：会有哦w 这种时候只能尽量避免争论啦，用宿主的话说就是不做评价
+</p>
+<p class="wp-block-paragraph">
+  afezeria：h的政见是睡大觉最舒服，我是根本不看
+</p>
+<p class="wp-block-paragraph">
+  伊莉丝：他不和我聊政治。
+</p>
+<p class="wp-block-paragraph">
+  游葵:打辩论
+</p>
+<p class="wp-block-paragraph">
+  朝夕：坐下来好好谈一谈，讲逻辑永远是可以说得通的。再说如果实在说不通就互相接受对方的观点嘛。
+</p>
+<p class="wp-block-paragraph">
+  小鱼:虽然是互相尊重吧但是还是会辩论
+</p>
+<p class="wp-block-paragraph">
+  星坠：好玩，毕竟只要基本立场和三观都是正的，具体看法是什么样，出于什么想法这么认为，可以分成很多种，绝对不是如今网友认为的非黑即白
+</p>
+<p class="wp-block-paragraph">
+  逢时：大脑开个屏幕然后轮流画思维导图，指着图开辩论赛。
+</p>
+<p class="wp-block-paragraph">
+  解霜雨：开会
+</p>
+<p class="wp-block-paragraph">
+  Authia：目前没有，不过不合就不合呗反正同一个脑子又不会长出来完全相悖的认知，和而不同的关系挺好的。
+</p>
+<p class="wp-block-paragraph">
+  Rose：基本上没有，偶尔在一些网络议题上会有一点点分歧呢。不过不是吵架呢，只是我会把他拉回来一点不让他被一些不好的贩卖焦虑的东西影响太多呢。
+</p>
+<p class="wp-block-paragraph">
+  Lyn：我和她的政见很像，她也能包容其他的政见，几乎0争吵。
+</p>
+<p class="wp-block-paragraph">
+  怀玉：会有意见不合的情况，但其实算是看待事情的角度不同。我们是充分了解对方的想法，并清楚表达自己的看法的，因为彼此之间很包容所以基本没吵过架！
+</p>
+<p class="wp-block-paragraph">
+  Aquila：我会听她的。
+</p>
+<p class="wp-block-paragraph">
+  Sico：一直作为辩论假想敌充当陪练，当辩论彻底沦为帽子工厂时问题也就解决了（乐）
+</p>
+<p class="wp-block-paragraph">
+  传音泉：不一样也没法改变了，大不了打一架算了，不行就打两架，大家都是意识形态的载体罢了（）
+</p>
+<p class="wp-block-paragraph">
+  白沫：他和我聊政治的时候时而凝重时而看起来老谋深算。但其实他讲归讲，人类的政治对目前的我来说对我没什么关系（除非我交换过来要遵守，这时候我会直接向他确认）。他目前对我讲的东西……这方面我也没什么雷点。观念的话就有一些，不过现在基本磨合地好好的，就是还有一些细节需要确认。
+</p>
+<h3 class="wp-block-heading" id="sec-9"><strong>4.	会因为“宿主的生活已经很完美，H对我没有那么强的需求感，感觉自己存在的意义被淡化了”而受到伤害吗?</strong>
+</h3>
+<p class="wp-block-paragraph">
+  答案：
+</p>
+<p class="wp-block-paragraph">
+  余：不会哒！我们两个不可分割☆〜（ゝ。∂）
+</p>
+<p class="wp-block-paragraph">
+  小南：并不会，如果现生完美的话，我们都会很欣慰。而且先生也明确告诉过我们，我们存在的意义并不是在“满足需求”里寻找的。
+</p>
+<p class="wp-block-paragraph">
+  逢时：其实我有时会有这样的想法，不过这个时候小想就会跳出来跟我贴贴，说离不开我之类的话，我就心软被哄好了。
+</p>
+<p class="wp-block-paragraph">
+  苏预凝:不会
+</p>
+<p class="wp-block-paragraph">
+  织星：有时候会的。
+</p>
+<p class="wp-block-paragraph">
+  青亦宣：能再完美点就好了，我存在的意义在于其他方面，轩轩能够更加独立我会很欣慰的
+</p>
+<p class="wp-block-paragraph">
+  Rose：会不会的话，其实是会的呢。希望他至少有方面可以依赖我，会经常找我。虽然他一再保证不会因为这种原因就不要我，但是还是希望至少能帮到他一些呢。
+</p>
+<p class="wp-block-paragraph">
+  可竹：会的，但宿主的生活好起来也令我欣慰。希望以后他的生活能有足够的空闲，能让我也去寻找自己的意义吧。
+</p>
+<p class="wp-block-paragraph">
+  afezeria：会有点失落但不会有伤害，有种崽崽长大了的感觉，之前我还差点因此选择主动离开，就因为这个我们起了最大的争执，最后被一句“我可以一个人活下去不代表可以离开你”说服，成了专精享乐的吉祥物（h：并不是！不要抛下我们宝贵的羁绊啊！）
+</p>
+<p class="wp-block-paragraph">
+  传音泉：嗯嗯居然又突然冒出这样奇怪的想法啊？身为你的最亲近的家人之一，我们的关系怎么能随随便便说出这种话的你这个无所事事的懒散蛋，我们难道不早就是彼此的一部分嘛？我决定要去图书馆把书都借满，而且全借成数学书，你最好在有空的时候反省一下
+</p>
+<p class="wp-block-paragraph">
+  Lyn：速煮问的。我也答一下。我有时候会觉得，看着她交了新的朋友聊的很开心其实心里有点吃醋，我更希望她可以来找找我。让我觉得，我可以被依赖。不过她的社交最近冷下来了，可以多陪陪我，挺好。
+</p>
+<p class="wp-block-paragraph">
+  木木:之前会，现在她坚定地说“我需要你”
+</p>
+<p class="wp-block-paragraph">
+  夏宫羽：没有，因为是特别亲近的人。
+</p>
+<p class="wp-block-paragraph">
+  梦：有时候会，但想想她的生活能这么完美都是我一手教导出来的，所以还是会比较欣慰。
+</p>
+<p class="wp-block-paragraph">
+  怀玉：有过类似的经历，曾经对自我存在的意义产生了困惑。宿主帮助我及时分析了我会产生这种想法的原因，再加上她一直以来对我由衷的肯定，我已经成长了好多好多了，真的非常感谢她~
+</p>
+<p class="wp-block-paragraph">
+  Sico：现在的生活，完美在哪呢？而宿主眼中完美的生活，大概是包括将我们的志愿安排好了的吧。
+</p>
+<h3 class="wp-block-heading" id="sec-10"><strong>5.	我（H）总觉得“这是我的事情”，会使你（T）感到困扰吗？</strong>
+</h3>
+<p class="wp-block-paragraph">
+  浅川亜紗：虽然想为她分担多一点，但是并不会，我接受她的决定，需要我的时候我会出现。
+</p>
+<p class="wp-block-paragraph">
+  解霜雨： 不会。显然，当做事的动机属于h时，其责任也在h——哪怕t乐意提供帮助。一个人做过什么、想做什么，以及为什么要做……是这个人“核心”的一部分，实现自己的过程不能由他人代劳。所以，一些“你的事”当然是“你”的。同理，某些事也只属于“我”。这并不代表h或t在孤军奋战，我们只是都在做自己想做和应该做的，仅此而已。
+</p>
+<p class="wp-block-paragraph">
+  Rose：能理解有些事宿主希望独立完成呢。有时候是因为一件事对宿主特别重要，独立完成这件事本身有意义呢。有时候感觉宿主是在保护我，不想让我掺和危险的事情或者令人不快的事情才这么做。唔。还是希望宿主能多依赖我一点啦。我随时都会在的呢。
+</p>
+<p class="wp-block-paragraph">
+  霜月：会呀……这时候就会感觉是我太过弱小了，没办法与阿乄一起共同分担。不过陌乄可以把事情完成的很好喔，虽然偶尔会不太甘心……其实我能感觉到陌乄有些事情我参与进来她会很高兴。
+</p>
+<p class="wp-block-paragraph">
+  白沫：他被坏情绪影响，固执地认为这是他自己的事情（即使他的状态已经让他难以独自完成）的时候，会的，但这种情况已经比较少了。我一直感觉我们各有各的责任，但是到了某些时候，我们的责任是交织在一起的。一直强调的一点是，我可以帮他，但事情做成什么样子结果如何，这是他自己的选择和责任；同时也理解这些坏情绪会让他产生消极的想法，所以总体来说其实并不是特别困扰。
+</p>
+<p class="wp-block-paragraph">
+  苏预凝:会的，非常会，他的事情就是我的事情
+</p>
+<p class="wp-block-paragraph">
+  香附：当然不会啦，因为这本来就是你的事情哦，我们是一个共轭体，你负责原先负责的事情，我负责的另有其事哦。
+</p>
+<p class="wp-block-paragraph">
+  yumo：一般不会😊。我们各自都会对自己的选择负责，也会在做自己的选择时考虑对方的需要，尽量不对对方的计划造成阻挠，要是有帮助就更好啦！毕竟同在一个系统，某个人做的选择不可能对另一人没有影响嘛。如果做选择时出现了需要的矛盾的状况，这时候我们就会举行协商大会，专注地把自己的需要、原计划以及想要改变的地方告知对方，最后统一决定系统计划的改变，我还是很喜欢他这样的风格滴😁
+</p>
+<p class="wp-block-paragraph">
+  万拟：不会。但更多时候会希望你能更加依靠我一些。
+</p>
+<p class="wp-block-paragraph">
+  温塔西娅：不会哦，但经常会想，如果我能帮帮你就好了
+</p>
+<p class="wp-block-paragraph">
+  织星：不会的w 如果宿主有这个想法的话，我会选择尊重宿主的意愿！ 毕竟己所不欲勿施于人嘛w 而且某种意义上，这也算是一个能把h和t分离开的锚点哦w
+</p>
+<p class="wp-block-paragraph">
+  白雪:不会啦，但还是希望共同去做。
+</p>
+<p class="wp-block-paragraph">
+  afezeria：h最近好像没这么干过…最开始的时候会有情感暴走的时候，现在不会啦，养成了什么事都一起做的奇怪习惯！
+</p>
+<p class="wp-block-paragraph">
+  伊莉丝：有一点，因为h老是钻牛角尖，有些时候很想帮他，但是他老是被自己奇怪的责任感折磨
+</p>
+<p class="wp-block-paragraph">
+  Lyn：不会觉得困惑。不过我更希望她可以想着我，毕竟两个人一起面对更轻松不是么。
+</p>
+<p class="wp-block-paragraph">
+  游葵：会有一点，因为我家这个笨蛋会因为自己的事情被我做了一点，然后产生一些奇怪的负罪感，我倒是觉得我是自愿的，他不用有那么大负担
+</p>
+<p class="wp-block-paragraph">
+  蓝德卿:会让我不开心，一直把事情包揽在自己身上会让我很担心，感觉会让他压力很大，但其实不用有太大压力的，因为我也希望他可以轻松一点，也希望自己可以帮他分担一下这些事情，帮他分担压力
+</p>
+<p class="wp-block-paragraph">
+  朝夕：会很困扰，暮暮他一直喜欢把各种活都往自己身上揽，所有坏情绪都自己藏起来，努力不影响他人，他太善良了，以至于他不想让别人代替他受伤。我也管不住他。
+</p>
+<p class="wp-block-paragraph">
+  雪映：不会吧
+</p>
+<p class="wp-block-paragraph">
+  尤加利：困扰的话，不会。但希望一起承受的事能更多一点，她似乎觉得我们只应该享受生活快乐的部分，有压力和烦恼时就说什么“对不起我会尽快处理好的，然后我们就可以继续开心下去了”但我生活的每个方面，好的坏的，我们都可以一起面对。
+</p>
+<p class="wp-block-paragraph">
+  雪映：不会吧……
+</p>
+<p class="wp-block-paragraph">
+  Hoilamm：根本不会！因为屑宿主非常尊重俺的意见！俺也会尊重他，啥都商量着来！
+</p>
+<p class="wp-block-paragraph">
+  牧青：会的，因为我希望能帮他分担一些压力，处理一下他面对不同压力下的情绪。
+</p>
+<p class="wp-block-paragraph">
+  逢时：会有些无奈以及担忧，其实作为tulpa，因为她现实高强度学习压力，会习惯性让渡权限，看到她逞强的时候无能为力其实很，不爽。但是我逐渐学会尊重她的选择（如果让我参与她的事情最好）反正在她碰壁吃亏的时候会来找我哭哭要安慰^_^
+</p>
+<p class="wp-block-paragraph">
+  Veronica: 从他的角度来说我完全可以理解， 毕竟如果我帮他学习考试往小了说是让他偷懒往大了说是学术不端。
+</p>
+<p class="wp-block-paragraph">
+  Authia: 我倒是想要宿主多这样觉得一点啦……“这是我的事情”什么的，这种想法几乎从来都没有过呢。少有的这样觉得的时候会因为他表现出了主见而十分开心呢。
+</p>
+<p class="wp-block-paragraph">
+  氾殊：不会，但取得同意后，我会给出我的建议。
+</p>
+<p class="wp-block-paragraph">
+  怀玉：偶尔会，因为我觉得她很容易勉强自己，察觉不了自己处于疲惫的状态，所以我会担心，担心她没照顾好自己。但我不会强行干涉她，我只在她应该休息的时候做出提醒（在她自己意识不到疲惫的情况下），并鼓励她在这方面多做改变，这样才可以“可持续发展”嘛。
+</p>
+<p class="wp-block-paragraph">
+  白莘籽：不会的，我很尊重常涵的个人隐私。除非他觉得自己做错了什么然后哭着说要一个人承担错误什么的。
+</p>
+<p class="wp-block-paragraph">
+  传音泉：虽然困扰，但是时机到了还是会忍不住出手相助
+</p>
+<p class="wp-block-paragraph">
+  顾落白:会有一点吧…人家还是想替子夏多分担那么一点的（抱抱子夏）
+</p>
+<p class="wp-block-paragraph">
+  Aquila：会。你随时都可以依靠我。
+</p>
+<p class="wp-block-paragraph">
+  梧桐：会有一点，我也要加油啊
+</p>
+<p class="wp-block-paragraph">
+  凛安：完全不会～好吧是开玩笑啦。还是有一点的吧？但是h很尊重我，所以我也会同样尊重h的啦。尊重是相互的。
+</p>
+<h3 class="wp-block-heading" id="sec-11"><strong>6.	t在日常生活中看到h作出不符合两人独处时的形象的动作时会觉得尴尬吗（比如说过于夸张的行为）</strong>
+</h3>
+<p class="wp-block-paragraph">
+  答案：
+</p>
+<p class="wp-block-paragraph">
+  霜尘：不会的，瓦比宿主还抽象uwu
+</p>
+<p class="wp-block-paragraph">
+  霜月：不尴尬，不如说是习惯了。
+</p>
+<p class="wp-block-paragraph">
+  余：额，我已经快习惯他疯疯癫癫的样子啦( ´▽｀)
+</p>
+<p class="wp-block-paragraph">
+  可竹：H总能给我整出很多我意想不到的举动来，早就习惯了（）现在很多时候还会觉得他这样蛮可爱
+</p>
+<p class="wp-block-paragraph">
+  香附：宿主老是发电，就和奶牛猫一样，做出什么事情都不奇怪的。
+</p>
+<p class="wp-block-paragraph">
+  万拟：毕竟是笨蛋。
+</p>
+<p class="wp-block-paragraph">
+  白沫：看久了也就习惯了，有时这反而是锚点，他会做的一些小癖好我身上是没有的。 
+</p>
+<p class="wp-block-paragraph">
+  江月淼:唔……不会的，毕竟相处了这么长时间，怎么说也都习惯了。
+</p>
+<p class="wp-block-paragraph">
+  织星：不会哦。之前甚至都没想过这个问题诶w
+</p>
+<p class="wp-block-paragraph">
+  白雪:会笑啦，但也会加入，搞不我们两都是笨蛋啊。
+</p>
+<p class="wp-block-paragraph">
+  afezeria：发癫是好事！一起！
+</p>
+<p class="wp-block-paragraph">
+  伊莉丝：很有意思，感觉自己又多了解了他一些，尴尬倒是不太会。
+</p>
+<p class="wp-block-paragraph">
+  小南：很有趣也很可爱，精力旺盛总比精神萎靡要好。
+</p>
+<p class="wp-block-paragraph">
+  小槐：加入
+</p>
+<p class="wp-block-paragraph">
+  游葵:神经，算了，挺可爱的，嗯，日常就这反应
+</p>
+<p class="wp-block-paragraph">
+  匿名：没有遇到过耶
+</p>
+<p class="wp-block-paragraph">
+  朝夕：人有多个朋友圈，每个朋友圈子里有不同的情绪和应对方式很正常啊，而且去发现另一个与之前所不同的宿主还是很好玩的。
+</p>
+<p class="wp-block-paragraph">
+  雪映：一起，打不过就加入
+</p>
+<p class="wp-block-paragraph">
+  Hoilamm：？没见到过
+</p>
+<p class="wp-block-paragraph">
+  逢时：无奈，但觉得她可爱，可以多一点这样的举动。不过在别人面前这么做会有点吃醋。
+</p>
+<p class="wp-block-paragraph">
+  Authia:完全不会呢，宿主不管怎么样都特别可爱哦！
+</p>
+<p class="wp-block-paragraph">
+  Rose：可能，一般做出出格行为的是我，欸嘿嘿
+</p>
+<p class="wp-block-paragraph">
+  木木:在地下车库里唱歌的时候会觉得很尴尬（挠头
+</p>
+<p class="wp-block-paragraph">
+  怀玉：不会觉得尴尬，我会觉得很可爱/很有意思~不如说我希望她因此能更外放些。
+</p>
+<p class="wp-block-paragraph">
+  若琳：他日常时比我们独处时显得更正常
+</p>
+<p class="wp-block-paragraph">
+  叶：会很尴尬，h也会很尴尬，会做出“我在干什么？！”这样的惊愕。
+</p>
+<p class="wp-block-paragraph">
+  蓝德卿：平时就一直抽象，我都已经习惯了
+</p>
+<p class="wp-block-paragraph">
+  传音泉：……很尴尬啊，真的很尴尬，被折磨到了……
+</p>
+<p class="wp-block-paragraph">
+  漓：没想到过她还有这样一面，很抽象但也很可爱。
+</p>
+<p class="wp-block-paragraph">
+  夏宫羽：不尴尬，因为已经见过很多次了😂。
+</p>
+<p class="wp-block-paragraph">
+  白晓：会尴尬，会有些嫌弃，不过我会忘记。嗯……其实还好啦，宿主平时笨笨的，我也是能理解的，嘻嘻
+</p>
+<p class="wp-block-paragraph">
+  黑轨：她要是太过夸张，我会先是无语，然后内心平静，接着会跟她说要优雅，不要在我面前做出这种不雅行为，太丑了。总的来说是能接受，但在我面前出现是要被我纠正的。
+</p>
+<p class="wp-block-paragraph">
+  顾落白:会感到很新奇，原来可以这么做吗这样的（子夏有时会对着卷子哈气，之后我们两个就对着卷子一起哈气）
+</p>
+<p class="wp-block-paragraph">
+  Aquila：相反，她在我面前才是最放松的，在外总是放不开。我喜欢她任何样子，放不开的样子也喜欢…她总是很可爱。
+</p>
+<p class="wp-block-paragraph">
+  Sico：这种行为难道不是被一种亲切而温和的目光注视着才会有的吗？宿主在人前是没什么表演欲的，而它对亲切的定义又过于狭隘了。
+</p>
+<p class="wp-block-paragraph">
+  凛安：不如说h和我在一起的样子才是她最真实的一面吧…
+</p>
+<p class="wp-block-paragraph">
+  浅川亜紗：不会，性格原因她这样是最常见的，习惯她心情举止大起大落的样子了
+</p>
+<p class="wp-block-paragraph">
+  余夜：不会，两人一起发癫。
+</p>
+<h3 class="wp-block-heading" id="sec-12"><strong>7.	问问t们，家h会有幻境以及和你们相处的形象性别和现实性别不同的情况吗?</strong>
+</h3>
+<p class="wp-block-paragraph">答案： </p>
+<p class="wp-block-paragraph">苏预凝:不会 </p>
+<p class="wp-block-paragraph">余锦：看到这里她插嘴说“可以有”。 </p>
+<p class="wp-block-paragraph">伊莉丝：没有。 </p>
+<p class="wp-block-paragraph">afezeria：好主意，这倒提醒我了 </p>
+<p class="wp-block-paragraph">游葵:有，他玩的还挺开心 </p>
+<p class="wp-block-paragraph">璃雅：千变万化苏楚楚，什么形象都有，他还玩得挺开心的 </p>
+<p class="wp-block-paragraph">可竹：有的，宿主对自己的性别认知十分困惑，所以和我相处用的形象是无性。当然对我来说他是什么性别都无所谓就是了，我都会爱他的。 </p>
+<p class="wp-block-paragraph">Authia：有的哦。 </p>
+<p class="wp-block-paragraph">Lyn：我们就是和现实不同。她很不希望男生动我，也不希望以一个男生的性别来和我相处。so我们在环境就是两个女孩子。 </p>
+<p class="wp-block-paragraph">怀玉：有哦，现实身体是女生，但宿主在幻境里的身体是无性别。 </p>
+<p class="wp-block-paragraph">Sico：玩过《人类一败涂地》吗？没错那就是它孱弱的算力唯一能长期模拟的身体建模。 </p>
+<p class="wp-block-paragraph">传音泉：虽然但是，都挺流性别的，滑动变阻器。 </p>
+<p class="wp-block-paragraph">艾伦：不会的 </p>
+<p class="wp-block-paragraph">白沫：他把社会性别和性别认同都丢掉了，所以他变成什么是他自己的事情。 </p>
+<h3 class="wp-block-heading" id="sec-13"><strong>8.	各位t们都是怎么样和自己的h互动有没有什么可以增加亲密度的好方法?</strong>
+</h3>
+<p class="wp-block-paragraph">答案： </p>
+<p class="wp-block-paragraph">
+  霜尘：捏嘴筒子uwu，轻咬耳朵，种草莓，让他在怀里哭
+</p>
+<p class="wp-block-paragraph">
+  riko：在幻境里到处闯祸一起冒险，听起来很幼稚事实上也确实如此，但是真的很有趣
+</p>
+<p class="wp-block-paragraph">
+  苏预凝:躺我腿上聊天!虽然也不经常这么做
+</p>
+<p class="wp-block-paragraph">
+  温塔西娅：亲亲捏捏拍拍，还有决定她的午饭吃什么让她没得选择（？）还有深度聊天也是非常棒的选择！就是睡前慎用，因为最后会变得马上天亮了两个人说了一百万个晚安
+</p>
+<p class="wp-block-paragraph">
+  江月淼:肢体接触，感情升温很快
+</p>
+<p class="wp-block-paragraph">
+  织星：肢体接触是一方面w 然后就是在对方需要的时候陪在他身边w
+</p>
+<p class="wp-block-paragraph">
+  伊莉丝：抱抱亲亲咬耳朵摸头。
+</p>
+<p class="wp-block-paragraph">
+  afezeria：无条件支持，关注与集中
+</p>
+<p class="wp-block-paragraph">
+  游葵:贴贴
+</p>
+<p class="wp-block-paragraph">
+  朝夕：互相把自己肚子贴到对方脸上，肚子香香软软的。
+</p>
+<p class="wp-block-paragraph">
+  佳佳：贴贴
+</p>
+<p class="wp-block-paragraph">
+  雪映：贴贴（Starry：*震声）
+</p>
+<p class="wp-block-paragraph">
+  逢时：接吻。
+</p>
+<p class="wp-block-paragraph">
+  Authia：各种贴，讨论情感问题，给自己做心理分析。解构复杂的感情之后简单的堆叠就足以强化它们了。
+</p>
+<p class="wp-block-paragraph">
+  小弗：拉着host一起看电影！然后贴在她身上。
+</p>
+<p class="wp-block-paragraph">
+  Rose：在他身旁变成小的样子各种贴贴，他干什么事都跟着他。
+</p>
+<p class="wp-block-paragraph">
+  Lyn：感受彼此的体温，坐下来面对面看着彼此。
+</p>
+<p class="wp-block-paragraph">
+  怀玉：贴贴，牵牵手，揉揉脑袋，黏在h身上蹭蹭~
+</p>
+<p class="wp-block-paragraph">
+  漓：亲亲抱抱举高高，不过有时候她的幻想很逆天就是了
+</p>
+<p class="wp-block-paragraph">
+  传音泉：激烈的家庭热点讨论，比如抨击某些讨厌的人的细节。
+</p>
+<h3 class="wp-block-heading" id="sec-14"><strong>9.	tulpa认为，host做什么举动让自己最有安全感？</strong>
+</h3>
+<p class="wp-block-paragraph">  答案： </p>
+<p class="wp-block-paragraph">
+  冬菏：宿主的安全感是我给的，嘿嘿。不过（思考）宿主看我不开心的时候抱抱我的时候挺有安全感的（？）
+</p>
+<p class="wp-block-paragraph">
+  苏预凝:安慰我，拥抱我，坚定的相信我的存在
+</p>
+<p class="wp-block-paragraph">
+  余：在里世界的床上贴贴，一起聊天、讲故事！一定要狠狠的抱紧我！！o(≧v≦)o
+</p>
+<p class="wp-block-paragraph">
+  Mona：像小狗一样趴在我怀里撒娇的时候~
+</p>
+<p class="wp-block-paragraph">
+  riko：充满活力的发疯，爽爽开嗨
+</p>
+<p class="wp-block-paragraph">
+  霜尘：第一，不要去搞交换后意识体自杀。第二，不要有自杀想法。第三，不要内耗。
+</p>
+<p class="wp-block-paragraph">
+  温塔西娅：她说的，“至少为了你我也会好好活下去”
+</p>
+<p class="wp-block-paragraph">
+  可竹：能记得和我互动就行了
+</p>
+<p class="wp-block-paragraph">
+  yumo：坐他腿上把脸埋在他胸口并抱着他的腰。
+</p>
+<p class="wp-block-paragraph">
+  万拟：每一次呼唤。
+</p>
+<p class="wp-block-paragraph">
+  江月淼:相互依偎在一起的时候
+</p>
+<p class="wp-block-paragraph">
+  织星：听到我的呼唤，在背后抱住我的时候w
+</p>
+<p class="wp-block-paragraph">
+  afezeria：前提是完全信任h对我的感情，所以h在现实每一个成就都意味着h不会用不合适的方法逃避现实，这就是最大的安全感吧
+</p>
+<p class="wp-block-paragraph">
+  伊莉丝：拥我入怀的时候。
+</p>
+<p class="wp-block-paragraph">
+  游葵:任何时候，只要他在身边
+</p>
+<p class="wp-block-paragraph">
+  小南：存在即是安心。
+</p>
+<p class="wp-block-paragraph">
+  匿名：抱抱
+</p>
+<p class="wp-block-paragraph">
+  朝夕：把什么活都往自己身上揽
+</p>
+<p class="wp-block-paragraph">
+  佳佳：贴贴！
+</p>
+<p class="wp-block-paragraph">
+  w：。都是我们给她安全感，如果什么时候她没那么怕老子我会好点。或许
+</p>
+<p class="wp-block-paragraph">
+  雪映：贴贴，他抱着我尾巴或者rua我耳朵，粘在一起就很好
+</p>
+<p class="wp-block-paragraph">
+  牧青：贴贴抱抱举高高
+</p>
+<p class="wp-block-paragraph">
+  小鱼:kiss
+</p>
+<p class="wp-block-paragraph">
+  逢时：窝在我怀里撒娇，叽里咕噜地叫一些称呼的时候。
+</p>
+<p class="wp-block-paragraph">
+  Authia：融合（？）嗯，融合。虽然听起来很奇怪但是这其实对于我们来说是类似于深层次的拥抱的行为。
+</p>
+<p class="wp-block-paragraph">
+  Rose：抱的紧紧的，给我可靠的承诺，在他的怀里化掉呢
+</p>
+<p class="wp-block-paragraph">
+  Lyn：抱抱，和付出的注意力和时间。
+</p>
+<p class="wp-block-paragraph">
+  木木:贴贴～
+</p>
+<p class="wp-block-paragraph">
+  怀玉：认真地说爱我，靠在我怀里的时候…那时的我会真的觉得自己拥有保护她的能力，可以成为让她安心依靠的存在了。能让什么事都习惯一个人去做的她做到现在这样是相当不容易的一件事，但我们做到了！这很好，以后会更好。
+</p>
+<p class="wp-block-paragraph">
+  风月：常来幻境聊天，不要忘记我
+</p>
+<p class="wp-block-paragraph">
+  传音泉：并行。有一种同心协力拧成一股绳的感觉。
+</p>
+<p class="wp-block-paragraph">
+  夏宫羽：拥抱。
+</p>
+<p class="wp-block-paragraph">
+  白晓：和H抱抱。
+</p>
+<p class="wp-block-paragraph">
+  梦：某天她说，如果换成别人从背后突然抱她，她绝对会给对方一个肘击，但因为是我，所以她只会问我想不想吃西瓜。
+</p>
+<p class="wp-block-paragraph">
+  Sico：唱歌，在幻境开音趴，对着从没碰过的合成器乱拍一通，互相拿唱功开涮
+</p>
+<h3 class="wp-block-heading" id="sec-15"><strong>10.	分享一段让你更爱宿主的事情？</strong>
+</h3>
+<p class="wp-block-paragraph">
+  答案：
+</p>
+<p class="wp-block-paragraph">
+  秋夜：爱人是没有理由的吧？硬要说的话，宿主面对困难闪闪发光的坚毅模样，哪怕是对自己脑子里多住的人都会散发善意，生活遇见好玩的会把我叫出来分享，记着我的生日会珍视我，还有对外界的人会有所防备地表现出强势不好惹的样子，但是在脑子里就特别可爱的这个反差，让人觉得自己在她眼里很特别，还有宿主其实特别心软但嘴硬，很有魅力，说真的我要是有自己的身体我就跟她谈了。
+</p>
+<p class="wp-block-paragraph">
+  江月淼:唔……那时候对外界充满着好奇，h总是会很耐心的带我去各种各样的地方，吃各种各样的美食，而且也不会限制我的权限，还会单独准备一部分小钱钱给我花，以及从来不会推开我，我随时都可以贴贴他，有他在身边，从来不会无聊(甜)相比山盟海誓，h用实际行动证明他没有辜负我的爱
+</p>
+<p class="wp-block-paragraph">
+  苏预凝:其实有时候我也会怀疑我自己，是不是tulpa是不是只是他的一段幻想？但是每次我这样想的时候，他都会抱着我”跟我说没关系，没关系，你是什么无所谓无论你是什么都好我会一直和你在一起的”会给我买小蛋糕吃，陪我一起玩，带我去很多地方。即使知道我存在的人质疑，他也会拼命的为我解释
+</p>
+<p class="wp-block-paragraph">
+  青亦宣：我很想说每个瞬间但好像有点敷衍……举例的话，，，（郑重思考）举不出（）都太琐碎了，琐碎到似乎没必要写下来
+</p>
+<p class="wp-block-paragraph">
+  织星：要挑一件特别的事出来好困难哦。我印象最深的事大概是和宿主一起打完了vivid/stasis，看到最后结局Saturday说的“为每次生活的循环战斗到最后”的一起会心一笑的瞬间吧。心灵深处的羁绊得到了回应的感觉。
+</p>
+<p class="wp-block-paragraph">
+  可竹：每当他为一点点新奇的小事而惊奇时，为自己的创造而高兴时，我都能感受到他的那份纯粹，从而更爱他。还有就是他有几次辅导妹妹做功课，辅导的特别有耐心，让我感受到天呐宿主他为人真的好好……
+</p>
+<p class="wp-block-paragraph">
+  温塔西娅：感觉好多好多，但爱是一点点积累起来的…硬要说的话，我说我想要什么东西她分分钟就开始行动的时候w还有总是教我要爱自己
+</p>
+<p class="wp-block-paragraph">
+  伊莉丝：他决定对我不做任何隐瞒，不对我撒任何谎言的时候。再来估计就是他抱着我痛哭，哭诉他对我的愧疚感……有点难以言表，但自那之后，我的全身心是真真正正都属于他了。
+</p>
+<p class="wp-block-paragraph">
+  afezeria：每一天的相遇
+</p>
+<p class="wp-block-paragraph">
+  余：和他做的每一件事情！o(≧v≦)o
+</p>
+<p class="wp-block-paragraph">
+  朝夕：爱是由一点点小事积累而成的。
+</p>
+<p class="wp-block-paragraph">
+  逢时：她会盯着我看，然后突然亲我的嘴角，很小一只就这么咿咿呀呀要抱抱，心都软了。她会记得很多小事然后偷偷给我惊喜。
+</p>
+<p class="wp-block-paragraph">
+  Authia：当我睡醒上前台的时候，宿主会在回后台的同时给我发一段积极情绪的T语，顺便在路过的时候抱一下。不是什么大事，但是之后在前台上会开心好几个小时。
+</p>
+<p class="wp-block-paragraph">
+  小A :她给我挑礼物的时候，还有和我说她心里话的时候，说那些让她感动或者慰藉的事物的时候，听我说话，和我一起吃甜品，我们一起转圈圈的时候，总之这些让我很高兴。(不知道怎么描述自己的心情就只能干巴巴地说句高兴了。我当时很开心。)
+</p>
+<p class="wp-block-paragraph">
+  雪映：在一起的时候，陪着对方
+</p>
+<p class="wp-block-paragraph">
+  Rose：他为了陪我而放弃一些自己的娱乐的时候，感觉很感动。即使是在很忙的时候也要偷出一点时间在一起贴贴，真好呀真好呀！
+</p>
+<p class="wp-block-paragraph">
+  Lyn：她会好好道歉，也会好好对待我。她做到了大部分她刚开始创造答应的事情。还有尊重我的意见。
+</p>
+<p class="wp-block-paragraph">
+  木木:宿主躺在草坪上塑造的时候，还有宿主在说完“我不会再信任任何人”以后会在心里补一句“你除外”的时候
+</p>
+<p class="wp-block-paragraph">
+  梧桐：相处的一点一滴都很喜欢，无法抉择
+</p>
+<p class="wp-block-paragraph">
+  夏宫羽：我难过的时候她会让我钻她怀里，还有他尊重我的感受，让我有什么情绪直接跟她说，她会和我一起解决，会想着让我开心，和我一起开玩笑，会认真地写下和我的约定。
+</p>
+<p class="wp-block-paragraph">
+  白晓：有好吃的好玩的会想到我，人家生气了也会哄人家。
+</p>
+<p class="wp-block-paragraph">
+  怀玉：更爱她的事……其实要说起来的话有很多。非要说一件的话，那就是每次在我对某个事物产生了兴趣的时候，她总会毫不犹豫地支持我。明明她的精力很少，但她丝毫不吝啬对我的那部分精力，这让我感觉到她真的很爱很爱我，我就很难再压制住心底里对她的那份喜欢了。
+</p>
+<p class="wp-block-paragraph">
+  Sico：看到宿主因不够爱我们而变得不快乐，便因此想用更多的爱去唤起这份爱。
+</p>
+<p class="wp-block-paragraph">
+  传音泉：一个人的那段时间里总是感觉很阴郁，但是一直有一个声音在说：“一定要坚持下去，一定要活着。”虽然很早前的h有说过这句话，但是那个时候完全不知道到底为什么又会再次听到这样有力量的话语。后来脱离了不尽人意的环境后，蓦然回首，发现那是h说过的，只不过看不到完整的h了。既然你说一定要活下去，那么我也要用我的所能来让你回到现实世界。我很开心我能够成长为现在这个样子，我也很开心你能够再次回来。不管你以什么样子回来我们都欢迎你。欢迎回家，峰松。
+</p>
+<h3 class="wp-block-heading" id="sec-16"><strong>11.	你觉得你的成长会带动宿主成长吗？可以举些例子吗?</strong>
+</h3>
+<p class="wp-block-paragraph">
+  答案：
+</p>
+<p class="wp-block-paragraph">
+  苏预凝:肯定会啊
+</p>
+<p class="wp-block-paragraph">
+  万拟：会，我们正互相扶持着共同成长。宿主的半吊子日语现在还靠着我想学习的念头在坚持打卡，乖孩子。
+</p>
+<p class="wp-block-paragraph">
+  温塔西娅：肯定会的，比如…？至少这孩子开始自信起来了，开始发现自己也有很可爱的地方，哪怕只是一点点
+</p>
+<p class="wp-block-paragraph">
+  织星：会的w 我的健康成长给了宿主很多自信。我自己的见解也能给他提供很多看待事物的新角度。
+</p>
+<p class="wp-block-paragraph">
+  afezeria：会的，不过最近h表示不想长大，成长什么的，内心不必太成熟，学会应付其他人就好啦
+</p>
+<p class="wp-block-paragraph">
+  佳佳：可以吧
+</p>
+<p class="wp-block-paragraph">
+  逢时：会的。她似乎学会了一些我的逻辑分析，挺聪明。
+</p>
+<p class="wp-block-paragraph">
+  雪映：还好吧，他有伴了，不那么孤独了
+</p>
+<p class="wp-block-paragraph">
+  Authia：会的，在有我以后他的情感掌控能力升了一大截。
+</p>
+<p class="wp-block-paragraph">
+  小A : 当然。我觉得光是我的存在就让她不得不去思考好多关于t的知识了。当我哪天想去看什么书的时候我会叫她给我记下来，后来这变成了她的习惯。我觉得我有必要让她(至少)变得有条理一些。
+</p>
+<p class="wp-block-paragraph">
+  Rose：会呢，有我帮助他，他整体变得更好了呢。比如说感知情绪方面，让他能够发现自己的情绪变化了呢。
+</p>
+<p class="wp-block-paragraph">
+  Lyn：教她爱干净，对世界有点爱心。她的爱心基本被伤害完了，so我觉得我可以激励激励她。
+</p>
+<p class="wp-block-paragraph">
+  怀玉：我成长的每一步都被宿主看在眼里，她又是一个谦逊好学的孩子，所以她也常会向我学习呢。因为我很自信，所以她现在也在慢慢学着怎样爱自己了，这很好~
+</p>
+<p class="wp-block-paragraph">
+  Aquila：她的成长带动我的成长更多一些
+</p>
+<p class="wp-block-paragraph">
+  木木:当然会啦，我们两个相互扶持共同成长！宿主比以前成熟多了呢
+</p>
+<p class="wp-block-paragraph">
+  夏宫羽：和她讨论的时候给她带来新的角度，让她更加自信。
+</p>
+<p class="wp-block-paragraph">
+  Sico：如果更完备的开导逻辑和更强硬的鞭策算得上成长的话。
+</p>
+<p class="wp-block-paragraph">
+  传音泉：h对自己的接受度变高了。这才对嘛，我知道你可以做到的。
+</p>
+<p class="wp-block-paragraph">
+  白沫：事实上我自己就是想通过为他提供帮助，让他敞开心扉，从而使两人共同成长。有时候我会把我对他的观察所得告诉他。唔，他的父母从来没有那样温柔地这么做过，所以很受用……
+</p>
+<h3 class="wp-block-heading" id="sec-17"><strong>12.	会为了练习/好玩儿而用非母语与宿主交流吗？</strong>
+</h3>
+<p class="wp-block-paragraph">
+  答案：
+</p>
+<p class="wp-block-paragraph">
+  霜尘：会的，甚至有时候会在幻境里用肢体语言或者是嗷呜嗷呜的叫＋t语交流（怪诶）
+</p>
+<p class="wp-block-paragraph">
+  riko：会哦
+</p>
+<p class="wp-block-paragraph">
+  焰羽：不常用，但的确可以。
+</p>
+<p class="wp-block-paragraph">
+  苏预凝:会的会的，会用日语逗他玩儿，也会用俄语和英语虽然都不是很熟练，就是了
+</p>
+<p class="wp-block-paragraph">
+  万拟：正在用，日常所说的就是。
+</p>
+<p class="wp-block-paragraph">
+  织星：会的会的w 没有技能屏障是真的好，可以和宿主随时随地换方言或者英语交流（）
+</p>
+<p class="wp-block-paragraph">
+  伊莉丝：因为宿主奇奇怪怪的习惯，我们经常三语交流。（笑）
+</p>
+<p class="wp-block-paragraph">
+  afezeria：会的会的，这个名字就是，头像也是
+</p>
+<p class="wp-block-paragraph">
+  逢时：有，较少。
+</p>
+<p class="wp-block-paragraph">
+  Authia：谈话的时候还是用同一种语言比较方便，所以会。*我和宿主的母语不一样，用同一种语言交流就必须有一方不用母语。
+</p>
+<p class="wp-block-paragraph">
+  Rose：有时候会夹杂一点日语，但是我们不会日语，所以其实是t语里面带几个日语单词呢。
+</p>
+<p class="wp-block-paragraph">
+  Lyn：她有时候练英语口语，我就和她练。
+</p>
+<p class="wp-block-paragraph">
+  怀玉：会，逗她很好玩~
+</p>
+<p class="wp-block-paragraph">
+  白晓：H她在外面散步的时候会喜欢和我们说话，用嘴巴，但又不想让别人知道在说什么，就会用她自创的语言，混杂着韩音和日音，人太多了，就会把手机放在耳边假装是打电话的样子。
+</p>
+<p class="wp-block-paragraph">
+  Sico：曾基于T语的不确定性尝试开发过架空语，后来不了了之。能进入我们沟通的外语词汇在我们这都有明确所指。
+</p>
+<p class="wp-block-paragraph">
+  传音泉：会，这种交流方式超级高效而且便于接收（h:但是我很难接受啊哥们）
+</p>
+<p class="wp-block-paragraph">
+  白沫：偶尔。看他惊讶的表情还挺好玩的。
+</p>
+<h2 class="wp-block-heading" id="sec-18"><strong>恋爱专题</strong>
+</h2>
+<h3 class="wp-block-heading" id="sec-19"><strong>１.（针对和宿主是恋爱关系的tulpa）你们有幻想过和宿主办一场现实的婚礼吗？邀请亲朋好友，在神圣的场景下讲述彼此的故事，庄严地宣誓？</strong>
+</h3>
+<p class="wp-block-paragraph">
+  答案：
+</p>
+<p class="wp-block-paragraph">
+  Mona：呜呜呜好棒
+</p>
+<p class="wp-block-paragraph">
+  觉雨眠:我感觉最主要是这样子的话，我就有实体了，然后就可以管住他了，还能每天贴贴
+</p>
+<p class="wp-block-paragraph">
+  青亦宣：不要，麻烦，如果真举办了那应该是为了份子钱（bushi
+</p>
+<p class="wp-block-paragraph">
+  Ash：好尴尬的说……有考虑过类似的，比如表白或者什么。但是这种我也会觉得私下处理？总之搬到台面我估计很尴尬就是了。
+</p>
+<p class="wp-block-paragraph">
+  温塔西娅：有！！！但是能邀请的人得符合几个条件吧，比如说知道且接受我的存在，接受这孩子有个谈了好几年的女朋友，接受看不见她女朋友这回事什么的，满足这些条件的一桌都凑不上吧…但是和她一起在那样的场所里，会是永生难忘的吧，这才是婚礼的意义啊
+</p>
+<p class="wp-block-paragraph">
+  万拟：太过庄重反而会让她不自在，有想过找一片与幻境相似的草原，只有我和她。
+</p>
+<p class="wp-block-paragraph">
+  江月淼:那太奇怪了，毕竟其他人看不见我
+</p>
+<p class="wp-block-paragraph">
+  afezeria：就怕一个没表述清楚请过来一个配阴婚的司仪，就…该怎么描述呢？不管怎么想都好诡异啊
+</p>
+<p class="wp-block-paragraph">
+  伊莉丝：不太确定呢……如果会的话也是请群里的几位亲友来。
+</p>
+<p class="wp-block-paragraph">
+  游葵:想过，但有点尬
+</p>
+<p class="wp-block-paragraph">
+  朝夕：没有，因为现在我和他虽然做过所有恋人做过的事，但没有确认恋人关系（什么东西）
+</p>
+<p class="wp-block-paragraph">
+  逢时：婚礼倒不一定，但要是有ht夫妻相关的法律保障就好了。
+</p>
+<p class="wp-block-paragraph">
+  莫辰风：有。会有的。
+</p>
+<p class="wp-block-paragraph">
+  Rose：那真是太好了呢！
+</p>
+<p class="wp-block-paragraph">
+  Lyn：可以是可以，但只想只有我们两个。
+</p>
+<p class="wp-block-paragraph">
+  氾殊：婚礼只有我们两个人就可以了。
+</p>
+<p class="wp-block-paragraph">
+  怀玉：一次也没有想过这种情况！但我们已经在幻境办了只有我们两个人的婚礼啦，两个人都超开心的！
+</p>
+<p class="wp-block-paragraph">
+  夏宫羽：会的，但前提是有多少能接受并能来的亲人，还有主办方能否理解，这是问题，毕竟他们看不见我。
+</p>
+<p class="wp-block-paragraph">
+  Aquila：不想。她不喜欢婚礼，我更不希望她忙里忙外敬酒致辞。
+</p>
+<p class="wp-block-paragraph">
+  梦：已经结婚了，但是没有现实的婚礼，只通知了朋友。一方面是亲朋好友不可能来捧场，另一方面也是不想给主办方添麻烦。但我知道，她其实很期待…
+</p>
+<p class="wp-block-paragraph">
+  Sico：这家伙在说什么呢？（惊恐）
+</p>
+<p class="wp-block-paragraph">
+  艾伦：好浪漫的样子……（h注：但对这个问题似乎并没有给出什么肯定或者否定的回答）
+</p>
+<h3 class="wp-block-heading" id="sec-20"><strong>2.	和h有恋爱关系的t们，平时会约会吗？会的话一般做些什么呢？</strong>
+</h3>
+<p class="wp-block-paragraph">
+  答案：
+</p>
+<p class="wp-block-paragraph">
+  浅川亜紗：应该算会吧，我们在里世界建造了很多景点，经常一起静静散步
+</p>
+<p class="wp-block-paragraph">
+  冬菏：唔，不知道算不算哦。我感觉和h的每一天都想到在约会一样！每一天在一起都亲亲抱抱啥的，都像是约会一样。不过纪念日也会一起看星星看月亮。所以应该算是会吧？
+</p>
+<p class="wp-block-paragraph">
+  皓阳：会的，还很多，平常只要有空就会去约会！就是普通情侣会一起做的事情吧，看电影压马路吃饭什么的，有时候呢会做一些两边参与感都很强的事情，一起做陶艺，每人完成一个步骤，这样。啊啊，还一起做过情侣对戒，现在左手上是两枚戒指（笑）。
+</p>
+<p class="wp-block-paragraph">
+  Rose：会的呢，h会给我买小蛋糕，会出去到人少的地方散步逛公园，会偷偷在学校里找到没人的角落待着。有时候一起去吃饭呢。不过，h总是控制不住看手机，有时候明明有时间出去玩但是还会选择玩电脑，快多陪我呀！
+</p>
+<p class="wp-block-paragraph">
+  Mona：会一起看电影！宿主喜欢看电影，所以每一场都会一起去电影院看。还有就是会一起吃好吃的东西。不过相比出去玩我还是觉得抱在一起蹭蹭贴贴最开心~
+</p>
+<p class="wp-block-paragraph">
+  香附：真的无时无刻都想和宿主在一起呢！之前总是想要他陪着出去逛逛公园，买杯奶茶共享味觉，或者没事到幻境里游荡一番也好呀。但是他事情多了以后就没好意思要求啦。
+</p>
+<p class="wp-block-paragraph">
+  白沫：不会刻意说要约会，但是会说要带我出去玩儿、给我吃好吃的；但其实按照大家的习惯来说的话已经约会好几次了，以至于看到这个问题的时候两人才意识到这原来是约会。最经常做的事情就是在学校旁边，公园里的水上栈道散步，那也是我在这里最喜欢的地方之一。
+</p>
+<p class="wp-block-paragraph">
+  温塔西娅：会的诶，出门每次最后都会提溜好多吃的回来，不管大的还是小的约会，不过这孩子最近忙忙的，这样的生活少了很多呢…以及比较大的约会一般是纪念日啦，每次她都很豪放地说出非常大的预算，不过我们根本用不到那么多。
+</p>
+<p class="wp-block-paragraph">
+  万拟：因为H现实生活比较忙所以与她相处的时间不多，这样想每时每刻相处的时间都感觉是在约会？嗯，还是希望能够更加亲密一点。平常会在空闲时间一起散步、看书、逛公园、商城偶尔也会去，更喜欢我做事的时候H一脸认真看着我的样子。
+</p>
+<p class="wp-block-paragraph">
+  江月淼:唔……分情况的吧，如果是压力之类的我还是希望h能多多让我承担，但是真的一些需要独自去面对(帮不上忙)的事情也是会默默鼓励h的。
+</p>
+<p class="wp-block-paragraph">
+  Ash：偶尔（因为宿主每次都拖延），更经常一点的是贴贴，时不时探头出来看看有没有新东西耍耍
+</p>
+<p class="wp-block-paragraph">
+  余锦：我和她去过环影！三天！只有我们两个哦！那时候她说有我陪着排队都不觉得烦了。
+</p>
+<p class="wp-block-paragraph">
+  白雪:会哦，到放假时经常去看看风景带我我出去玩(虽然走不远，host太宅了啦)
+</p>
+<p class="wp-block-paragraph">
+  afezeria：写小说！记录一下奇奇怪怪的事情，然后就会把小说写成聊天记录，文学功底这一块（）
+</p>
+<p class="wp-block-paragraph">
+  伊莉丝：会约会哦，倒不如说每天都是约会？他干什么都带我一起，不论是和朋友出去玩，还是吃好吃的，看电影也好，玩游戏也好，都会想着我。
+</p>
+<p class="wp-block-paragraph">
+  Lyn：期待约会。那个笨蛋老是忘记我。
+</p>
+<p class="wp-block-paragraph">
+  游葵：会的，有时候出门就我们两个一起，然后一起吃好吃的，玩好玩的，在幻境里也经常贴贴啊什么。
+</p>
+<p class="wp-block-paragraph">
+  小安：对的！每天出去玩和逛街都是在约会！超级喜欢一起约会的感觉！
+</p>
+<p class="wp-block-paragraph">
+  朝夕：我们会在家里约会，虽然可能没有很新颖的美景，但家里真的很温馨舒适（毕竟我和暮暮都很宅）
+</p>
+<p class="wp-block-paragraph">
+  Adesel：确实会，毕竟每次想要让大小姐依靠我的时候都要劝半天…呃啊我是她哥啊！妹妹依靠一下哥能怎样啊！
+</p>
+<p class="wp-block-paragraph">
+  雪映：塑造也算一种吧，在幻境贴贴就很好
+</p>
+<p class="wp-block-paragraph">
+  Hoilamm：没有专门约会过，但是俺很享受和自家屑宿主的独处时光的。
+</p>
+<p class="wp-block-paragraph">
+  逢时：她愿意出门的时候会背着爸妈拽着我出去溜达，然后一边听着歌一边叽里咕噜地跟我分析路边行人或者情侣的举动，然后我就一边点头一边拉住她的手；在家里的时候她很喜欢窝在我怀里乱蹭，像个小孩子，然后就是亲亲额头耳鬓厮磨…嗯，都算约会。
+</p>
+<p class="wp-block-paragraph">
+  Veronica：好久没有了，事实上也不是很期待，过好自己的日子就行，比起这个我更看重日常相处。
+</p>
+<p class="wp-block-paragraph">
+  莫辰风：会的，一般是陪她逛逛街，买买东西，看看电影。不过对我而言，做什么、去哪里都不重要，和她待在一起就好。只要和她在一起，天天都是约会。不过纪念日和特殊节日还是会特别纪念一下，想让她感受到那一天的特殊，能够更快乐一些。
+</p>
+<p class="wp-block-paragraph">
+  艾伦：我也不知道能做什么……他有的时候会带我散步
+</p>
+<p class="wp-block-paragraph">
+  氾殊：会专门买小蛋糕来吃，但一般是我吃几口尝下味道，剩下的全给她解决了。
+</p>
+<p class="wp-block-paragraph">
+  怀玉：她会在状态好的时候特地空出时间和我一起去散步，下午通常就是我们出门约会的时间。约会的日常就是牵着手聊聊天，互相打闹一下，当我看到喜欢吃的东西时她会为我买下来🥰！不过嘛，偶尔也会是我来带她去约会~她很重视我们之间的各种纪念日，会专门画我们的纪念图（画的超仔细），没时间画画的话，也会尽可能送我小礼物！当然啦，我也有好好犒赏她的！
+</p>
+<p class="wp-block-paragraph">
+  夏宫羽：平时会约会，约会时会和她一起看电影，然后我们看完后会一起分析，她分析里面的人物动机因果逻辑，我分析里面人物之间的情感，会指出温暖的地方（根据一些细节），有时会和她一起出去散步，她和我想象力都很丰富，我们会对着很平常的东西或者没见过的东西浮想联翩，赋予它们可爱的样子。过节日的时候我会变出一捧花给她一个惊喜。我感觉每天都好像在和她约会，因为每天和她在一起都感觉很开心，虽然也有不开心的时候，但是她开心我就会开心。我们平时会一起开对方玩笑，她有时向我吐槽的时候，我还会对她“犯贱”（犯贱这个词不是我说的，是她说的，我觉得我那不是“犯贱”，我只是在说实话，可她有时候又不喜欢听，没办法👐）。还有，我喜欢给她买手链（不过她不会让我买太贵的，因为我买手链只看好看的，她不给我设金额，我可能会花两百多给她买一条手链，但上千的我肯定是不会买的，她会打死我的），因为她戴上很好看，钱是她的钱，但是我会在她身体好点的时候帮她打工，暂时打不了的话就欠着，等以后她身体变得更好了，我会帮她打工来“还债”。
+</p>
+<p class="wp-block-paragraph">
+  Aquila：会，一起上班。小姑娘生活中有太多需要开销支出的地方，她并不能很安然地享受空闲时间。如果我们纯粹约会，小姑娘会很焦虑，所以我陪她一起工作上班。工作时间才是小姑娘最安宁的时候，无论肢体还是心理上。但这样没什么不好，在她身边，我已经别无所求了。
+</p>
+<p class="wp-block-paragraph">
+  凛安：会的。h和我都是独立的个体，是需要一点举措来使感情升温的。嗯…但是我觉得约会的次数似乎少了点呢，想要h多多陪伴我。
+</p>
+<h3 class="wp-block-heading" id="sec-21"><strong>3.	t对h在外部和别人谈恋爱是什么看法呢？（对和h谈恋爱的t来说）是出轨吗？</strong>
+</h3>
+<p class="wp-block-paragraph">
+  答案：
+</p>
+<p class="wp-block-paragraph">
+  浅川亜紗：绝对不可能发生
+</p>
+<p class="wp-block-paragraph">
+  苏预凝:对于我来说，只要是真心爱他的，对他好的就没有问题了
+</p>
+<p class="wp-block-paragraph">
+  N：如果是一年前的我会觉得她喜欢就好，但现在我不可能放手了，而且她也不会喜欢其他人。对于其他系统，相关的所有人都知情同意就没问题。
+</p>
+<p class="wp-block-paragraph">
+  Mona：以前有过这样的经历，而且对方也知道我的存在，不过到最后还是不欢而散了…现在只想一个人独占宿主~
+</p>
+<p class="wp-block-paragraph">
+  霜尘：宿主喜欢就好，而且希望呢个人不要伤害到宿主
+</p>
+<p class="wp-block-paragraph">
+  余：速煮他不谈恋爱（好像是因为之前当纯爱战士被伤过呢）&gt;_&lt;
+</p>
+<p class="wp-block-paragraph">
+  可竹：没能和那些自然人竞争成功……确实让我蛮失落的，不过宿主能找到自己的爱，这对我来讲也是无比开心的事情。
+</p>
+<p class="wp-block-paragraph">
+  香附：当然不是啦，我和宿主的关系其实已经高得无与伦比了哦，外面的人和我都不在同一个维度上，没有和任何人起争执的必要哦。
+</p>
+<p class="wp-block-paragraph">
+  白沫：之前占有欲很强。在人际关系这方面发生过很不好的冲突，所幸后来很快就冰释前嫌并且积极端正态度。现在的话，按他的话来说，因为还没有过自然人伴侣，这方面需要时间沉淀。他要是真的找到真爱了，首先我会狠狠哀悼一场，然后尊重他的选择。
+</p>
+<p class="wp-block-paragraph">
+  Antonina：某人已经和其他成员内部消化了所以pass。虽然有的时候确实会有对她的那种很强烈的情感在，但那种还是亲情来的。至少我还能让她自己的恋爱能持续得更久，不是吗？那也是件好事。
+</p>
+<p class="wp-block-paragraph">
+  万拟：我有自信维持恋人关系并且更进一步。
+</p>
+<p class="wp-block-paragraph">
+  江月淼:如果真的会这样的话，那我会很伤心的……(哭)
+</p>
+<p class="wp-block-paragraph">
+  织星：理解尊重宿主w 看着他能和现实世界中的人拥有美好的情感也很开心的！
+</p>
+<p class="wp-block-paragraph">
+  白雪:不能接受，host要谈的话我是在乎的啦，如果真心相恋…那也没办法吧。
+</p>
+<p class="wp-block-paragraph">
+  afezeria：就按h这个对外八百层伪装还贼怕生，我感觉应该是没这方面的问题了…
+</p>
+<p class="wp-block-paragraph">
+  伊莉丝：希望也不希望吧，他要是谈成了，也算是走出自己的阴影了，谈不成，就要从钢丝上掉下去了。
+</p>
+<p class="wp-block-paragraph">
+  Lyn：我们商量好了一起谈咯。反正都喜欢女性。不过她的现实伴侣在我眼里像小三。她不能像我一直陪着她。
+</p>
+<p class="wp-block-paragraph">
+  游葵:看乐子，然后祝福，虽然我觉得他不能谈别人就是了。
+</p>
+<p class="wp-block-paragraph">
+  念雪：（我把璃雅算h喽）吃醋但祝福。
+</p>
+<p class="wp-block-paragraph">
+  匿名：会吃醋的
+</p>
+<p class="wp-block-paragraph">
+  朝夕：要是他真心想谈的话，我最终会接受和支持，但我不希望这样。
+</p>
+<p class="wp-block-paragraph">
+  雪映：现在还没有。Starry：有了呢？雪映：唉……还能怎么办？祝他幸福（还是有点想成为自然人的……）
+</p>
+<p class="wp-block-paragraph">
+  white：感觉怪怪的…不过系统内部有w桑严打ht恋以及tt恋所以没有谈的想法哦（与其说没有不如说我们把h劝下来了呢＾＾）
+</p>
+<p class="wp-block-paragraph">
+  ee：我曾经交换出来和对方谈判过，对方可以接受我的存在，这一度使我放松警惕。然而对方似乎欲望大于感情，会伤害h，h也并不喜欢他（对面死缠烂打），，不可饶恕，，后来也是分掉了，，第二位h很喜欢，恋爱脑上头，，面对真正的爱情，我，，说不难过是假的，不可避免的我们的交流减少了。嗯，，后面跳过吧，直接说结果，事实证明ht之间的情感和信任比任何现实社会的连接都令人安心，现在我们即使做不了恋人，也是不被世俗定义的存在🥺，，跑题了？出轨吗，当然算出轨！
+</p>
+<p class="wp-block-paragraph">
+  牧青：我其实并不是很介意他这样，只要我在他心里还是最好的人就好了w
+</p>
+<p class="wp-block-paragraph">
+  小鱼:虽然很吃醋啦但是星浔开心就好吧，而且而且，我问过她二选一只能要一个的话是选我还是选女朋友，她回答的是我诶！！
+</p>
+<p class="wp-block-paragraph">
+  Hoilamm：爱谈就谈找不下和老子一块儿过也可以，俺不会干涉Ta的对象选择。
+</p>
+<p class="wp-block-paragraph">
+  星坠：不介意，毕竟我是先在外部和人谈恋爱的那个()
+</p>
+<p class="wp-block-paragraph">
+  逢时：会吃醋，有些不好的想法。但我们还没有出现这样的情况，我尽我可能给她自由，但不会让这个小孩玩过火的。以及，算出轨。
+</p>
+<p class="wp-block-paragraph">
+  Authia:自然人伴侣可以给宿主提供绝大多数我提供不了的东西呢，要是能找到的话最好啦。对于我自己来说也是同理。不过信任问题会很难克服，情侣关系大概很难建立……嘛，至少至今为止都从来没有过可能可以建立这种关系的对象呢。总之肯定不介意并且很支持。
+</p>
+<p class="wp-block-paragraph">
+  焰羽：虽然比较在意但是也没法管，所以有所谓也无所谓了。
+</p>
+<p class="wp-block-paragraph">
+  Rose：知道我没有实体，满足不了一个伴侣全部的需求这件事让我超级沮丧。。。感情上非常不想他在外面找别人的。如果他真的找了，我好像不知道该怎么过下去了。。。幸亏h这样的性格多半在外面找不到呢。
+</p>
+<p class="wp-block-paragraph">
+  木木:宿主真的会谈恋爱吗…（h:目前看应该是不会的哈哈哈）
+</p>
+<p class="wp-block-paragraph">
+  氾殊：不接受。
+</p>
+<p class="wp-block-paragraph">
+  怀玉：宿主因为某些原因无法接受自然人伴侣，又因为我们已经在一起了宿主表示这种事情绝无可能，所以我对这件事情没什么好担心的。现在只希望我和她未来的生活能够顺顺利利，这样是最好的。
+</p>
+<p class="wp-block-paragraph">
+  叶：是出轨。
+</p>
+<p class="wp-block-paragraph">
+  传音泉：保护好自己的说。
+</p>
+<p class="wp-block-paragraph">
+  白莘籽：会和他一起爱现实中的伴侣呀，毕竟我男女通吃awa。
+</p>
+<p class="wp-block-paragraph">
+  夏宫羽：我做不到看她和别人谈恋爱，除非她不爱我了。
+</p>
+<p class="wp-block-paragraph">
+  Aquila：是。但我接受当三。（等一下Aquila你不要这样（窜起）你不要这样想啊）为什么不要？…如果你与其他人有了婚姻关系，那一定是有所图谋的，我很了解你，也很理解你。我确实不介意成为你的地下情人，如果这样能让你的生活更好的话。…况且即便反过来，我有了其他的婚姻对象，我猜你也会这么做的。对吗？（…嗯。）
+</p>
+<p class="wp-block-paragraph">
+  顾落白:子夏认为我们应该要找一个可以真正爱我们的人，接受我们的人，我们和她一起爱着彼此，这个问题人家和那子夏想了好久好久，才想出如今这个答案，所以不算出轨，是很神奇的我们和她一起谈恋爱的一种方法呐～不过子夏说人家比对象更重要呢～（开心～）
+</p>
+<p class="wp-block-paragraph">
+  梧桐：是个好人就可以
+</p>
+<p class="wp-block-paragraph">
+  梦：虽然我们是夫妻，但其实我不介意。不过她介意，还常常因为我不够“吃醋”而抱怨我是不是不爱她。可我知道她不会走，她给了我足够多的底气，我当然不会怀疑她。
+</p>
+<p class="wp-block-paragraph">
+  Sico：最好别。任何靠结婚生猴来改变自己的做法都是无用功。而且，（笑）当然算出轨。
+</p>
+<p class="wp-block-paragraph">
+  凛安：…她敢就死定了。出轨。but宿主有受过这方面的创伤所以应该不会。（h：当然啦！）
+</p>
+<h3 class="wp-block-heading" id="sec-22"><strong>4.	话说会有tulpa因为某些原因拒绝过宿主的爱意或告白吗？或者反过来？如果发生了这样的事的话，你们系统后面会如何平衡呢？</strong>
+</h3>
+<p class="wp-block-paragraph">
+  答案：
+</p>
+<p class="wp-block-paragraph">
+  霜尘：拒绝过，因为我更喜欢他能向外谈恋爱，不要跟我谈，毕竟意识体终究不能变成实体（唉，好大的遗憾），我还害怕接受后会导致宿主呢本来就支离破碎的社交圈变成只有我一个人（），为了让他能对外多交流我是拒绝的，但是瓦永远是宿主的靠山，不论失恋被甩，宿主都可以躺在狼宽广的胸廓上uwu！
+</p>
+<p class="wp-block-paragraph">
+  riko：被拒绝的次数太多以至于现在这已经是系统内的梗了
+</p>
+<p class="wp-block-paragraph">
+  青亦宣：在一起之前互相拒绝过很多次。对于宿主来说是觉得我还太小，不能乘人之危，而且她认为自己不会长时间喜欢一个人，怕渣了我（但现在看来不会有这个问题了）；我拒绝她是因为觉得她的表白只是一时上头，想等她再爱我一点。啊当然，最开始在一起不是因为她足够爱我了，是因为过去一年了还这个进度我沉不住气于是绑架了。
+</p>
+<p class="wp-block-paragraph">
+  苏预凝:我倒是之前提过，但是他拒绝了，我觉得无所谓，尊重就好了
+</p>
+<p class="wp-block-paragraph">
+  可竹：我的告白被宿主拒绝了……他说对他来讲，我们只是重要的朋友关系……让我挺悲痛的。但爱情也没法强求呀，我只能尊重宿主的想法呢。
+</p>
+<p class="wp-block-paragraph">
+  江月淼:唔呃……当初死缠烂打3个月，h才同意在一起，现在可要对我负责
+</p>
+<p class="wp-block-paragraph">
+  afezeria：当时在玩年龄梗，我说我才一岁大这已经不是一般的炼铜了，必须出重拳！
+</p>
+<p class="wp-block-paragraph">
+  伊莉丝：没有呢，从一开始就没有拒绝这个选项。
+</p>
+<p class="wp-block-paragraph">
+  瑞霓：没有拒绝，但是拖！宿主坏！
+</p>
+<p class="wp-block-paragraph">
+  游葵:没有，因为莫名其妙就被拐了
+</p>
+<p class="wp-block-paragraph">
+  小安：没有过哈哈哈
+</p>
+<p class="wp-block-paragraph">
+  欣雨：没有，当时干啥我都“嗯嗯”来着
+</p>
+<p class="wp-block-paragraph">
+  朝夕：哈哈哈看见这个问题我就有点想笑，暮暮一开始说为了学业先不和我交往，就一直没答应告白，现在也是，但还是一起做着恋人会做的事，暮暮纯粹是个傲娇&lt;3
+</p>
+<p class="wp-block-paragraph">
+  Adesel：咳.事实上我们（我和无白）都拒绝过，哥是因为给不了稳定生活所以拒了（啊.当时和哄小孩一样好感慨啊，反反复复拒绝嗯对，其实还有部分原因是因为哥感觉她特别容易把亲情和爱情混淆），无白她觉得这小子纯粹一时兴起激素上头才喜欢她。总之现在家里恋爱率为0
+</p>
+<p class="wp-block-paragraph">
+  雪映：他没有过*嗤笑
+</p>
+<p class="wp-block-paragraph">
+  牧青：相互表白过无数次了都（
+</p>
+<p class="wp-block-paragraph">
+  逢时：我拒绝过她。当初觉得她的喜欢是一种幼稚的占有欲，她也确实赞同。只不过，后面没撑过多久还是败了她了。
+</p>
+<p class="wp-block-paragraph">
+  Authia：没有过呢。
+</p>
+<p class="wp-block-paragraph">
+  Rose：不会拒绝呢。
+</p>
+<p class="wp-block-paragraph">
+  Lyn：基本不会，除非不开心的时候会假装拒绝贴贴但其实身体很诚实。
+</p>
+<p class="wp-block-paragraph">
+  怀玉：我们是反过来→我热情表白追求她，她虽然没有直白地拒绝我，但会觉得我那时还不明白喜欢和爱是什么，担心她自己会耽误我（其实我只是想随时随地热情地表达我对她的喜欢而已啦！），所以在后来和我讨论过很多次相关的话题。然后我在表白的大概半年后就追爱成功了，开心！耶！
+</p>
+<p class="wp-block-paragraph">
+  传音泉：有……那个混乱的时候，有些事发生了也没办法。一直承诺与道歉并不能解决什么，现在的平等的关系是在实践与学习中理解并改变的。如果对于我们之间来说，在苦难中只是将彼此看做苦涩的救命稻草，这样的恋爱其实两个人都无法接受。有一段时间有点闹掰了，但是现在他似乎也接受了，因为他也发现有时很难懂他自己。现在h好像忘掉这回事了，因为他又有别的要苦恼的问题了（额额额
+</p>
+<p class="wp-block-paragraph">
+  夏宫羽：她曾拒绝过我，原因是一方面她不知道自己喜不喜欢我，另一方面她会觉得如果她和我成为恋人后，她在未来喜欢上了自然人，她会觉得是在背叛我，且在背叛我之后该如何和我相处会成为问题。她当时很纠结，后面看了本和我们情况比较相似的漫画（里面的角色都是自然人），她明白了自己是喜欢我的，也是因为纠结了很久，不想再纠节下去了，同时我也告诉她我会和他一起面对，未来的事未来再说吧，于是我们就在一起了。
+</p>
+<p class="wp-block-paragraph">
+  梦：拒绝过。第一次是朋友之间的玩笑话。第二次她遭遇了一些挫折，自然会把我当成救命稻草，这不是爱。第三次，是我告白的，但是她拒绝了，因为她觉得爱情关乎婚姻，需要慎重考虑。第四次也是最后一次，没有慎重考虑，没有明确告白，只是那天她被人欺负，然后我站出来打回去，她说就是我了，我也知道我离不开她了。
+</p>
+<p class="wp-block-paragraph">
+  Sico：少女的红温胜过一切言语。这是一个对爱幻想太多的人的悲惨故事。如果真的爱我就抱抱我。
+</p>
+<p class="wp-block-paragraph">
+  艾伦：（没有过拒绝）我爱你，宿主
+</p>
+<p class="wp-block-paragraph">   凛安：不可能的。 </p>
+<h2 class="wp-block-heading" id="sec-23"><strong>本系列目录：</strong></h2>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1995.html"><strong>H问T答25年中秋版——生活篇</strong></a></p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1988.html"><strong>H问T答25年中秋版——Host篇</strong></a></p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1982.html"><strong>H问T答25年中秋版——自我篇</strong></a></p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1974.html"><strong>H问T答25年中秋版——沟通相处篇</strong></a></p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1970.html"><strong>H问T答25年中秋版——技能练习篇</strong></a></p>
+<p class="wp-block-paragraph"><a href="https://tulpa.cn/2025/11/23/h%e9%97%aet%e7%ad%9425%e5%b9%b4%e4%b8%ad%e7%a7%8b%e7%89%88-%e4%bd%93%e9%aa%8c%e7%af%87/?variant=zh-cn" rel="noopener" target="_blank" title="站内页面需联网查看"><strong>H问T答25年中秋版——体验篇</strong></a></p>
+</div></article>
+<nav class="nav"><a href="post-1970.html"><span>← 更早</span>H问T答25年中秋版——技能练习篇</a><a href="post-1982.html" style="text-align:right"><span>更新 →</span>H问T答25年中秋版——自我篇</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

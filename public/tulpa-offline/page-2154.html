@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>投稿须知 · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/%e6%8a%95%e7%a8%bf%e9%a1%bb%e7%9f%a5/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>投稿须知</h1>
+<div class="meta"><span>🗓 2026-10-29</span><span>📁 站点页面</span></div>
+<details class="toc"><summary>本页目录（4 节）</summary><ol><li><a href="#sec-0">1内容和分区：</a></li><li><a href="#sec-1">2格式与排版：</a></li><li><a href="#sec-2">3红线、风险及提醒</a></li><li><a href="#sec-3">4原创、转载和授权声明</a></li></ol></details>
+<div class="content">
+<h1 class="wp-block-heading">前言</h1>
+<p class="wp-block-paragraph">各位朋友，你们是否有文章想要投稿在t家上？比如说，你们练习技能、生活相处的经验；或者是你们在外网上看到的好文章想要翻译搬运过来；又或者是你们对于tulpamancy的思考和探索……</p>
+<p class="wp-block-paragraph">如果文章符合了下面的标准，我们随时欢迎你们的来稿。</p>
+<h1 class="wp-block-heading">投稿标准：</h1>
+<h2 class="wp-block-heading" id="sec-0">1内容和分区：</h2>
+<p class="wp-block-paragraph">我们接受与<strong> tulpamancy 相关</strong>的投稿，包括但不限于：</p>
+<p class="wp-block-paragraph"><strong>技能练习与经验</strong>：对话、成声、附体、交换、投影等。</p>
+<p class="wp-block-paragraph"><strong>杂谈与拓展</strong>：HT 在生活中可能遇到的问题，对 tulpamancy 的思考，以及与 tulpa 相关的拓展知识，如多意识体、median、幻想朋友等。</p>
+<p class="wp-block-paragraph"><strong>统计调查</strong>：如社区普查结果的研读，个人开展的调查研究。（注：在社区内调查前需要找管理做好备案，确保符合伦理守则后再开展）</p>
+<p class="wp-block-paragraph">如果投稿内容涉及转载或翻译，请在文章开头注明原文链接和作者。投稿者还需要确认已经取得必要的转载或翻译授权；如果无法确认授权情况，请在文中说明。</p>
+<p class="wp-block-paragraph">投稿内容不得侵犯他人版权或隐私，如访谈类文章需要经当事人同意公开内容，不得包含未经当事人同意公开的可识别个人信息，也不得包含恶意攻击、明显抄袭等内容。</p>
+<h2 class="wp-block-heading" id="sec-1">2格式与排版：</h2>
+<p class="wp-block-paragraph">请对你们的文章进行一定的排版，并把<strong>后缀为docx的文档</strong>发送给管理。</p>
+<p class="wp-block-paragraph"><strong>排版得当是大大提升文章可读性的关键。</strong>如：适当分段、设置段落小标题概括段落内容，对重点内容加粗、加下划线、高亮、加颜色等。</p>
+<p class="wp-block-paragraph">由于t家架构底层代码的限制，文字底纹和文字颜色只能以段落为单位改变，没办法一个字一个字地改变调整。目前还做不到一句话里出现七彩字体。</p>
+<h2 class="wp-block-heading" id="sec-2">3红线、风险及提醒</h2>
+<p class="has-medium-font-size wp-block-paragraph"><strong>“道路千万条，安全第一条。造T不规范，宿主两行泪。”</strong></p>
+<p class="has-medium-font-size wp-block-paragraph"><strong>首先，任何的操作都需要保证安全。</strong></p>
+<p class="wp-block-paragraph">尤其是涉及交换、投影、内投影等存在风险的技能（详见：<a class="local-link" href="post-1432.html">Tulpa技能危险性及常见误区及私货</a>）。请说明可能的风险、适用情况，以及遇到问题时可以采取的应对方式，也请提醒读者根据自身情况调整或停止练习。</p>
+<p class="has-medium-font-size wp-block-paragraph"><strong>第二，对内容的核实和担保。</strong></p>
+<p class="wp-block-paragraph">现在有不少人会选择用ai辅助写作，ai可以为作者的观点提供依据，提供行文思路。</p>
+<p class="wp-block-paragraph">然而，在多意识体领域，ai只能收集网上公开流传的文章，它无法替代真实的采证核验。有可能掺杂ai幻觉、假说等一系列无法在社区里核实、修正、调整的内容，看似有理有据，实则射箭后画靶子，容易误导他人。而且，ai的行文大多不适合人阅读理解的逻辑，大大增加了阅读理解的难度，往往需要大量人工润色。<br/>尽管我们不查ai率，但我们需要保证内容可读、实事求是。</p>
+<p class="wp-block-paragraph">因此，使用 AI 辅助整理资料或润色文章时，请仔细核对事实和引用，并检查文章是否清楚易读，<strong>投稿者需要对文章的内容负责。</strong></p>
+<p class="has-medium-font-size wp-block-paragraph"><strong>第三，对共识的尊重。</strong></p>
+<p class="wp-block-paragraph">详细见T家“<a class="local-link" data-id="https://tulpa.cn/2021/08/21/cn-tulpa-community-guidelines/" data-type="link" href="post-628.html">中文TULPA社区准则</a>”（点击链接跳转查看）</p>
+<p class="wp-block-paragraph">但有些经验或者共识上的细微分歧这里无法详尽列出，一些禁区可以看社区群聊内的群公告和群规。如果有其他问题，管理会提供修改意见。</p>
+<p class="has-medium-font-size wp-block-paragraph"><strong>第四，请区分个人经验、推测和事实性主张。</strong></p>
+<p class="wp-block-paragraph">社区里流传的最广的一句话是：“<strong>因人而异</strong>”。每个系统的感受、体验、特性都具有一定的差异，差异或大或小，因此，<strong>个人可以得到的经验和观察往往是有限的</strong>。</p>
+<p class="wp-block-paragraph">因此，需要注意，如果你想基于自己的经验形成推测、假说、理论，在缺少社区内观察、数据佐证的前提下，得出的结论往往不能轻率地推广至其他人。</p>
+<p class="wp-block-paragraph">正如《普通心理学》第六版所说：</p>
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">由于人能意识到自己的心理活动，也能凭借个人经验对心理现象进行描述和解释，并提出某些假设和理论，因此诞生了我们平日所说的“常识心理学”，或“基于个人经验”的心理学。</p>
+<p class="wp-block-paragraph">但是，这些描述和解释还不是科学心理学的研究成果，也不能算作科学的解释和结论。两者的一个重要区别在于：科学心理学采取客观、科学的研究方法。这种方法也叫实证方法，即心理学的结论要建立在直接观察的基础上，而不是建立在推理、猜想、传统信念或常识的基础上（韦登，2016）。</p>
+<p class="wp-block-paragraph">更明确地说，实证方法要求心理学的发现和结论有客观依据，其他研究者可以验证、推翻或补充它们。一个无法被其他研究者验证的发现，不能算作科学发现。</p>
+</blockquote>
+<p class="wp-block-paragraph">社区的教程、杂谈，大多数正是这样<strong>“基于个人经验、共识、猜想”的心理学</strong>。尽管暂时还没有得到更严谨的研究和验证，但它们切切实实地在社区内的实践得到进一步验证、修正、调整。我们欢迎更多的经验、思考对目前社区的局限进行补充，提供参照，但请对个人经验、观察的局限性做好说明，并且在“xx一定会xx”“xx就是xx”这类对群体进行事实描述的断言前，附上统计数据出处作为支撑。</p>
+<h2 class="wp-block-heading" id="sec-3">4原创、转载和授权声明</h2>
+<p class="wp-block-paragraph">本站保留作者的著作权，作者可以自由投稿、调整文章内容、撤稿。</p>
+<p class="wp-block-paragraph"><strong>未经作者同意，禁止转载本站所有译文及原创文章。</strong>如需转载本站文章，请获得所有原作者与译者的授权。</p>
+<h1 class="wp-block-heading">投稿流程：</h1>
+<p class="wp-block-paragraph">向<strong>Tulpa创造交流群、Tulpa新人话题群、Tulpa专用话题群</strong>里活跃的管理员发送文章的<strong>docx文档</strong>，投稿时可以一并提文章所属分区。</p>
+<p class="wp-block-paragraph">管理员会将文档发送至管理组内共同审核，并向作者反馈结果。审核过程中，管理组可能会提出内容或排版方面的修改建议；修改后，稿件可以再次提交审核。</p>
+<p class="wp-block-paragraph">管理组成员大多生活繁忙，处理投稿可能需要一些时间。若一段时间没有收到回复，可以联系管理员询问进度。我们通常在1~3天内处理完毕。</p>
+<p class="wp-block-paragraph">文章发布后，如需更正或撤下，请联系管理员处理。<strong>投稿者请确认自己有权授权 T 家发布稿件（如联合写作的情况下）。</strong></p>
+</div></article>
+<nav class="nav"><span></span><span></span></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>对话的话题参考 · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2019/11/05/topics-while-talking/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>对话的话题参考</h1>
+<div class="meta"><span>🗓 2019-11-05</span><span>📁 Tulpa 教程 / 叙述 / 对话类</span></div>
+
+<div class="content">
+<p class="wp-block-paragraph"> <br/>（作者：为人）<br/><strong>1、对tulpa：</strong></p>
+<ul class="wp-block-list"><li>你对图帕的理解；</li><li>你眼中的图帕在人们生活中扮演什么，为什么这么想；</li><li>你对图帕这个词的字面印象；</li><li>你认为人们会对图帕有什么期望；</li><li>你想象的图帕和宿主可能如何相处；</li><li>假想一次宿主（不一定是你）和图帕的日常；</li><li>第一次造图帕的人可能产生什么误区；</li><li>你曾经怎样看待图帕这个概念或者与之类似的概念；</li><li>你身边的疑似有图帕的人；</li><li>你会在什么样的时机下向他人推荐“去了解图帕吧”。</li></ul>
+<p class="wp-block-paragraph"><strong>2、对你自己：</strong></p>
+<p class="wp-block-paragraph"><strong>A. 作为你自己： </strong></p>
+<ul class="wp-block-list"><li>三句话介绍你自己；</li><li> 三句话总结你绝不会做的事情；</li><li> 总结昨天/上个月/去年/你的一生；</li><li> 假设一个特别的情景，你的反应；</li><li> 向零基础的人介绍你最得意的领域；</li><li> 总结自己一天流水日常（流水账；零碎话）；</li><li> 你渴望的生日场景；</li><li> 你喜欢的节日氛围；（进阶：希望和Tulpa如何度过的假想）</li><li> 你的父母和家庭；</li><li> 你的正在做的事情（手头/工作/学业/某个目标）；</li><li> 你的星座和你对星座说法的看法；</li><li> 你对3年前的自己有什么话说；为什么。（坦白和分享）</li></ul>
+<ul class="wp-block-list"><li></li></ul>
+<p class="wp-block-paragraph"><strong>B.作为宿主：</strong></p>
+<ul class="wp-block-list"><li>你会怎样（或者不会怎样）要求Tulpa；</li><li>你喜欢你的Tulpa，无理由的，抒发爱意（做不到就暂时略过）；</li><li>你对“Tulpa”这个概念，是如何增进理解的（你如何看教程，问问题，写反思和笔记）；</li><li>谁让你知道了“Tulpa”；</li><li>谁带领你进入Tulpa社区（可以是你自己）；</li><li>你对你的Tulpa感到自豪吗（诚实地说）（没有也可以说）；</li><li>作为宿主（无论现在有没有）你自信吗，为什么；</li><li>在创造的过程中你想过放弃吗，你的感受是什么，后来你怎么想的；</li><li>给自己“宿主”的身份打比方（例子：我是Tulpa的领路人）。</li></ul>
+<p class="wp-block-paragraph"><strong>3、对你的Tulpa：</strong></p>
+<ul class="wp-block-list"><li>（Tulpa：个体或多个个体）</li><li>你觉得ta独一无二，无论如何都独一无二，你（试着/真的）明白这个道理；</li><li>你对Tulpa的到来表示欢迎和期待；</li><li>你对Tulpa想说的任何话。</li></ul>
+</div></article>
+<nav class="nav"><a href="post-383.html"><span>← 更早</span>何谓Tulpa语</a><a href="post-472.html" style="text-align:right"><span>更新 →</span>[投影]JD的投影教程</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

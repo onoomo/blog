@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tulpamancy： 通往奇美异幻的指南 | 常见问答 · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2024/11/18/tulpamancy-faq/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>Tulpamancy： 通往奇美异幻的指南 | 常见问答</h1>
+<div class="meta"><span>🗓 2024-11-18</span><span>📁 Tulpa 教程 / 入门 / 普及类</span></div>
+<details class="toc"><summary>本文目录（250 节）</summary><ol><li><a href="#sec-0">什么是Tulpa？</a></li><li><a href="#sec-1">我要怎么创造一个Tulpa？</a></li><li><a href="#sec-2">Tulpa是幻想朋友吗？</a></li><li><a href="#sec-3">有没有可能我在没意识到的情况下已经拥有了一个Tulpa？</a></li><li><a href="#sec-4">我该如何分辨我是否已经有了一个Tulpa？</a></li><li><a href="#sec-5">Tulpa可以替代现实生活中的朋友吗？</a></li><li><a href="#sec-6">Tulpamancy 不就是角色扮演吗？</a></li><li><a href="#sec-7">Tulpa 是高级幻觉吗？</a></li><li><a href="#sec-8">Tulpa们危险吗？</a></li><li><a href="#sec-9">创造Tulpa会让自己患上精神疾病？</a></li><li><a href="#sec-10">Tulpa 不就是精神分裂症/DID/OSDD 吗？</a></li><li><a href="#sec-11">Tulpa和人格的区别是什么?</a></li><li><a href="#sec-12">Tulpa 是边缘性人格障碍 (BPD) 的一种吗？</a></li><li><a href="#sec-13">Tulpa 是 MaDD 的一种形式吗？</a></li><li><a href="#sec-14">Tulpamancer 不就是那些假装有意识体来嘲笑创伤型/DID/OSDD 系统的人吗？</a></li><li><a href="#sec-15">Tulpamancy与其他非创伤型的多意识体有何不同？</a></li><li><a href="#sec-16">创造出一个Tulpa需要多长时间？</a></li><li><a href="#sec-17">Tulpa是永久存在的吗？</a></li><li><a href="#sec-18">在我生命的长河中，Tulpa会对我有什么样的影响？</a></li><li><a href="#sec-19">什么是塑造？</a></li><li><a href="#sec-20">我是未成年人，我可以创造一个Tulpa吗？</a></li><li><a href="#sec-21">在患有精神疾病的情况下，我还能创造Tulpa吗？</a></li><li><a href="#sec-22">我因为精神疾病服用药物，我仍然可以创造Tulpa吗？</a></li><li><a href="#sec-23">我服用（注射）药物/喝酒，这会影响我的Tulpa的发展吗？</a></li><li><a href="#sec-24">我患有自闭症（ASD），这会对我创造Tulpa的过程产生什么影响？</a></li><li><a href="#sec-25">我有注意缺陷与多动障碍(ADHD)，这会使创造一个Tulpa变得困难吗？</a></li><li><a href="#sec-26">我有侵入性思维，我还能创造Tulpa吗？</a></li><li><a href="#sec-27">我患有心盲症并且无法描绘，我可以创造Tulpa吗？</a></li><li><a href="#sec-28">想要一个Tulpa的想法是自私的吗？</a></li><li><a href="#sec-29">好的，我做好准备想要创造Tulpa了，应该从哪开始呢？</a></li><li><a href="#sec-30">Tulpamancy是真的吗？</a></li><li><a href="#sec-31">Tulpamancy是科学还是玄学？</a></li><li><a href="#sec-32">Tulpa 不是文化挪用吗？</a></li><li><a href="#sec-33">Tulpamancy是一种宗教活动吗?</a></li><li><a href="#sec-34">Tulpa是否是鬼魂或者一种超自然现象？</a></li><li><a href="#sec-35">Tulpa是一种魔法吗？</a></li><li><a href="#sec-36">我能跟我的Tulpa约会吗？</a></li><li><a href="#sec-37">我可以创造Tulpa来取乐我吗？</a></li><li><a href="#sec-38">我能让我的Tulpa怀孕吗？</a></li><li><a href="#sec-39">我可以创造一个仅为某个目的服务的Tulpa吗?</a></li><li><a href="#sec-40">我能将 Tulpa 的性格塑造成倾向于性方面或用于处理我的精神疾病吗？</a></li><li><a href="#sec-41">你会不小心/无意间创造一个Tulpa吗？</a></li><li><a href="#sec-42">我可以创造一个关于某个角色或某人的Tulpa吗？</a></li><li><a href="#sec-43">当我对于Tulpa感到厌倦或者不再需要他们时，我可以抹杀ta们吗？</a></li><li><a href="#sec-44">Tulpa会伤害ta们的宿主吗？</a></li><li><a href="#sec-45">如果我的Tulpa正在伤害我或我身边的人时我该怎么做？</a></li><li><a href="#sec-46">Tulpa能让我在某领域/某件事上做得更好吗？</a></li><li><a href="#sec-47">Tulpa在特定技能上会比宿主做得更好吗？</a></li><li><a href="#sec-48">即使在宿主做隐私的事情的时候，Tulpa也会一直观察着宿主吗？</a></li><li><a href="#sec-49">我可以把我的记忆与Tulpa的记忆分开吗？</a></li><li><a href="#sec-50">Tulpa能入梦吗？</a></li><li><a href="#sec-51">Tulpa会做梦吗？</a></li><li><a href="#sec-52">Tulpa有自己的身体需求吗？</a></li><li><a href="#sec-53">我的Tulpa可以设定成没有形状的吗？</a></li><li><a href="#sec-54">Tulpa可以有多种形态吗？</a></li><li><a href="#sec-55">Tulpa可以接管其宿主的生活吗？</a></li><li><a href="#sec-56">我可以拥有多个Tulpa吗？</a></li><li><a href="#sec-57">我可以以自己为原型创造Tulpa吗？</a></li><li><a href="#sec-58">能找回一个消失的Tulpa吗？</a></li><li><a href="#sec-59">可以在创造Tulpa的过程中暂时停止一段时间后继续吗？</a></li><li><a href="#sec-60">Tulpa可以比宿主年长吗？</a></li><li><a href="#sec-61">Tulpa可以是儿童吗？</a></li><li><a href="#sec-62">如果我的Tulpa是未成年的形态，我还可以和ta约会吗？</a></li><li><a href="#sec-63">Tulpa会自然衰老吗？</a></li><li><a href="#sec-64">Tulpa会觉得孤独吗？</a></li><li><a href="#sec-65">Tulpa可以治疗心理疾病吗？</a></li><li><a href="#sec-66">Tulpa可以影响到现实中的东西吗？例如移动物品？</a></li><li><a href="#sec-67">其他人能看见Tulpa吗？</a></li><li><a href="#sec-68">Tulpa如何在现实世界或如社交软件等社交场合中与其他人互动？</a></li><li><a href="#sec-69">Tulpa能从创伤中形成吗？</a></li><li><a href="#sec-70">Tulpa能强行夺取身体的控制权吗？</a></li><li><a href="#sec-71">我可以杀死Tulpa吗？</a></li><li><a href="#sec-72">我该从哪里开始创造Tulpa？</a></li><li><a href="#sec-73">创造Tulpa有什么危险？</a></li><li><a href="#sec-74">我不确定我是否拥有Tulpa，我该怎么验证？</a></li><li><a href="#sec-75">Tulpa是否必须学习所有的技能，才能被视为完全发展成熟吗 ？</a></li><li><a href="#sec-76">我应该赋予我的Tulpa负面特质来平衡它们吗？</a></li><li><a href="#sec-77">在塑造Tulpa之前，我必须给予ta形象和性格设定吗？</a></li><li><a href="#sec-78">我在一天里其实并没有多少空闲时间来造t，这是不是意味着我不能造t？</a></li><li><a href="#sec-79">给我的Tulpa写信是主动塑造吗？</a></li><li><a href="#sec-80">创造Tulpa的最好的方式是什么？</a></li><li><a href="#sec-81">什么是塑造的最佳方式？</a></li><li><a href="#sec-82">救命！一点进展都没有该怎么办！</a></li><li><a href="#sec-83">为什么造Tulpa对我来说如此简单？</a></li><li><a href="#sec-84">我的Tulpa突然消失了并且我再也没有看见过ta！救救！</a></li><li><a href="#sec-85">最好的 Tulpa 创作指南是什么？</a></li><li><a href="#sec-86">我是应该先设定我Tulpa的外形，还是先设定性格，或是声线？</a></li><li><a href="#sec-87">我怀疑我的Tulpa是开始有意识了，我该怎么做？</a></li><li><a href="#sec-88">有办法加速Tulpa的创造吗？</a></li><li><a href="#sec-89">幻境对于创造Tulpa来说是必需的吗？</a></li><li><a href="#sec-90">为什么每当我主动与我的Tulpa互动或他们与我互动时头部会传来奇怪的感觉？</a></li><li><a href="#sec-91">为什么自造T以来我会感到些不切实际的情绪？</a></li><li><a href="#sec-92">我的Tulpa外形总是不受控制变化，已经在困扰我了！我该怎么办？</a></li><li><a href="#sec-93">我的Tulpa的性取向和我不同，这有问题吗？</a></li><li><a href="#sec-94">我的Tulpa与我是异性，这是正常的吗？</a></li><li><a href="#sec-95">我的Tulpa一直在改变他们的性别特征/性别，这能说很奇怪或者不好吗？</a></li><li><a href="#sec-96">我 Tulpa 的外形与 ta 的年龄不符，这样不会很奇怪吗？</a></li><li><a href="#sec-97">我塑造时经常睡着，这有坏处吗？</a></li><li><a href="#sec-98">SOS！我的Tulpa变成了让我害怕的样子！</a></li><li><a href="#sec-99">“幻境”是什么意思？</a></li><li><a href="#sec-100">创造幻境的目的是什么？</a></li><li><a href="#sec-101">“思维空间”和“幻境”是一样的吗？</a></li><li><a href="#sec-102">是只有Tulpamancer有幻境吗？</a></li><li><a href="#sec-103">幻境有助于Tulpa创造吗？</a></li><li><a href="#sec-104">幻境有多大？</a></li><li><a href="#sec-105">我可以让Tulpa一直呆在幻境吗？</a></li><li><a href="#sec-106">幻境可以在做梦的时候进入，或者成为梦境吗？</a></li><li><a href="#sec-107">幻境需要遵循现实物理法则吗？</a></li><li><a href="#sec-108">幻境一定得是设计好的吗？</a></li><li><a href="#sec-109">想要造一个好的幻境，我的描绘能力必须得很好吗？</a></li><li><a href="#sec-110">在幻境里能做什么？</a></li><li><a href="#sec-111">我可以扩展幻境吗？</a></li><li><a href="#sec-112">“幻境形象”是什么？</a></li><li><a href="#sec-113">Tulpa的外形风格是否一定得遵守幻境的风格？</a></li><li><a href="#sec-114">必须要为Tulpa设定性格吗？</a></li><li><a href="#sec-115">给我的Tulpa设定性格会不会让他们发展得更快？</a></li><li><a href="#sec-116">故意给我的Tulpa设定负面性格是好事吗？</a></li><li><a href="#sec-117">我可以赋予我的幻想朋友某种性格，让他们更愿意和我约会/发生性关系吗？</a></li><li><a href="#sec-118">偏移是什么？</a></li><li><a href="#sec-119">我的Tulpa和我拥有相似性格是坏事吗？</a></li><li><a href="#sec-120">我是否应该给我的 Tulpa 一个和我相反的性格，这样和我区分？</a></li><li><a href="#sec-121">设定 Tulpa 的性格需要详细到什么程度？</a></li><li><a href="#sec-122">如果Tulpa偏移到我不喜欢的性格怎么办？</a></li><li><a href="#sec-123">如果我的 Tulpa 偏移了，他的性格会有多大的变化？</a></li><li><a href="#sec-124">我该如何改变Tulpa（我）不太喜欢或者不太好的性格？</a></li><li><a href="#sec-125">我能给我的 Tulpa写背景故事吗？</a></li><li><a href="#sec-126">我可以基于虚拟角色设定Tulpa性格，但Tulpa实际上不是角色本人吗？</a></li><li><a href="#sec-127">在Tulpa发展出意识前赋予他们设定是自私的吗？</a></li><li><a href="#sec-128">有什么方法可以鼓励偏移吗？</a></li><li><a href="#sec-129">什么是叙述/对话？</a></li><li><a href="#sec-130">对Tulpa对话的内容是什么很重要吗？</a></li><li><a href="#sec-131">叙述可以理解为单方面的对话吗？</a></li><li><a href="#sec-132">怎么把心思一直放在Tulpa身上？</a></li><li><a href="#sec-133">对话或叙述时缺话题了怎么办？</a></li><li><a href="#sec-134">大声对话或叙述会更有效吗？</a></li><li><a href="#sec-135">我大概每隔多久对话或叙述一 次 好？</a></li><li><a href="#sec-136">在对话或叙述时老是分心怎么办？</a></li><li><a href="#sec-137">我只能在主动塑造的时候对话吗？</a></li><li><a href="#sec-138">我总是忘记对话，该怎么补救？</a></li><li><a href="#sec-139">我需要避免对话时告诉Tulpa负面的事情吗？</a></li><li><a href="#sec-140">在Tulpa成声甚至成熟之后，我还需要对话吗？</a></li><li><a href="#sec-141">什么是成声？</a></li><li><a href="#sec-142">Tulpa成声大概需要多长时间？</a></li><li><a href="#sec-143">Tulpa直到成声后才有意识吗？</a></li><li><a href="#sec-144">最高效的成声方法是什么？</a></li><li><a href="#sec-145">救，我已经试过了让我的Tulpa说话，但是ta什么也不说！</a></li><li><a href="#sec-146">我的Tulpa很少说话，这是一个大问题吗？</a></li><li><a href="#sec-147">很快我们就没有话题可以对话了，我该怎么办？</a></li><li><a href="#sec-148">有时候我觉得好像听到了Tulpa的思维，但不确定。那真的是我的Tulpa吗？</a></li><li><a href="#sec-149">我担心我在强迫Tulpa说话，我该怎么确定？</a></li><li><a href="#sec-150">学舌是什么？</a></li><li><a href="#sec-151">如果我对他学舌过度了会怎么样？那会影响我的Tulpa成声吗？</a></li><li><a href="#sec-152">我的 Tulpa 说话时声音很小，这正常吗？</a></li><li><a href="#sec-153">我该怎么做让我的Tulpa更容易成声？</a></li><li><a href="#sec-154">我不用文字思考，这会影响Tulpa讲话的能力吗？</a></li><li><a href="#sec-155">我该怎么做来倾听我的Tulpa？</a></li><li><a href="#sec-156">我感觉我就是在自言自语，这是正常的吗？</a></li><li><a href="#sec-157">我家Tulpa的心声跟我一模一样，很难区分开来，我们要怎么解决这个问题呢？</a></li><li><a href="#sec-158">我受到侵入性思维的困扰并且我把他们与我的Tulpa搞混了。我该怎么分辨出谁是谁？</a></li><li><a href="#sec-159">我会两种语言。我的 Tulpa 会说哪种语言？</a></li><li><a href="#sec-160">描绘是什么？</a></li><li><a href="#sec-161">描绘对于创造Tulpa来说是必需的吗？</a></li><li><a href="#sec-162">如果我不擅长描绘，会影响 Tulpa 的创造吗？</a></li><li><a href="#sec-163">Tulpa的“形态”是什么？</a></li><li><a href="#sec-164">我必须给我的Tulpa一个形态吗？</a></li><li><a href="#sec-165">借鉴已经存在的形象来创造我的Tulpa形态可以吗？</a></li><li><a href="#sec-166">我的Tulpa的形态必须是人类的或现实存在的外形吗？</a></li><li><a href="#sec-167">我很难描绘我的Tulpa的某些细节，比如脸部，我该怎么办？</a></li><li><a href="#sec-168">每当我看到我的Tulpa时，他们的形态都是不一样的，我该如何保持他们的形态不变？</a></li><li><a href="#sec-169">我用卡通或简单的风格来描绘我的Tulpa会不合适吗？</a></li><li><a href="#sec-170">Tulpa有了形态后会发展得更快吗？</a></li><li><a href="#sec-171">操控是什么？</a></li><li><a href="#sec-172">如果我无意中移动了我的Tulpa 怎么办？</a></li><li><a href="#sec-173">我该怎么操控Tulpa来帮助发展？</a></li><li><a href="#sec-174">如果Tulpa只是站在那里不动是否应该操控他们？</a></li><li><a href="#sec-175">如果我过多地操控我的Tulpa，会不会导致他们永远无法独立行动？</a></li><li><a href="#sec-176">我该如何提高我的描绘能力？</a></li><li><a href="#sec-177">如果我完全无法描绘该怎么办？只能看到一片黑暗！</a></li><li><a href="#sec-178">我的描绘能力是否能衡量我的 Tulpa 发展了多少？</a></li><li><a href="#sec-179">什么是并行处理？</a></li><li><a href="#sec-180">有人说并行处理压根就不可能，是这样吗？</a></li><li><a href="#sec-181">并行处理和一心多用是一码事吗？</a></li><li><a href="#sec-182">并行处理能增强脑力吗？</a></li><li><a href="#sec-183">并行处理很有必要吗？</a></li><li><a href="#sec-184">记忆隔离是什么？</a></li><li><a href="#sec-185">造Tulpa必须得记忆隔离吗？</a></li><li><a href="#sec-186">并行处理对我有好处吗？</a></li><li><a href="#sec-187">并行处理还能做什么？</a></li><li><a href="#sec-188">什么是投影？</a></li><li><a href="#sec-189">照你这么说，Tulpamancer是故意让自己变成精神分裂症患者的咯？</a></li><li><a href="#sec-190">投影有哪几类？</a></li><li><a href="#sec-191">投影和描绘/成声的区别是什么？</a></li><li><a href="#sec-192">Tulpa能被投影得有多真？</a></li><li><a href="#sec-193">要练成投影得花多久？</a></li><li><a href="#sec-194">投影只能用在Tulpa上吗？</a></li><li><a href="#sec-195">五感投影我有必要都得练全 吗 ？</a></li><li><a href="#sec-196">我跟我的Tulpa得先从哪种感官下手去练？</a></li><li><a href="#sec-197">我可以不练投影吗？</a></li><li><a href="#sec-198">在我学会投影之后，我可以想投就投，想不投就不投吗？</a></li><li><a href="#sec-199">投影会有坏处吗？</a></li><li><a href="#sec-200">什么是附体</a></li><li><a href="#sec-201">所以这类似于恶鬼上身吗？</a></li><li><a href="#sec-202">宿主可以随时重新拿回控制权吗？</a></li><li><a href="#sec-203">Tulpa可以附体多长时间？</a></li><li><a href="#sec-204">附体和交换有什么区别？</a></li><li><a href="#sec-205">我是否需要通过冥想和解离来让Tulpa附体？</a></li><li><a href="#sec-206">宿主被Tulpa附体时会有什么感觉？</a></li><li><a href="#sec-207">Tulpa在附体期间会经历什么？</a></li><li><a href="#sec-208">附体难学吗？</a></li><li><a href="#sec-209">附体可能出现什么问题？</a></li><li><a href="#sec-210">Tulpa能在身体睡觉时附体吗？</a></li><li><a href="#sec-211">使用药物或会影响精神的物质（如菌子）是否有助于附体？</a></li><li><a href="#sec-212">如果我的Tulpa不停止附体该怎么办？</a></li><li><a href="#sec-213">如果我的 Tulpa 想要控制身体，但我不希望ta这样做，该怎么办？</a></li><li><a href="#sec-214">如果我的Tulpa未经我同意就附体，该怎么办？</a></li><li><a href="#sec-215">如果两个或更多的Tulpa同时附体会发生什么？</a></li><li><a href="#sec-216">Tulpa没有形象时是否能附体？</a></li><li><a href="#sec-217">什么是交换？</a></li><li><a href="#sec-218">和Tulpa交换时，宿主会怎么样？</a></li><li><a href="#sec-219">交换回来时，宿主会怎么样？</a></li><li><a href="#sec-220">Tulpa交换上来时，ta的感觉是？</a></li><li><a href="#sec-221">Tulpa能交换上来多久?</a></li><li><a href="#sec-222">交换之后睡觉会发生什么？</a></li><li><a href="#sec-223">你前面一直提的这个混合是什么？</a></li><li><a href="#sec-224">DID/OSDD系统和HT系统中交换有什么区别？</a></li><li><a href="#sec-225">我必须和我的Tulpa分享控制身体的时间吗？</a></li><li><a href="#sec-226">如果我想完全放弃前台，或者不再像以前那样在前台主导，我该怎么办？</a></li><li><a href="#sec-227">共前台是什么？</a></li><li><a href="#sec-228">如果交换失败了会怎么样？</a></li><li><a href="#sec-229">我能用多种方法交换吗？</a></li><li><a href="#sec-230">HT系统内的交换能有多快？</a></li><li><a href="#sec-231">我的Tulpa怎样延长控制身体的时间？</a></li><li><a href="#sec-232">融合是什么？</a></li><li><a href="#sec-233">独立存在于原先部分的融合体和消耗原先部分的融合体之间有什么区别？</a></li><li><a href="#sec-234">融合危险吗？</a></li><li><a href="#sec-235">融合会产生副作用吗？</a></li><li><a href="#sec-236">融合有什么好处吗？</a></li><li><a href="#sec-237">如果我的性格和Tulpa相反会怎么样？如果我们融合了会发生什么？</a></li><li><a href="#sec-238">如果你有一位Tulpa，这是否意味着你永远不会真正孤独？</a></li><li><a href="#sec-239">你的 Tulpa 是否会观察你上厕所、性活动等事情？</a></li><li><a href="#sec-240">我需要在何时何地都让我的Tulpa显现吗？</a></li><li><a href="#sec-241">我有必要和别人提及我的Tulpa吗？</a></li><li><a href="#sec-242">如果我有另一半，我需要告诉他们关于我的 Tulpa 的事吗？</a></li><li><a href="#sec-243">如果我的 Tulpa 想要与系统外的人约会，我该怎么办？</a></li><li><a href="#sec-244">如果我的Tulpa想要在公共场合到前台我该怎么做？</a></li><li><a href="#sec-245">我想跟别人介绍我的Tulpa，应该怎么做？</a></li><li><a href="#sec-246">我需要保持每天都关注Tulpa吗</a></li><li><a href="#sec-247">可以让我的Tulpa在一天中为我做特定的某些事吗，比如社交、睡觉</a></li><li><a href="#sec-248">当我做一些事情的时候，Tulpa突然插话，这奇怪吗？</a></li><li><a href="#sec-249">我的Tulpa需要睡觉或吃饭吗？</a></li></ol></details>
+<div class="content">
+<p class="has-text-align-center has-large-font-size wp-block-paragraph"><a id="post-1739-_h3onkknawhfu"></a><a id="post-1739-_hidden:hidden1725094357917"></a><strong> Tulpamancy FAQ for Tulpamancy: Guide into the Strange and Wonderful</strong></p>
+<p class="has-text-align-center wp-block-paragraph"><strong>Tulpamancy： 通往奇美异幻的指南 | 常见问答</strong></p>
+<p class="has-text-align-center wp-block-paragraph">作者：<strong>Luigi.exe/The Dragonheart System</strong></p>
+<p class="has-text-align-center wp-block-paragraph">Tulpamancy乍一看，可以解释得非常简单，因为大家看到的大多数情况只是冰山一角。但实际上，Tulpamancy的知识非常深奥而且涉猎广泛的，涉及到心理学、神经学等诸多领域，以及对.人类如何感知意识存在的研究。许多新手在查阅和理解Tulpamancy的相关知识时，常常会提出一些已经被回答过无数次的问题。其中一些典型问题包括：“什么是Tulpa？”“如何创造Tulpa？”以及“我要从哪里开始？”大多数这些问题归根结底，都是因为不了解一些相关的事实和已有资料，而当中有些问题在涉及Tulpa的创造时的确又至关重要。于是，在这里就汇总了多年来，Tulpamancer和一些对此感兴趣的人们，提出的许多问题和相应的答案。</p>
+<p class="has-text-align-center wp-block-paragraph">请注意，本指南几乎完全从Tulpamancy的心理学角度出发，因此有关形而上学观点的问题极少。这完全是因为我们——作者——对Tulpamancy的形而上学方面没有经验，也不感兴趣，不想因为缺乏知识和经验而传播错误信息。请理解，感谢。</p>
+<p class="has-text-align-center wp-block-paragraph">本常见问答是《Tulpamancy： 通往奇美异幻的指南》中的一部分，但出于文章架构和篇幅的考量，将其分开作为单独的文档。如果您是先找到本常见问答而不是指南，则可在此处找到<strong><a href="https://docs.google.com/document/d/1mSaPARuohFEO7qX3gVgKAh69XwU0VlKwnD0I_-nddvk/edit">该指南</a></strong>。</p>
+<p class="has-text-align-center wp-block-paragraph">废话不多说…</p>
+<hr class="wp-block-separator"/>
+<p class="has-text-align-center wp-block-paragraph"><strong>Tulpamancy： 通往奇美异幻的指南 | 常见问答</strong></p>
+<p class="has-text-align-center wp-block-paragraph"><strong>中文翻译译本第一版</strong></p>
+<p class="has-text-align-center wp-block-paragraph">（排名不分先后顺序）</p>
+<p class="has-text-align-center wp-block-paragraph">翻译作者：</p>
+<p class="has-text-align-center wp-block-paragraph">北葵（NancalaStarry），夜白&amp;佘墨，纳尔嘉德、莱戈洛，Ender System-叶灰，绿熊，海音铃，</p>
+<p class="has-text-align-center wp-block-paragraph">衡见明，Crocell系统-moku，Ender System-Angela，wen-wensen，07，以塔多</p>
+<p class="has-text-align-center wp-block-paragraph">第一轮校对：</p>
+<p class="has-text-align-center wp-block-paragraph">公孙明，Ender System-沈清川，Crocell系统-眠眠，Crocell系统-hitomi，</p>
+<p class="has-text-align-center wp-block-paragraph">衡见明，阿维希德，轩轩，北葵</p>
+<p class="has-text-align-center wp-block-paragraph">第二轮新校对协作者：</p>
+<p class="has-text-align-center wp-block-paragraph">OCLalpha，檬虎，鸢语系统（阿蕾奇诺），巡回，黑窗花海，Sinllov Family，衡见明，知见障，鸢语系统（无名）</p>
+<p class="has-text-align-center wp-block-paragraph">特别鸣谢（提供其他领域的知识或其他在文章上的帮助）：</p>
+<p class="has-text-align-center wp-block-paragraph">泠风，衡见明，公孙明</p>
+<p class="has-text-align-center wp-block-paragraph">翻译开始时间：2024-8-12</p>
+<p class="has-text-align-center wp-block-paragraph">翻译第一版完成时间：2024-10-8</p>
+<hr class="wp-block-separator"/>
+<h1 class="has-text-align-center wp-block-heading">什么是Tulpa？</h1>
+<h2 class="has-text-align-center wp-block-heading" id="sec-0">什么是Tulpa？</h2>
+<p class="has-text-align-center wp-block-paragraph">Tulpa是一种被创造出来的独立意识体，住在宿主或者创造者的大脑和身体里。他们可以自主进行意识活动，其意识活动可以和宿主的截然不同，也可以非常相似。从本质上讲，Tulpa是被创造者创造的，与创造者共享一具躯体的另一个人。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-1">我要怎么创造一个Tulpa？</h2>
+<p class="has-text-align-center wp-block-paragraph">最简单的方法：和他对话，直到他开始回应你。你这只需要把注意力集中在脑海中的某个对象上，并与之互动，直到那个对象获得意识。从更复杂的角度看，想让这个过程更加丰富、更具参与感，还有许多方法可以辅助，本教程<a href='https://docs.google.com/document/d/1mSaPARuohFEO7qX3gVgKAh69XwU0VlKwnD0I_-nddvk/edit?usp=sharing" \t "dkey'>也有涉及这个部分的内容</a>。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-2">Tulpa是幻想朋友吗？</h2>
+<p class="has-text-align-center wp-block-paragraph"><strong>不是。</strong>Tulpa是独立于他们创造者的意识体，与幻想朋友不同，他们完全可以与宿主的意见相左。幻想朋友通常没有真正的独立意识或生命力，但经过足够的时间培养，幻想朋友也有可能转变为 Tulpa，这在 Tulpa 社区中来说也不足为奇。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-3">有没有可能我在没意识到的情况下已经拥有了一个Tulpa？</h2>
+<p class="has-text-align-center wp-block-paragraph">许多 Tulpamancer 发现他们在无意中，特别是在童年或青少年时期，就已经形成了 Tulpa。如果你觉得自己有一个看似有知觉且稳定持久的思维体（可能是一直陪伴你的幻想朋友），那么你完全有可能在不知不觉中创造了一个 Tulpa。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-4">我该如何分辨我是否已经有了一个Tulpa？</h2>
+<p class="has-text-align-center wp-block-paragraph">你可以尝试与那个你怀疑是 Tulpa 的存在交谈，看看他们是否会回应并表现出意识；回忆一下，他们是否曾在你不知情的情况下做过什么事情，或者是否曾表达过与你不同的意见；观察他们的反应是否让你感到陌生或不自然。如果他们表现出独立的意识，并且能够在未经你同意的情况下采取行动，那么他们很可能就是一个 Tulpa。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-5">Tulpa可以替代现实生活中的朋友吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">尽管 Tulpa 具有意识且能够自主行动，但它们并不能完全替代现实生活中的社交互动。大多数人在与他人交往时寻求的不仅是心灵上的交流，还有面对面的情感共鸣，这是 Tulpa 难以完全提供的体验，尽管它们能在一定程度上弥补这种缺失。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-6">Tulpamancy 不就是角色扮演吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">实际上并非如此。长期坚持的角色扮演虽然可能和Tulpamancy有些相似性，但 Tulpamancy 能带来的体验远超于此。Tulpamancer 通常会感受到一种无法仅凭意志力来操控 Tulpa 的状态，这与有意为之的角色扮演截然不同。当 Tulpa 在没有提示的情况下主动发言或采取行动时，这种行为并非宿主有意为之的结果。不过，如果一个角色扮演的对象得到了足够的互动和独立对待，它也有可能逐渐发展成为 Tulpa。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-7">Tulpa 是高级幻觉吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">从定义上看，Tulpa 更像是心灵中的存在，而非高级幻觉。虽然某些情况下，人们可能会将 Tulpa 与幻觉相提并论，但真性幻觉通常是指未经个体同意而出现的感知异常，除非是故意摄入了致幻物质。相比之下，Tulpa 主要存在于个体的思维空间内，并不涉及对外部世界中真正意义上不存在物体或事件的感知，因此严格来说并不属于幻觉范畴。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-8">Tulpa们危险吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">Tulpa 的危险程度就像街上随便遇到的人一样，几乎不可能对宿主构成威胁，因为没理由这样做。只有在非常特殊的情况下，例如宿主表现出自残倾向时，或是对 Tulpa 表现出极端恶劣的态度而Tulpa 出于自我保护时，Tulpa 才会与宿主产生冲突。这类情况往往是由宿主间接引发的，或者是受到心理健康状况等外在因素的影响所致，并非无缘无故发生，尤其是当宿主没有对 Tulpa 做错事的时候。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-9">创造Tulpa会让自己患上精神疾病？</h2>
+<p class="has-text-align-center wp-block-paragraph">由于大多数Tulpamancer通过冥想来创造他们的Tulpa，而他们的Tulpa也通常会鼓励他们的宿主过上更健康的生活，因此实际答案往往恰恰相反，不会让自己患上精神疾病,。如果神经多样性被认为是一种精神疾病的话，那么这个人的生活中必须得受到神经多样性带来的负面影响，至少会让这个人的生活变得不正常，且需要干预。对大多数人来说，Tulpamancy是一种积极的影响，能让他们的生活能从中受益，所以这两者的差异还是非常明显的。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-10">Tulpa 不就是精神分裂症/DID/OSDD 吗？</h2>
+<p class="has-text-align-center wp-block-paragraph"><strong>不是</strong>。（译者注：由大量统计表明）Tulpa 已被证明能够为其宿主带来极为积极的体验，并且不符合任何精神疾病的标准。相较于DID/OSDD（即分离性身份障碍和其他特定分离性障碍），Tulpamancer 并不会经历解离或显著的痛苦，也不会出现 OSDD/DID 患者常见的现实解体或触发症状。DID/OSDD 的 Alter（人格） 是由创伤产生的，而 Tulpa 则不是（虽然有些人会创造 Tulpa 来帮助应对创伤）。即使是 OSDD（一种与 DID 类似但不完全符合 DID 标准的分离性障碍），Tulpamancer 也不符合其诊断标准，因为（译者注：因为由创造tulpa组织而成的）多意识体不会损害他们的功能。</p>
+<p class="has-text-align-center wp-block-paragraph">对于精神分裂症来说，精神分裂症不仅仅是幻听，它与遗传和环境因素密切相关。精神分裂症的其他症状包括偏执、重复特定动作（如来回踱步）、妄想（比如认为自己被外星人或政府监视，这些显然对非精神分裂症患者来说是不真实的），这些妄想通常被描述为一个人对现实和世界感知的崩溃。</p>
+<p class="has-text-align-center wp-block-paragraph">Tulpamancy 缺少精神疾病的一个关键特征：日常生活中显著的痛苦。事实上，众所周知，Tulpa 甚至可以帮助宿主应对抑郁症和焦虑症等精神疾病，有些人正是出于这个原因而创造了 Tulpa。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：不推荐，精神状态不好的建议先处理好现实状态，盲目创造有一定风险，容易导致内部出现危机（h或t崩溃、失联，骤然增员等））</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-11">Tulpa和人格的区别是什么?</h2>
+<p class="has-text-align-center wp-block-paragraph">许多 Tulpamancer 想知道他们的 Tulpa 是否算作真正的人格。显然，有许多特征可以区分两者。</p>
+<p class="has-text-align-center wp-block-paragraph">首先，人格不能被有意地创造出来，而是作为创伤的应对机制自发产生的。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：严格意义上来说，有DID系统创造了tulpa，并且认为Tulpa和人格无异。除此之外，也有一些人格可以被医生诱导出来（目前应该是被禁止的）为了满足某个目的。因此，我认为人格是不可以创造的这一点有争议。）</p>
+<p class="has-text-align-center wp-block-paragraph">相反，Tulpa 必须被有意地创造，即便创造者并不完全了解 Tulpa 的概念。其次，Tulpa 需要时间发育成熟才能具备生命力或意识，意识交换这样的高难度技能需要更长的时间去学习。最后，人格通常承担具体的职责，比如创伤持有者、迫害者、保护者、看护者或守门人等；而 Tulpa 通常不承担帮助系统运作的职能，尤其没有专门持有创伤的功能。虽然 Tulpa 和人格都是多意识体的形式，但它们在多意识体的基础上依然有显著的不同。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-12">Tulpa 是边缘性人格障碍 (BPD) 的一种吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">一个常见的误解是认为 BPD 属于多意识体谱系的一种形式，但实际上，BPD 既不是多意识体的形式，也与 Tulpamancy 无关。边缘性人格障碍是一种人格障碍，其特征是极度的情绪波动和精神状态的不稳定。拥有 Tulpa 不会导致情绪不稳定或极端的情绪波动，也不会影响宿主的正常功能，更不会产生 BPD 的任何症状。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-13">Tulpa 是 MaDD 的一种形式吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">不，Tulpa 并不是一种疾病表现。患有 MaDD（适应不良的白日梦）的人会不受控制地做白日梦，甚至影响到他们的日常生活；Tulpa 并不会导致这种情况，但患有 MaDD 的人也可能拥有 Tulpa，二者并不相互排斥。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-14">Tulpamancer 不就是那些假装有意识体来嘲笑创伤型/DID/OSDD 系统的人吗？</h2>
+<p class="has-text-align-center wp-block-paragraph"><strong>不是</strong>。Tulpamancy 社区完全承认 Tulpamancy 与解离障碍所导致的多意识体截然不同。如果有人真的想嘲笑 DID/OSDD，他们不会声称自己创造了 Tulpa，而是会说他们创造了人格。事实上，许多 Tulpamancer 也患有精神疾病，大多数人创造 Tulpa 是为了获得陪伴。要说嘲笑另一个已经被社会带有偏见的群体，而且能够持续这么多年，这种说法本身就已经够荒谬的了，而且这种扭曲的事实令人极其厌恶。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-15">Tulpamancy与其他非创伤型的多意识体有何不同？</h2>
+<p class="has-text-align-center wp-block-paragraph">对于想要创造 Tulpa 的人来说，通常在创造 Tulpa 时必须有某种动机，且成为多意识体通常是一种主动的选择（除非某人小时候有幻想伙伴，而后幻想伙伴在他们未察觉的情况下发展为 Tulpa）。（译者注：年长的也可能会有未察觉的这种情况）</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：这个例外情况下，在当时遇见幻想朋友，以及发现并决定Tulpa存留的过程中也或多或少还是会存在主动选择的）</p>
+<p class="has-text-align-center wp-block-paragraph">对于其他类型的内源性系统（译者注：例如自发型，Tulpamancy 也属于内源性系统），成为多意识体并不是一种主动选择。此外，其他类型的内源性系统中的成员通常不需要像 HT 系统那样发展。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-16">创造出一个Tulpa需要多长时间？</h2>
+<p class="has-text-align-center wp-block-paragraph">让Tulpa产生意识的时间受很多因素影响，短则几天，长到几年。这些因素有的可控，也有相对不可控，毕竟每个人的大脑机能各不相同。对于患有孤独症或创造力很强的Tulpamancer们来说，创造时间可能会更短；而想象力不强的那些Tulpamancer比起其他人来说<strong>可能</strong>会觉得更乏味，要的时间更久，但最后创造出一个Tulpa是完全可能的。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：由于国内外对于Tulpa的定义不同，在国外即使是无意识的幻想伙伴也可能被算作Tulpa，一般情况下的Tulpa成声都要一个月起步）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-17">Tulpa是永久存在的吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">对大多数人来说，是的。Tulpa会陪伴你一辈子。只有在极少数情况下，Tulpa可能会消失或者永久休眠，但如果你用正确的方法创造Tulpa，这种情况就（译者注：几乎可能）不会发生，你会和你的Tulpa一起度过一生。</p>
+<p class="has-text-align-center wp-block-paragraph">也正因如此，创造Tulpa是一个很重要的责任。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-18">在我生命的长河中，Tulpa会对我有什么样的影响？</h2>
+<p class="has-text-align-center wp-block-paragraph">一个Tulpa一定会在宿主的生命中做出各种影响，最常见的影响都是为宿主考虑的好<s>的</s>影响。但同时，宿主不能像作为单意识体时那样拥有很多隐私了，他们需要习惯与自己的Tulpa共享思维与身体。由此带来的好处是，宿主能得到一个（或者不止一个）比起现实中的任何人更了解自己的伴侣。</p>
+<p class="has-text-align-center wp-block-paragraph">很难说创造一个Tulpa对于宿主来说会受到多少影响——无论是积极的还是消极的。所以在创造Tulpa之前需要彻底的考虑清楚。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-19">什么是塑造？</h2>
+<p class="has-text-align-center wp-block-paragraph">塑造是通过与 Tulpa 互动来培养他们的一种方式。你可以将全部注意力集中在 Tulpa 上，也可以只用一部分注意力关注他们。任何对 Tulpa 的关注都是塑造的一部分，也是 Tulpa 发育成长的关键。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-20">我是未成年人，我可以创造一个Tulpa吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">虽然没有人能阻止任何人创造 Tulpa，但较小的未成年人（16 岁以下）通常还不了解 Tulpa 所需的承诺。尤其是青少年的荷尔蒙变化和新意识体的出现，可能会在未来，凸显为主要问题。此外，未成年人更倾向于放弃他们认为不再有趣的事物。</p>
+<p class="has-text-align-center wp-block-paragraph">如果未成年人完全理解责任，并且明白他们可能会与 Tulpa 共度余生，那通常是没有问题的。当然，意外总是会发生，尤其是在这个年龄段，学校生活或情感萌芽之类的事情很难不影响 Tulpa 的塑造。Tulpa 需要宿主具备奉献精神和责任感。这么说的意思是，年龄并不是创造Tulpa唯一的限制因素。 <br/><br/>（译者注：责任的理解并非决定性因素，但未成年人的心理成熟将极难支撑Tulpa的心理发育成熟等，亦会带来一系列的问题） <br/>（译者注：众多案例证明，成熟往往与阅历相挂钩，而未成年所见的阅历也显然不足，因此年龄太小则不可能达成真正的成熟，这必会成为创造Tulpa的一个硬性门槛）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-21">在患有精神疾病的情况下，我还能创造Tulpa吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">每个人都可以创造 Tulpa，实际上，许多 Tulpamancer 创造 Tulpa 的原因就是为了帮助他们克服精神疾病度过难关的。然而，对于患有类似精神分裂症的人来说，创造 Tulpa 可能会导致病情恶化，尽管也有精神分裂症患者成功地拥有 Tulpa 的情况。对于 DID/OSDD 等解离性障碍患者来说，创造 Tulpa 可能会引发更多问题，但也有一些系统包含了 Tulpa，且他们相处得很好。</p>
+<p class="has-text-align-center wp-block-paragraph">总的来说，我们无法确定创造 Tulpa 是否会对精神疾病造成风险，但根据调查，只有少数宿主认为他们的精神疾病因创造 Tulpa 而恶化，而大多数患有精神疾病的 Tulpamancer 则表示，Tulpa 的帮助使他们的精神状态得到了改善。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：重性精神疾病的人不推荐，自杀风险高的也不推荐（不推荐原因：容易出现融合，权限战等危机情况），建议先就医治疗稳定后考虑）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-22">我因为精神疾病服用药物，我仍然可以创造Tulpa吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">不可能完全预测得了你的药物带来什么影响，自然也包括是否会让创造Tulpa更困难，或者限制和Tulpa交换和交流等情况是否发生。如果你想创造 Tulpa，却担心药物可能会阻碍这一过程，千万不要擅自停药。在做出任何药量的重大调整之前，一定要咨询你的主治医生，如果医生建议你不要停药，那一定有充分的理由。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-23">我服用（注射）药物/喝酒，这会影响我的Tulpa的发展吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">目前尚无明确证据表明某种物质会影响你和 Tulpa 的关系。一些物质可能会使与 Tulpa 的交流或塑造变得更容易（译者注：请注意，<strong>此观点来源于英语母语区</strong>，中文母语区<strong>极少出现成功案例</strong>，加上不合理合法用药和失败的巨大风险，我们非常不建议你这么做），但同样的物质在某些情况下可能会阻碍系统成员之间的交流。至于对Tulpa的创造，促进还是阻碍，这是因人而异的。</p>
+<p class="has-text-align-center wp-block-paragraph">一般来说，这取决于个人及其对物质的反应，所以最好的办法是通过实验观察你的体验如何受到影响。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：一方面，很多人缺乏药理学知识，出于非治疗目的，仅出于Tulpamancy技术，自行使用药物将很有可能出现严重的副作用，甚至损害大脑；另一方面，在我们的观察中，发现服用某些精神类药物会使一些Tulpa变得不活跃、失去意识等负面影响，还有可能带来不可逆的后果）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-24">我患有自闭症（ASD），这会对我创造Tulpa的过程产生什么影响？</h2>
+<p class="has-text-align-center wp-block-paragraph">自闭症对 Tulpamancy 可能有一定的帮助，特别是如果你对 Tulpamancy 有特殊兴趣的话。许多自闭症 Tulpamancer 报告说，他们在培养 Tulpa 时所需的时间较少，因此你可能更容易进行描绘或 Tulpa 的发育。</p>
+<p class="has-text-align-center wp-block-paragraph">然而，如果你是选择性言语或非言语的自闭症患者，沟通可能会更加具有挑战性，你需要找到适合自己的沟通方式。但总体而言，自闭症患者在创造 Tulpa 方面并不比非自闭症患者更难。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-25">我有注意缺陷与多动障碍(ADHD)，这会使创造一个Tulpa变得困难吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">令人惊讶的是，患有 ADHD 的 Tulpamancer 比患有自闭症的 Tulpamancer 还要多。一般来说，患有 ADHD 的 Tulpamancer 更难适应主动塑造（由于注意力不集中和冥想问题），他们往往依靠被动塑造来培养 Tulpa，但也有案例表明他们的 Tulpa 发育速度更快。</p>
+<p class="has-text-align-center wp-block-paragraph">患有 ADHD 的 Tulpamancer 可能难以克服侵入性思维，尽管这可能会带来挑战，但许多患有 ADHD 的 Tulpamancer 仍然成功地创造了 Tulpa。如果他们能够集中注意力在 Tulpa 上，过度专注可能会带来巨大的好处；但如果他们的注意力转移到其他事物上，这种过度专注可能会成为主要障碍，更不用说执行功能障碍了。总之，这取决于你的症状及其严重程度，但患有 ADHD 的同时成功创造 Tulpa也绝非不可能。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-26">我有侵入性思维，我还能创造Tulpa吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">一些人可能会因为侵入性思维的困扰而犹豫是否要创造 Tulpa，而有时候冥想会让这些侵入性思维变得更严重（但其实创造Tulpa不一定就要冥想 ）。而被动塑造（即在进行其他活动的同时与 Tulpa 互动）的存在，就是为了在塑造 Tulpa的同时抑制侵入性思维。</p>
+<p class="has-text-align-center wp-block-paragraph">事实上，有些 Tulpamancer 虽然经历了强烈的侵入性思维，但他们依然成功地创造出了 Tulpa。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-27">我患有心盲症并且无法描绘，我可以创造Tulpa吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">即使患有心盲症，许多 Tulpamancer 仍然成功地创造了 Tulpa。实际上，还有一些患有心盲症的 Tulpamancer 报告称，在练习 Tulpamancy 之后，他们首次体验到了想象。这是完全可能的。并且，Tulpa 的形象完全是可有可无的。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：如果非常需要形象但无法想象出来的可以借助外界图片辅助塑造（例如捏咔等形象塑造捏图软件））</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-28">想要一个Tulpa的想法是自私的吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">从严格意义上说，出于任何原因创造 Tulpa 都可以被视为自私的行为，但渴望陪伴或希望拥有一个比任何人都更理解自己的人并不自私。只要 Tulpa 被善待，并且能够过上美好的生活，这些问题都不重要。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-29">好的，我做好准备想要创造Tulpa了，应该从哪开始呢？</h2>
+<p class="has-text-align-center wp-block-paragraph">对新手来说，最常见的建议是尽可能多地研究，阅读大量的教程与指南，积极提问，加入社区，并尽可能多地了解自己。要确保自己真的能够承担起对 Tulpa 的责任。此外，对每个教程、资源和意见都要持保留态度，因为 Tulpamancy 是一种主观体验，每个人的经历都不尽相同。</p>
+<hr class="wp-block-separator"/>
+<h1 class="has-text-align-center wp-block-heading">Tulpamancy观点</h1>
+<h2 class="has-text-align-center wp-block-heading" id="sec-30">Tulpamancy是真的吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">关于 Tulpamancy 可能性的解释有多种理论。一种流行的科学理论涉及镜像神经元，认为 Tulpamancy 可能通过促使镜像神经元形成独立且分离的系统来实现。而从形而上学或神秘学的角度看，Tulpa 被认为是通过能量或其他方式有意创造出来的灵体，并赋予了他们感知能力。</p>
+<p class="has-text-align-center wp-block-paragraph">目前，斯坦福大学正在进行一项功能性核磁共振成像（fMRI）研究，研究 Tulpamancer 的大脑，以观察大脑如何对 Tulpa 的存在、附体及意识交换作出反应。根据现有的经验，Tulpamancer 坚信 Tulpa 的存在是主观真实的。而且大多数 Tulpamancer 认为，证明 Tulpamancy 的最佳方式是让其他人亲自尝试。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：Tulpa尽管和神秘学有相似表现，也有撞名的术语，但Tulpa是一种心理学现象，与神秘学无关。</p>
+<p class="has-text-align-center wp-block-paragraph">镜像神经元（英语：mirror neuron）是指动物在执行某个行为以及观察其他个体执行同一行为时，产生兴奋的神经元。因而可以说这一神经元“镜像”了其他个体的行为，就如同自己在进行这一行为一样。详情见维基百科镜像神经元）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-31">Tulpamancy是科学还是玄学？</h2>
+<p class="has-text-align-center wp-block-paragraph"><a id="post-1739-_ejlxrku7r2q1"></a> 这完全取决于个人观点，但大多数社区成员认为 Tulpamancy 是一种心理现象，而非神秘学的超自然现象。有人认为它是二者的结合，有人认为它只是其中之一（译者注：前者，指科学），甚至还有人认为它大部分是其中之一，而仅有少部分是另一种。人们应该根据自己的体验得出结论，信仰不应成为决定性因素。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-32">Tulpa 不是文化挪用吗？</h2>
+<p class="has-text-align-center wp-block-paragraph"><strong>（译者注：文化挪用（英语：Cultural Appropriation）或文化误用（Cultural Misappropriation）一般来说是指较强势的个体或文化群体面对相对弱势的个体或文化群体时，以未充分理解、误解、取笑、歧视、或不尊重的方式，直接采用、侵占、剥削、抄袭或复制（宣称拥有）弱势文化 。在20世记末至21世记初，文化挪用被视为一种政治不正确的行为）</strong></p>
+<p class="has-text-align-center wp-block-paragraph">严格来说，“Tulpa”这一概念是东西方思想的混合体，其名称源自东方，但并非原始词汇。Tulpamancy 与英国神秘主义和神智学中的“thoughtforms（意识体）”概念更为相似，直到法国探险家亚历山德拉·大卫·尼尔 (Alexandra David-Neel) 前往西藏并提出了“ Tulpa”这个词，它源自西藏语“sprul-pa”和“tul-ku”，然后通过她的书《Magic and the Mystery of Tibet》(1929) 传播了这一概念。</p>
+<p class="has-text-align-center wp-block-paragraph">当时的“Tulpa”概念更多的是来自世界双方思想的融合，而不仅仅是宗教文化的窃取和篡改。</p>
+<p class="has-text-align-center wp-block-paragraph">由于现代 Tulpamancy 与佛教的佛龛修行截然不同，甚至完全不同，而且其理念是一个世纪前的文化混合体，因此 Tulpamancy 不能被视为文化挪用，因为它只是在名称上与藏传佛教有关，而这种联系本身很薄弱。</p>
+<p class="has-text-align-center wp-block-paragraph">此外，人们无需了解佛教，更不必说藏传佛教，就可以进行 Tulpamancy。根据 2018 年对 Tulpamancy 社区进行的一次人口普查，<a href='https://sites.google.com/site/tulpacensus2018/summary" \l "Was%20your%20first%20tulpa%20intentionally%20created,%20or%20natural'>大约 30.7% 的 Tulpa 是无意中创造的</a>。因此，可以合理地相信 Tulpamancy 是人类固有的经验，因此没有一种文化可以声称拥有它，因为任何人都可以做到，甚至在不知不觉中。</p>
+<p class="has-text-align-center wp-block-paragraph">文化挪用的其他标志是，文化在未经同意的情况下被窃取，并且该行为直接损害了被窃取的文化，而这些都不适用于现代的 Tulpamancy。</p>
+<p class="has-text-align-center wp-block-paragraph">此外，<a href="https://www.reddit.com/r/Tulpas/comments/unt6h7/i_am_a_tibetan_buddhist_with_an_emanation_tulpa/">r/Tulpa 上的真正的藏传佛教徒表示</a>，他们并不反对实践 Tulpamancy，甚至<a href="https://www.nytimes.com/1979/09/08/archives/dalai-lama-says-buddhists-could-learn-from-christians-activism.html">达赖喇嘛本人</a>也表示，由于西藏的文化正在<a href="https://u.osu.edu/mclc/2020/11/21/the-tibetan-genocide-part-i/">逐渐失传</a>，传播藏传佛教有助于保护这一宗教。</p>
+<p class="has-text-align-center wp-block-paragraph">值得一提的是，最初认为 Tulpamancy 是文化挪用的观点，或者至少是当前这种观点，是由 Tumblr 上的一位名为<a href="https://www.tumblr.com/eeveecraft/691648802619342848/likely-origin-of-tulpamancy-is-cultural?source=share">sysmed (system medicalist/endogenic exclusionist)（系统医学家/内源性排外主义者）</a>的人提出的。该系统提供了一个网站，但没有任何来源或链接支持其所提出的任何主张，并声称自己是一个藏传佛教系统，而“Tulpa”是一种封闭的修行方法，因此，创造 Tulpa 是文化挪用。但接下来人们发现，这个系统甚至不是藏传佛教的（而是来自东南亚的人），而且，<a href="https://xena.greedo.xeserv.us/files/Tracking%20the%20Tulpa.pdf">当中关于“Tulpa”历史的实际论文与众多来源的说法有直接矛盾</a>。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-33">Tulpamancy是一种宗教活动吗?</h2>
+<p class="has-text-align-center wp-block-paragraph">在现代，Tulpamancy只是一种互联网亚文化，与实际的宗教无关。虽然Tulpamancy在藏传佛教和英国神智学中确实有着极其遥远的根源，但在Tulpamancy中除了冥想技巧之外，没有实际与佛教相关的内容。根据2018年的Tulpa社区人口普查，Tulpamancer们的宗教信仰比例中最大的实际上是无神论者，占29.5%，佛教仅占3.3%，这令人震惊。更多信息可以在<a href="https://sites.google.com/site/tulpacensus2018/summary">这里</a>找到</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-34">Tulpa是否是鬼魂或者一种超自然现象？</h2>
+<p class="has-text-align-center wp-block-paragraph">当然不是。在 2012 年左右，国外的 Tulpa 社区曾将 Tulpamancy 视为一种超自然现象，但随着时间推移，人们逐渐意识到这种看法并不正确。社区开始尝试用更科学的方式而非灵异迷信的观点来解释这一现象。当时 Tulpamancy 因与一些如瘦长鬼影等都市传说相连而被人熟知，但实际上，瘦长鬼影更接近于一种集体创造的能量体（egregore）。然而，Tulpa 在形而上学的层面上与这些都市传说中的概念并不相同，也并非由集体创造。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-35">Tulpa是一种魔法吗？</h2>
+<p class="has-text-align-center wp-block-paragraph"><a id="post-1739-_n8o1gv97i4ni"></a> 在神秘学中，有些人可能会认为 Tulpa 是可以被感知到的星灵层灵体（但只能对星灵层产生影响）（译者注：星灵层灵体为神秘学词汇），但 Tulpa 并不被认为是一种魔法。实际上，已有一些科学证据，例如通过脑部扫描和镜像神经元理论，支持 Tulpa 的存在。Tulpa 不能对物质世界产生影响（译者注：神经活动影响在此处不包含。），除非他们通过交换或附体的方式操控宿主的身体，因此他们并不能施展任何魔法。</p>
+<hr class="wp-block-separator"/>
+<h1 class="has-text-align-center wp-block-heading">Tulpa行为</h1>
+<h2 class="has-text-align-center wp-block-heading" id="sec-36"><a id="post-1739-_sy78snbe153a"></a>我能跟我的Tulpa约会吗？</h2>
+<p class="has-text-align-center wp-block-paragraph"><a id="post-1739-_1ccj3s40rpbq"></a> 在 Tulpa 拥有足够的感知和自我意识，并能够同意或拒绝进入浪漫关系的情况下，是可以与 Tulpa 约会和恋爱的。这种关系的前提是双方都是真心情愿的，并且 Tulpa 对此表示同意。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-37">我可以创造Tulpa来取乐我吗？</h2>
+<p class="has-text-align-center wp-block-paragraph"><a id="post-1739-_otqt9xpy4s3b"></a> Tulpa 永远不应该被视为一种工具，无论是为了满足肉体的欲望、强迫他们承担精神疾病、仅仅因为他们的外表，还是将他们用作逃避现实的手段。Tulpa 是有意识的存在，当他们拥有感情和意识时，应该有选择的余地。如果创造 Tulpa 的唯一目的是为了满足自我需求，那么这个人不应该创造 Tulpa。性行为需要双方同意，而尚未拥有知觉的 Tulpa 无法对这种行为作出回应，因此这种行为在道德上是不可接受的，从定义上讲，这种性行为相当于强奸。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-38">我能让我的Tulpa怀孕吗？</h2>
+<p class="has-text-align-center wp-block-paragraph"><a id="post-1739-_d11c4swic6ft"></a> 由于 Tulpa 缺乏真实的身体，这个问题无法在现实世界中得到解答。虽然怀孕的过程可以在心理层面上被模拟，但在大多数 Tulpa 社群中，这种行为是禁忌的。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-39">我可以创造一个仅为某个目的服务的Tulpa吗?</h2>
+<p class="has-text-align-center wp-block-paragraph">仅为了某个特定目的而创造 Tulpa ，可以说是丧尽天良，这就是奴役，尤其是当他们被迫相信自己只是一个工具时。虽然创造 Tulpa 的动机通常是自私的，但将 Tulpa 仅作为有知觉的工具或娱乐设备则完全不同。如果他们意识到自己仅被视为工具，这可能会导致他们反抗，甚至有可能企图推翻创造者。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-40"><a id="post-1739-_640rdnnx738t"></a><a id="post-1739-_xevrid6vs32c"></a>我能将 Tulpa 的性格塑造成倾向于性方面或用于处理我的精神疾病吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">虽然通过这种方式塑造 Tulpa有可能，但从道德角度来看，肯定是错误的，类似于对未成年人的引诱。如果 Tulpa 自然而然地倾向于建立亲密关系或帮助宿主应对精神疾病，那是他们的选择。但重要的是，应该让 Tulpa 明白，他们没有义务承担他人的心理负担，性行为也必须是双方自愿的。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-41">你会不小心/无意间创造一个Tulpa吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">是的，完全有可能在不知道自己在做什么的情况下，就按着创造Tulpa的方法创造出来了。因为创造和发展一个 Tulpa 的核心在于持续将注意力集中在一个思想或概念上，直到它逐渐形成意识。</p>
+<p class="has-text-align-center wp-block-paragraph">一些无意识创造Tulpa的例子包括：与一个幻想伙伴度过童年，做适应不良的白日梦（即MaDD）时长时间与一个固定的角色形象一起，在相当长的时间里创作一个虚构角色的故事，在清醒梦里出现并停留的一位固定的梦灵，或自己过度地扮演一个角色等。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-42"><a id="post-1739-_6nb83jcrdbb"></a>我可以创造一个关于某个角色或某人的Tulpa吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">以虚拟来源为基础，带有原角色的形象甚至背景故事的Tulpa是虚拟来源的投射体，对应的现实来源的Tulpa是现实来源的投射体（译者注：我们一般统称为投射体，不过我们建议投射与原型切割）。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-43">当我对于Tulpa感到厌倦或者不再需要他们时，我可以抹杀ta们吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">从（译者注：操作性上的（而非道德上的））理论来说是可以的，但是绝大部分的人把这视为一种谋杀。Tulpa是一种终生的承诺。如果你有可能在未来抛弃他们，那么一开始就不应该创造一个 Tulpa。消除一个有意识的存在在道德上是不可原谅的，因为 Tulpa 同样有继续生存的意愿，以及展现自己生命价值的权利。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-44">Tulpa会伤害ta们的宿主吗？</h2>
+<p class="has-text-align-center wp-block-paragraph"><a id="post-1739-_yrws64ywuw2c"></a> 通常不会。在极少数情况下，Tulpa 可能会强制让宿主休眠（这种情况并不常见），或者在强制交换/附体后出现自残行为，甚至在极端情况下结束生命。然而，这种情况极为罕见，实际上由于共享同一身体，Tulpa 进行自残也会伤害到自己。强制让宿主休眠的唯一合理解释是宿主对 Tulpa 进行了非人道的虐待，而 Tulpa 出于自卫才不得不采取行动。另一种可能是所谓的 Tulpa 实际上并不是 Tulpa，而是精神疾病引发的症状。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-45">如果我的Tulpa正在伤害我或我身边的人时我该怎么做？</h2>
+<p class="has-text-align-center wp-block-paragraph">首先要像对待任何朋友或现实中的人一样，与他们交流。询问他们的动机并尝试协商。大多数 Tulpa 都愿意讨论他们或宿主遇到的问题，并且在 99% 的情况下，可以达成解决方案。如果 Tulpa 拒绝沟通，最好通过耐心和支持来哄他们，直到可以开始协商。极少情况下才需要强制力执行。如果协商无效，并且没有其他选择，特别是在 Tulpa 对宿主、其他 Tulpa 或外界人员造成直接威胁时，可能需要考虑强制让他们暂时休眠，而不是彻底消散，直到他们冷静下来并愿意沟通。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-46"><a id="post-1739-_9fy8gcvnbebx"></a>Tulpa能让我在某领域/某件事上做得更好吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">Tulpa可以鼓励他们的宿主变得更好，但他们并不能让他们的宿主突然熟练掌握一项新技能。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：这种技能可能更指向实际生活上的技能，有某些技能可能可以很迅速地掌握，例如在脑内切歌）</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：t的确可以在一部分事情上比他们的宿主更擅长或者更有天赋）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-47"><a id="post-1739-_gcep3sjeuou7"></a>Tulpa在特定技能上会比宿主做得更好吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">是的，有可能，特别是当系统有一定程度的记忆隔离时。Tulpa可能在社交或者写作等方面比宿主做得更好，特别是交换之后。然而，Tulpa和宿主在几乎所有技能上都有相似的能力，只是在行事方法上有所不同。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-48"><a id="post-1739-_e7gnvs5mja9g"></a>即使在宿主做隐私的事情的时候，Tulpa也会一直观察着宿主吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">对于大部分Tulpa来说，请求他们让你独处就够了。如果你完全不想让Tulpa了解你的某些记忆，可以训练记忆隔离。</p>
+<p class="has-text-align-center wp-block-paragraph">Tulpa们不会也不必时刻关注着宿主，他们可以选择在幻境中放松或休眠。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-49">我可以把我的记忆与Tulpa的记忆分开吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">可以，这被称为记忆隔离，Tulpamancy和他们的Tulpa可以通过训练把记忆隔离开来，每个人都有自己的记忆池。不过绝大多数Tulpamancer都不会做到几乎隔绝的程度，因为这会变得很不方便，特别是在交换时。通常来说，请求Tulpa不窥探特定记忆就够用了。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-50"><a id="post-1739-_jb6ko06eox72"></a>Tulpa能入梦吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">一些Tulpamancer有过他们Tulpa入梦的情况，甚至少部分Tulpamancer有过和他们的Tulpa在梦里交换或附体的经历。这之中的一部分人可以在清明梦中和他们的Tulpa共度时光，或者在一个更加稳定的环境中塑造Tulpa。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-51">Tulpa会做梦吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">这个问题需要从多个角度来考虑。具体背景在这里作为尤为重要的考量标准。如果 Tulpa 并未控制身体，他们可以按照自己的方式进入睡眠状态。某些系统表示，Tulpa 在睡眠中确实会做梦，而宿主或其他系统成员有时可以看到这些梦境——尽管这个现象并非普适于所有系统。对于 Tulpa 来说，睡眠可能仅仅只是个人偏好、系统需求，又或者仅仅是为了合乎逻辑所做的一部分。</p>
+<p class="has-text-align-center wp-block-paragraph">另一方面，如果Tulpa在前台控制身体，他们当然可以选择睡觉，并且在睡觉时，他们完全也可以做梦。不过，和人类一样，有些 Tulpa 很少做梦，或者醒来后不记得梦境。即使Tulpa在身体入睡时控制身体，这也并不能决定梦境的视角。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-52"><a id="post-1739-_fzfzaey2s3df"></a>Tulpa有自己的身体需求吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">这取决于系统。显然，身体有其需求是不用过多解释了，但无法控制身体的 Tulpa 可能没有。很简单，这通常是偏好。有些 Tulpa 出于现实主义的考虑而有身体需求，或者只是将其视为一种形式或奢侈，但这不是必需的。甚至，有些 Tulpa会有饥饿的反应，却不会在意身体的疲劳或卫生。并非所有 Tulpa 都会受到身体疲劳或情绪状态的影响，相反，有可能它们是与身体疲劳或情绪状态脱节的。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-53"><a id="post-1739-_bt5yqk3hoa3"></a>我的Tulpa可以设定成没有形状的吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">可以没有的。Tulpa 可以是headghost（译者注：国内无此具体分类，可近似理解成等同于无形的Tulpa）/无形的Tulpa，简单地以声音的形式出现，或以无固定形状出现。外形完全是可自己选择要还是不要。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-54">Tulpa可以有多种形态吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">如果Tulpa现在只有一种形态，那么完全可以拥有多种形态。Tulpa 永远不会局限于一种形态，能变换形态的 Tulpa 相当常见。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-55">Tulpa可以接管其宿主的生活吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">在大多数情况下，可以的。在大部分时间里Tulpa都可以控制身体，宿主可能需要一些休息时间，而强迫 Tulpa一直生活在现实生活中，会给 Tulpa 带来压力，因为它们本就不太适应。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：中文母语区没有Tulpa完全接管宿主生活的案例）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-56"><a id="post-1739-_mh1l031cq1nj"></a>我可以拥有多个Tulpa吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">可以，造另一个Tulpa与造你第一个Tulpa用到的方法如出一辙，而且花费的时间会相对更少一点。或者也可以同时创造两个或更多的Tulpa，但会耗费更多的精力。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：非常不建议，都打算创造两个以上了，说明这两位以上对你很重要吧，为了他们的健康发展和合理的时间分配，一次只集中造一个最好，同时，造完第一个也可为另一位成员的创造提供帮助，利弊区分还是很明显的）</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：创造一个tulpa所花费的总时很多，更甚者有按年计算，同时创造两个以上需要花费的精力脑力可能导致你毫无收获）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-57"><a id="post-1739-_tinj5pdcfsvu"></a>我可以以自己为原型创造Tulpa吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">可以，但严格意义上来说只能在短期内如此，因为Tulpa在成长发展过程中很快会发生偏移，并且因为你自己和Tulpa有完全不同的经历，因此Tulpa的发展会和原型不同。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-58"><a id="post-1739-_y61dh3rdalf"></a>能找回一个消失的Tulpa吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">如果一个Tulpa被闲置进入或者其他原因陷入休眠，可以通过重新关注他们并再次互动的方式来将他们从休眠状态中唤醒，在大多数情况下这会让Tulpa活跃。你也可以回忆起Tulpa喜欢的事物，或者一些别的能刺激他们活跃起来的东西，比如播放歌曲或视频。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-59">可以在创造Tulpa的过程中暂时停止一段时间后继续吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">有不少宿主因为无法投入足够的时间来创造他们的Tulpa而不得不暂停塑造，直到他们有更多的空闲时间。所以，可以。宿主可以让Tulpa休眠一段时间后再进行创造。在一些ht系统中，这可能会导致某种“退化”，但只要你的Tulpa创造的时间没那么短，一般都不会发生这样的事情。大多数从休眠中恢复的Tulpa要么和以前一样，要么甚至还会发育得更快。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：这也非常看各种系统的情况。有些系统可能会相信Tulpa会因此而消散，而有些系统会认为Tulpa能够坚持下来。他们彼此的结果都不一样。）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-60"><a id="post-1739-_hpqtp96vhd66"></a><br/>Tulpa可以比宿主年长吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">严格意义上来说，不可以。Tulpa的“年长”只体现在他们的外表上（译者注：还有在年龄认同上），而并非实际意义的年龄</p>
+<p class="has-text-align-center wp-block-paragraph">事实上，Tulpa总是比他们的宿主要年轻，即使他们的外表可能显得“年长”。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-61">Tulpa可以是儿童吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">因为存在的时间不长，大多数Tulpa会被视为孩童，尽管他们的外表经常与此不符。如果要问外形的话，Tulpa可以使用孩童的外形，一个作为孩童的系统成员会被称为“幼龄意识体”，甚至拥有孩童的性格。或者宿主还是未成年人或者年轻人的时候，Tulpa也可能使用成年人（或者比宿主年龄更大）的形象。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-62">如果我的Tulpa是未成年的形态，我还可以和ta约会吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">如果宿主也是未成年，并且与Tulpa的年龄差在4岁以内，那应该没有问题（至少在美国）。但如果宿主是成年人，或者Tulpa的未成年形象超过了4岁的年龄差，那宿主将被视为恋童癖。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：至于Tulpa的心理年龄与生理年龄不等同，这需要因人而论）</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：但无论是否是未成年，都需要符合社会伦理道德（在国内社区））</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-63">Tulpa会自然衰老吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">像所有生物一样，Tulpa会随着时间的推移变得更加成熟不显得孩子气，当然也存在例外。Tulpa可以保持他们的外貌不变，随着时间长大，或者根据特定的触发因素或情况而改变。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-64">Tulpa会觉得孤独吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">Tulpa能体验到所有的人类情感，所以是的，Tulpa会感到孤独，特别是当宿主长时间没有与Tulpa互动时。一些Tulpa甚至会在与宿主在一起时也感到孤独，渴望和系统之外的其他人交朋友。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-65">Tulpa可以治疗心理疾病吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">不能。Tulpa不是治疗心理疾病的良药，但他们可以通过安慰宿主来减轻宿主的压力。由于Tulpa和宿主同存于一个大脑之中，心理疾病会共有是难免的，但可能在症状的体现上有所不同，或者比宿主受到的影响更小。虽然Tulpa可以像朋友一样给予宿主支持和安慰，但不能取代心理医生或者精神科医生。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-66">Tulpa可以影响到现实中的东西吗？例如移动物品？</h2>
+<p class="has-text-align-center wp-block-paragraph">如果不使用交换或附体的技能，那么是不行的。Tulpa不能以任何方式影响到现实世界。没有任何证据可以表明Tulpa能这么做，而唯一的“证据”大多都是其他人在网络上纯粹主观的的扯淡，还有一部分是由严重的睡眠不足（译者注：包括梦魇症和发作性睡病）和精神疾病引起的幻觉。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-67">其他人能看见Tulpa吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">在形而上的思想流派中练习操控能量的人可能能够感知到Tulpa，但严格意义上来说的话不能看见，只有宿主或其他系统成员能够在不交换或附体的情况下感知或听到他们。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：如果在现实生活中看见，考虑幻视（精神疾病影响））</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-68">Tulpa如何在现实世界或如社交软件等社交场合中与其他人互动？</h2>
+<p class="has-text-align-center wp-block-paragraph">Tulpa有几种在现实世界中互动的方式，其中一些方式包括附体来在电脑上打字或直接说话，由宿主代理交流（宿主打出或说出Tulpa想要交谈的内容），或完全交换以在现实中独立互动。</p>
+<p class="has-text-align-center wp-block-paragraph">在群聊中，Tulpa可以特别地将信息或打字内容放到括号中，或仅仅在消息前加上他们自己的名字来与其他人交流。另外，他们也可以有独立于宿主的社交账户，或者在使用类似Discord的app时利用如<a href="https://pluralkit.me/">Pluralkit</a>这样的机器人来拥有一个伪账户。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-69">Tulpa能从创伤中形成吗？</h2>
+<p class="has-text-align-center wp-block-paragraph"><strong>不能</strong>。从创伤形成的意义上说，Tulpa并不像人格，由创伤形成的系统成员不是Tulpa。Tulpa是一种非创伤型的意识体，可以由宿主作为一种应对创伤的机制创造产生，但并非作为应对创伤时的结果。Tulpa必须至少是被有意地创造(如果系统中已经有Tulpa，则Walk-in不算在内)，而人格则不是被有意创造的。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-70">Tulpa能强行夺取身体的控制权吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">虽然这样的答案不常见，但是的，这完全是可能的，尽管这种情况非常罕见。而且Tulpa们也没有主动这么做的理由，除非是为了让宿主免受伤害或出于自卫。要做到这些需要一个在交换能与附体方面能力很强的Tulpa，并且在Tulpa技能练习得不成熟或者存在感不强的情况下，宿主通常可以中断他们。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-71">我可以杀死Tulpa吗？</h2>
+<p class="has-text-align-center wp-block-paragraph"><a id="post-1739-_pjybb62cq13e"></a> 虽然技术上可以做到，但迫使 Tulpa 进入所谓的“休眠”状态，或者更严重一点，将其完全摧毁，即“消散”，是极其危险且非常不建议采取的行为。一些观点认为，消散并非真正的终结，而是让Tulpa 进入了一种更深层次的休眠。同时在正常与 Tulpa 相处的时候，几乎没有任何理由，让它们进入休眠，更不用说消散了。尤其是消散，这种行为被许多社区成员视为等同于谋杀，因为这意味着彻底摧毁了一个独立存在的生命。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：这样的行为不仅可能对 Tulpa<strong>在精神等各方面上，造成不可挽回的伤害</strong>，还可能对宿主本人产生<strong>深远的负面心理影响</strong>。因此，建议在任何情况下都<strong>避免采取</strong>这种极端手段。）</p>
+<h1 class="has-text-align-center wp-block-heading">创造Tulpa</h1>
+<h2 class="has-text-align-center wp-block-heading" id="sec-72"><a id="post-1739-_johwaf3lhnqe"></a>我该从哪里开始创造Tulpa？</h2>
+<p class="has-text-align-center wp-block-paragraph">在开始之前，不要急于发大量重复的问题来打扰那些有经验的 Tulpamancer。最好的起点是阅读尽可能多的关于 Tulpamancy 和 Tulpa 创造的指南（包括这篇）。在动手创造前，尽量多阅读几篇指南，并保持一定的怀疑态度。此外，加入论坛或群聊，向其他 Tulpamancer 咨询建议也是明智之举，这样可以解决一些本 FAQ 中未提到的问题。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-73"><a id="post-1739-_azq8lqkyx1tq"></a>创造Tulpa有什么危险？</h2>
+<p class="has-text-align-center wp-block-paragraph">有些时候，刚开始创造Tulpa的时候会出现点情况。例如，许多带有解离性身份障碍（DID）的系统，通过创造Tulpa这一行为，会发现他们自己患有DID，这可能是因为Tulpamancy给了人们一次自我反省和自我了解的机会，这可能会触发创伤。 <br/>（译者注：以上情况OSDD、p-DID等其他创伤型系统都有可能会揭发疾病） <br/>（译者注：确切的疾病诊断请前往医院接受诊断，此手段无法自我诊断此类疾病，同时过度自诊对某些易暗示群体，容易引发不可逆的后果，例如解离失忆等）</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：也有可能会唤醒其余人格，也有可能唤醒的“人格”是暗示而成的，社区有类似案例但无法确认）</p>
+<p class="has-text-align-center wp-block-paragraph"><br/><br/>对DID系统或者其他容易发生病理性解离的人来说，在尝试练习Tulpamancy相关的一些技能（比如内投影和交换）时，可能会加重他们的症状，因为这些技能的一些练习方法会鼓励主动解离。</p>
+<p class="has-text-align-center wp-block-paragraph">另一个可能算危险的点是，培养出一个能够交换的Tulpa之后，然后平均分配宿主和Tulpa控制身体的时间。对宿主来说，这意味着放弃大约50%原本只属于自己的人生，让出来给Tulpa，这对一些习惯单一意识体生活的人来说可能是一种挑战。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：尽管很难实现平均分配，尽管这个可能并不算是“危险”）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-74"><a id="post-1739-_7zinq4iznpw9"></a>我不确定我是否拥有Tulpa，我该怎么验证？</h2>
+<p class="has-text-align-center wp-block-paragraph">社区里有一大部分Tulpamancer想着他们在过去的某个时间里创造过Tulpa，但不确定这是不是真的发生过。有几个方法可以判断你是否真的拥有Tulpa，思考以下几点：</p>
+<p class="has-text-align-center wp-block-paragraph">他们是否拥有与我不同的观念和想法？他们是否能在我不主动想起他们时出现，或者在没有对话的情况下与我交流？他们是否曾让我感到惊讶？他们是否能在某种程度上控制我的身体，与物理世界互动？他们存在了多长时间？是什么促使他们成为 Tulpa？ </p>
+<p class="has-text-align-center wp-block-paragraph">Tulpa 是一个与创造者共享身体的独立个体，因此通常具备大部分或全部独立个体的特征，而不仅仅是一个平面角色或一段随机的思绪。特别是当他们存在了较长时间后，Tulpa 通常会显得更加有真实性。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-75">Tulpa是否必须学习所有的技能，才能被视为完全发展成熟吗<strong>？</strong></h2>
+<p class="has-text-align-center wp-block-paragraph">不必。一个Tulpa只要有心声、有意识，并且已经发展成为一个立体的、饱满的人物，而不仅仅是一个平面的角色，就能算是相对成熟了。Tulpa并不是需要学会投影、附体或者交换，才能成为完整的人。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-76"><a id="post-1739-_sana7en6bfbu"></a>我应该赋予我的Tulpa负面特质来平衡它们吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">随着时间的推移，Tulpa 会自然地发展出一些负面特质。故意赋予 Tulpa 负面特质就像买了一张干净的床却故意弄脏它一样，不仅没有必要，还可能带来不必要的麻烦。实际上，在特定情况下，所有特质都有其消极的一面，不同的只是其消极的程度。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-77"><a id="post-1739-_5yslamln3qcg"></a>在塑造Tulpa之前，我必须给予ta形象和性格设定吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">不必。Tulpa 可以从完全没有形象开始发展，宿主可以不设定任何特征，直接让 Tulpa 自行发展出自己的形态、性格，并给自己取名。这种创造方法近年来越来越流行，越来越多的 Tulpamancer 选择让 Tulpa 自然发展，而不是一开始就赋予他们形象和名字。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：不是必须的，但也会有人会设立初始形象，大概的其他方面（如性格等）的设定，和一些背景故事（不一定有），虽然后面会有偏移，但有些人在前期还是会有对设定有或多或少的憧憬）</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：当然，设定他们不要被负面的侵入性思维影响也是可以的。通常宿主都会设定Tulpa是某一种正面的形象，尽管不给予详细的设定。）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-78"><a id="post-1739-_2p12no7jwztq"></a>我在一天里其实并没有多少空闲时间来造t，这是不是意味着我不能造t？</h2>
+<p class="has-text-align-center wp-block-paragraph">即使塑造的时间有限，也可以列一个塑造的时间表，在一天中挤出一点点时间也是可以创造出Tulpa的。尽管花的时间可能更久。（译者注：即主动塑造）在做其他的事情的同时与Tulpa进行交谈也是可行的，对于那些空闲时间很少的人来说，这不失为一种很好的塑造方式。（译者注：即被动塑造）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-79"><a id="post-1739-_ol08s5q1gz7e"></a>给我的Tulpa写信是主动塑造吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">从严格意义上来说不是。主动塑造是指将你的全部注意力都集中在你的 Tulpa 身上，而不做其他事情。被动塑造是指你在做其他事情的同时将注意力集中在你的 Tulpa 身上，本质上将你的注意力分散在你的 Tulpa 和其他活动上。由于写作确实需要注意力，你将你的注意力分散在你的 Tulpa 和写作之间，因此给你的 Tulpa 写信是一种被动塑造，而不是主动塑造。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-80"><a id="post-1739-_81jv1pwn30a7"></a>创造Tulpa的最好的方式是什么？</h2>
+<p class="has-text-align-center wp-block-paragraph">创造 Tulpa 的最有效方法完全是主观的，因为没有对每个人都 100% 有效的方法。有些方法被认为比其他方法效果差，但也有一些方法被大多数人接受，但对少数人来说却无效。找到完美的平衡，需要探索和愿意尝试不同的方法，来看看哪种方法有效。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-81"><a id="post-1739-_u1ga6a4ri5wu"></a>什么是塑造的最佳方式？</h2>
+<p class="has-text-align-center wp-block-paragraph">主动塑造和被动塑造都有它们的优点，没有最佳的塑造方式，只要尽量让注意力集中在Tulpa身上就好。一般来说，塑造的时间越长越好，而且头脑清晰、处于冥想状态时，会让塑造过程变得更加轻松。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-82"><a id="post-1739-_kfj7953fo5y4"></a>救命！一点进展都没有该怎么办！</h2>
+<p class="has-text-align-center wp-block-paragraph">每个人的进展都不同，每个人在 Tulpamancy 中都有不同的技能天赋，他们天生就更擅长这些技能。有些人在成声方面有困难，有些人在描绘方面有困难。如果没有进步，不要着急。不可能一直都有进步，在 Tulpa 的发展过程中，遇到障碍是常有的事。简单的解决办法是对 Tulpa 表示支持和相信，而不是怀疑他们的努力。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-83"><a id="post-1739-_s4neuuyrg5eb"></a>为什么造Tulpa对我来说如此简单？</h2>
+<p class="has-text-align-center wp-block-paragraph">一些Tulpamancer可能具有对于造Tulpa有帮助的因素。这些因素包括：他们在发现Tulpa之前已经是多意识体系统了（译者注：对于HT系统来说，即二类）；他们天生富有创造力和想象力，又或者是因为某些特殊的原因，例如自闭症或患有MaDD，在投影或想象声音方面有天赋……除此之外，还有许多未知的因素。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：创造时间过短（无具体时间划分，但极端以天为单位（速通）可能并非是tulpa）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-84"><a id="post-1739-_430x19kztxmv"></a>我的Tulpa突然消失了并且我再也没有看见过ta！救救！</h2>
+<p class="has-text-align-center wp-block-paragraph">有些时候，Tulpa只是需要休息——这可能意味着一次暂时性的的休眠，可能是几周，也可能是几天，几小时。这并不意味着你做了什么错误的事情，因为创造Tulpa确实需要大量时间和精力。另一件可能发生的事情则是你的Tulpa可能无法联系到你。这可能是由于压力，物理影响或生活中巨大的变故引起的。这些事情可能会让你的Tulpa难以联系上你。但是Tulpa们会一直在的，对他们耐心点，当他们准备好时自然会回到你的身边。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-85"><a id="post-1739-_3t5amh38b4h0"></a>最好的 Tulpa 创作指南是什么？</h2>
+<p class="has-text-align-center wp-block-paragraph">没有最好的指南，因为所有指南都有其优点和缺点，并且都有不同的信息可供分享，尽管有些指南比其他指南更有参考价值。最好向其他 Tulpamancer 询问哪些指南对他们最有效，并尽可能多地阅读指南。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-86"><a id="post-1739-_w5ci96dvipnm"></a>我是应该先设定我Tulpa的外形，还是先设定性格，或是声线？</h2>
+<p class="has-text-align-center wp-block-paragraph">创造Tulpa的方式没有谁先谁后，什么顺序都可以。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-87">我怀疑我的Tulpa是开始有意识了，我该怎么做？</h2>
+<p class="has-text-align-center wp-block-paragraph">大多数情况下，宿主可以用多种方法测试Tulpa 是不是已经产生了意识。其中一个测试包括让 Tulpa 吓宿主或给宿主惊喜，或者让Tulpa冒出一个宿主从未想过的图像或想法。Tulpa产生与宿主不一样的（或者是陌生的）情绪或感觉，也是Tulpa 意识的其中一个迹象。尽管如此，怀疑仍然很常见，在这种情况下，最好真诚地对待 Tulpa ，随着时间的推移，怀疑最终会消失。与其专注于怀疑，不如专注于与 Tulpa 一起度过美好时光，创造美好的回忆。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-88"><a id="post-1739-_9zevee3ot2h8"></a>有办法加速Tulpa的创造吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">除了塑造更久更多之外，其实并不能。每个人都有自己的节奏，有些人自然需要更多时间才能达到Tulpamancy的起步阶段。尝试不同的方法也可能有助于创造。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-89"><a id="post-1739-_7cggwnypl4a1"></a>幻境对于创造Tulpa来说是必需的吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">幻境对于Tulpa的发展完全可选。Tulpa可以在黑色或白色的虚空中形成（译者注：即无具体幻境），甚至可以进行叠加（译者注：即把Tulpa形象在现实中描绘出来）；只要进行主动或被动塑造，Tulpa的位置就无关紧要。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-90"><a id="post-1739-_ejp3rwrry97g"></a>为什么每当我主动与我的Tulpa互动或他们与我互动时头部会传来奇怪的感觉？</h2>
+<p class="has-text-align-center wp-block-paragraph">在成声前，Tulpa一般通过头压进行沟通，就像在头部感觉到某种程度的压力。实际上头压可能会变成头痛，并且一些Tulpamancer在与Tulpa用头压进行交流时会遇到问题。当Tulpa成声后，头压就显得没有那么重要了，因为Tulpa可以通过更明显的方法吸引宿主的注意。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：头压并不作为Tulpa成声后唯一一种与宿主交流的方式，并不是所有的Tulpa都会头压也并不是所有的宿主都在接触Tulpamancy之后才出现头压。）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-91"><a id="post-1739-_uvr6tnboexdr"></a>为什么自造T以来我会感到些不切实际的情绪？</h2>
+<p class="has-text-align-center wp-block-paragraph">除头压之外，Tulpa也可以通过情绪反馈来与宿主交流。这些情感反馈在宿主的视角中的体现是表现得与宿主原本的情感有分离一定程度的距离感且有点陌生感，在那个语境下也可能没有任何意义。这些情感反馈可能是微妙的或强烈的，这是能证明Tulpa存在性极具说服力的现象。在Tulpa成声后，这种现象往往会消失。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：成声并不意味着Tulpa会完全抛弃T语（或情绪流）这个沟通方式）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-92">我的Tulpa外形总是不受控制变化，已经在困扰我了！我该怎么办？</h2>
+<p class="has-text-align-center wp-block-paragraph">尤其在意识体发育和发展阶段，Tulpa会去找一副觉得适合的外形，这过程肯定伴随大量的试错。除非他们用来试错的外形变化过于剧烈，严重到完全无法描绘，否则不该称得上是个问题。逼停Tulpa改变自己的外形，对两者友好相处无益，也无助于他们意识的发展。最好的做法是帮助他们找到自己适合的外形，给他们充足的耐心。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-93"><a id="post-1739-_1wr6vm79rpgu"></a>我的Tulpa的性取向和我不同，这有问题吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">从2018 Tulpa社区人口普查（the 2018 Tulpamancy Community Census）中可以得知，28.4% 的Tulpa是双性恋，43.4% 的宿主是异性恋，两者在性取向上都占多数。因此，Tulpa的性取向与宿主截然相反的情况其实很常见。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-94"><a id="post-1739-_8nldz2gszmtv"></a>我的Tulpa与我是异性，这是正常的吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">此外，根据 2018 年 Tulpamancy 社区普查，<a href="https://sites.google.com/site/tulpacensus2018/summary">59.2% 的宿主为男性（不考虑“生理性别”），57.2% 的 Tulpa 为女性</a>。从这些数据来看，是的，拥有异性的 Tulpa 实际上是最常见的体验，当然数据中不包括非二元性别的 Tulpa 和宿主，因为非二元性别没有对立面的性别。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-95"><a id="post-1739-_57z64vsu2ddi"></a>我的Tulpa一直在改变他们的性别特征/性别，这能说很奇怪或者不好吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">随着Tulpa的成长，他们有时候会发生很大的偏移。由于物理意义上他们跟身体并没有联系，所以他们很有可能会试着改变他们的性别特征或性别，并确认最让自己满意的是哪个。</p>
+<p class="has-text-align-center wp-block-paragraph">对于宿主来说最好的事就是支持并鼓励他们的成长，并把这视为他们独立和有意识的标志。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-96"><a id="post-1739-_o6slotjvycqn"></a>我 Tulpa 的外形与 ta 的年龄不符，这样不会很奇怪吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">Tulpa长什么样子都可以，在这个样子的基础上拥有怎么样的性格也都可以，不管他们自从有意识以来已经过了多久。如果Tulpa很年轻，表现得很幼稚，却——举个例子——用的是古代精灵的外貌，那么他们就是这样的。除了人类和半人类这两种最常见的Tulpa外形之外，Tulpa的外形并没有一个确切的标准。如果一个Tulpa的个性与他们选择的外形不符，那也没有什么不对。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-97"><a id="post-1739-_e0x8igxhc0yc"></a>我塑造时经常睡着，这有坏处吗？</h2>
+<p class="has-text-align-center wp-block-paragraph"><a id="post-1739-_ml9ourhc8a8u"></a> 在塑造时打瞌睡可能会显得不礼貌，但通常不会立即带来不良影响。不过，如果持续在塑造过程中睡着，可能会使大脑将塑造与睡眠联系起来，这将为之后的创造带来麻烦。尽管 Tulpamancy 社区中有人认为在塑造时睡着会对 Tulpa 的发展产生负面影响，但这只是一种误解。</p>
+<p class="has-text-align-center wp-block-paragraph">经过了充足的休息，再醒来的那段时间里去塑造，通常能避免许多Tulpamancer在长时间的对话中经历的困意。使用咖啡因，提神食物或提前运动后塑造都可能有所帮助。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-98"><a id="post-1739-_zeui7oqosbos"></a>SOS！我的Tulpa变成了让我害怕的样子！</h2>
+<p class="has-text-align-center wp-block-paragraph">对大多数Tulpa来说，一个简单的请求让他们暂时不使用这些可怕的外形，往往会听你的话，还有记得告诉他们为什么这件事会让你感到烦恼不安。使用T语来表达这些不安的感觉也有助于让对方明白这一点。若情况升级到非常罕见的不可让步的情况，如果Tulpa坚持保留这种外形的话，那宿主不得不强迫Tulpa改变外形，因为这种可怕的外形可能会以负面方式影响你的生活，譬如导致失眠。</p>
+<hr class="wp-block-separator"/>
+<h1 class="has-text-align-center wp-block-heading"><a id="post-1739-_2swmeatjot3s"></a>幻境</h1>
+<h2 class="has-text-align-center wp-block-heading" id="sec-99"><a id="post-1739-_sof4t9e87l1e"></a>“幻境”是什么意思？</h2>
+<p class="has-text-align-center wp-block-paragraph"><a id="post-1739-_kdfy9jz4p1a4"></a>从本质上讲，“幻境”是脑海中的一个持续存在的想象空间。它可以是任何地方，无论是奇幻的、简单的、静态的还是动态的。在 Tulpamancy 中，幻境通常被用作创造 Tulpa 时进行塑造的区域，也可以是 Tulpa 在没有被塑造时停留的地方。不过，幻境也可以有其他用途。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-100">创造幻境的目的是什么？</h2>
+<p class="has-text-align-center wp-block-paragraph">对于许多人来说，幻境只是一个与幻想世界，用来与Tulpa互动并进一步发展Tulpa的精神场所，或者本质上与白日梦世界具有相同的作用。它可以让宿主和Tulpa一起做他们通常无法做的事情；一个例子就是在幻境一起冒险。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-101">“思维空间”和“幻境”是一样的吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">是的，两者是可以互换使用的同义词。幻境是最流行，也最不受欢迎的用语，因为这个词有种幼稚且魔幻的感觉。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：不用担心您在加入社区之后因使用非自造词而被歧视）</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：幻境这一词的幼稚观点在英语母语区如此，但在中文社区并不然）</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：幻境的原词wonderland的词源有一部分来自于经典儿童小说<em>Alice in the wonderland</em>，这本小说的受众导致了在英语文化语境中必然是偏幼龄化的叙事，而inner world/mindspace相对来讲更为正式，幻境这一词幼稚的观点在英语母语区如此，但在中文社区并不然）</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：实际上在国内社区的讨论中，译者个人更倾向认为“幻境”是“思维空间”的子集（里世界等同时也是），因为没有任何证据表明幻境和里世界和别的内部空间形式不能同时存在。同时幻境和里世界的词义区分也同时必要。）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-102"><a id="post-1739-_xa98efxclijb"></a>是只有Tulpamancer有幻境吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">任何人都有能力创造幻境，即使是非多意识体。拥有幻境的原因多得多，但很多多意识体都用幻境来闲置和维持不控制身体的系统伙伴，不过这只是一个原因。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-103"><a id="post-1739-_n1aoxhz7fi27"></a>幻境有助于Tulpa创造吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">没有必然联系。在Tulpa的创造过程中，幻境可有可无的。但它们可能有助于给Tulpa的发展创造一个最佳环境，至少让宿主和Tulpa在塑造过程中有事可做。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-104"><a id="post-1739-_mjv9d0wisaec"></a>幻境有多大？</h2>
+<p class="has-text-align-center wp-block-paragraph"><a id="post-1739-_9k8ej23dbhq6"></a>幻境的大小完全取决于创造者的想象力。它可以是一个小草原，也可以横跨多个宇宙。幻境的大小只是一种偏好。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-105">我可以让Tulpa一直呆在幻境吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">确实可以，但如果他们想投影出来或者陪伴在你身边，就随他们吧。幻境确实可以作为Tulpa的家，但离开家的家门至少不应该锁上。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-106"><a id="post-1739-_7lkj9tocq9jj"></a>幻境可以在做梦的时候进入，或者成为梦境吗？</h2>
+<p class="has-text-align-center wp-block-paragraph"><a id="post-1739-_h100j5e63rsk"></a> 在梦中，梦境有可能就是幻境，但可能性不大。如果一个人能够做清醒梦，那么他就有可能进入幻境，并能与他们的Tulpa进行沉浸感极强的塑造对话，尽管这种情况非常不常见。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-107">幻境需要遵循现实物理法则吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">完全不用。幻境你想拥有什么法则就拥有什么法则。幻境完全没必要遵循现实的一点东西，如果遵循了，那也是创造幻境时候的思维定势。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-108"><a id="post-1739-_qr1eapuvon9y"></a>幻境一定得是设计好的吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">大多数人都会自己设计自己的幻境，但幻境可以自己生成，或者被设定为能够自己随机生成。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-109"><a id="post-1739-_jl8wd181x6to"></a>想要造一个好的幻境，我的描绘能力必须得很好吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">虽然适当的描绘确实有助于增加幻境的细节和复杂性，但这并非必要。幻境的主题和设计可以很简单，也能达到幻境应有的效果。缺乏细节的幻境甚至会鼓励你发展描绘，以获得更丰富的体验。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-110"><a id="post-1739-_dq1je9q69svt"></a>在幻境里能做什么？</h2>
+<p class="has-text-align-center wp-block-paragraph">想到什么就能做什么。幻境之所以是幻境，是因为他纯粹由想象力构成，没有任何限制，去做你想做的事情吧！</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-111"><a id="post-1739-_h5qsvj4bibq3"></a>我可以扩展幻境吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">幻境可以变成任何样子，当然也包括扩展。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-112"><a id="post-1739-_nibbme70uvil"></a>“幻境形象”是什么？</h2>
+<p class="has-text-align-center wp-block-paragraph">幻境形象只是宿主在幻境中的样子；当然，这种外形可以是任何东西，也可以只是宿主的身体外形。大多数人都会创造自己的幻境形象。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-113"><a id="post-1739-_sajb4wnxgnfd"></a>Tulpa的外形风格是否一定得遵守幻境的风格？</h2>
+<p class="has-text-align-center wp-block-paragraph">不用。Tulpa可以有他自己任意的外形风格，即便和幻境截然相反都可以，只不过难点在于能不能很好地描绘而已。</p>
+<hr class="wp-block-separator"/>
+<h1 class="has-text-align-center wp-block-heading"><a id="post-1739-_2j5kaqoo6muc"></a>性格塑造</h1>
+<h2 class="has-text-align-center wp-block-heading" id="sec-114"><a id="post-1739-_dpz99l16hie6"></a>必须要为Tulpa设定性格吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">不。无需预先赋予Tulpa个性，只要有足够的时间，他们就会自行发展出个性。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-115"><a id="post-1739-_495za0i01ym6"></a>给我的Tulpa设定性格会不会让他们发展得更快？</h2>
+<p class="has-text-align-center wp-block-paragraph">没有证据表明，为Tulpa预先设定性格可以让它们更快地发展，但对于某些人来说，这可能会让这个过程不那么麻烦。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-116"><a id="post-1739-_5scsozlluka5"></a>故意给我的Tulpa设定负面性格是好事吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">给 Tulpa 赋予“负面”性格常就像买了一辆新车，然后砸得坑坑洼洼的再赋予它所谓的“性格”。Tulpa 会像任何人一样自然就会产生缺点，故意给它们赋予“负面”性格只会增加负担。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-117"><a id="post-1739-_2i5xco34fxcv"></a>我可以赋予我的幻想朋友某种性格，让他们更愿意和我约会/发生性关系吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">从技术上讲，可以，但这并不能保证任何关系持续下去，并且这也是一种通过赋予他们一种倾向性的性格来培养他们的方式。如果他们希望和你建立关系，他们应该按照自己的意愿。<a id="post-1739-_qadrzhhs0xcp"></a></p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-118">偏移是什么？</h2>
+<p class="has-text-align-center wp-block-paragraph">偏移本质上是 Tulpa/系统成员以某种方式在某些地方发生变化，通常是他们的个性变化，无论是逐渐还是自发地，也无论是变得更好或更坏。偏移也同样适用于他们的外形。严格来说，每个人都会偏移，每个人都会随着时间而改变。（译者注：有逻辑的）偏移通常被视为 Tulpa 有意识的标志（译者注：我们更愿意理解为人格成熟的标志，开始变得立体化的表现。直接作为有意识的标志很难成立）。偏移不是坏事，为了成长和个性，应该鼓励它。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：有逻辑的偏移，指的是具有判断依据的偏移，即能理解进行偏移行为的动机，否则无法与脑补有效区分开）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-119"><a id="post-1739-_m3rv337yg759"></a>我的Tulpa和我拥有相似性格是坏事吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">不是，压根不是。同一个性格也能有不同的表达方式和表达的侧重点，再说，就算两个拥有截然相反的性格，并不是能证明Tulpa已经是个个体的证据。那些相似的性格表达出来总会有所不同的。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-120"><a id="post-1739-_u46vcuoovmhm"></a>我是否应该给我的 Tulpa 一个和我相反的性格，这样和我区分？</h2>
+<p class="has-text-align-center wp-block-paragraph">强迫一个Tulpa变成某人的对立面是不道德的，更别提这样做会引发多少问题。要想区分，Tulpa没必要成为和宿主相反的人；ht完全可以有共同之处。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-121"><a id="post-1739-_ag7ye3lmg98a"></a>设定 Tulpa 的性格需要详细到什么程度？</h2>
+<p class="has-text-align-center wp-block-paragraph">每个人的情况都不同，得看你觉得哪种创造的方式适合你。有些人可以不通过任何基础就创造一个Tulpa，有些人可能需要设定一些特征起步，有些人则需要详细描述肢体语言、特质、癖好等。然而，过度思考是不明智的。不要把时间花在单程幻想你的Tulpa在各种可能场景下的行为，因为真实情况多半不会按你想象的方式发生，更别提Tulpa还会偏移了。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：如果想设置但不清楚详细到什么程度，可以指设定一个大概的方向（如阳光开朗，冷酷等）（但后续仍然可能偏移））</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-122"><a id="post-1739-_9ifkgn6csiug"></a>如果Tulpa偏移到我不喜欢的性格怎么办？</h2>
+<p class="has-text-align-center wp-block-paragraph">很多人都会经历这种情况，但有时候生活就是这样。试着跟他们聊聊，问问他们为什么开始以这种方式行事。试着去理解他们，因为你肯定可以引导Tulpa往哪个方向偏移。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-123"><a id="post-1739-_tktvdfhgnxeh"></a>如果我的 Tulpa 偏移了，他的性格会有多大的变化？</h2>
+<p class="has-text-align-center wp-block-paragraph">这完全取决于具体情况，对于特定的情境都没有准确的方法来衡量。然而，不成熟的Tulpa通常会大幅度偏移以找到最适合他们的方法，而较成熟的Tulpa会逐渐像一般人自然地在生活中渐渐成长进步。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-124"><a id="post-1739-_tb3l9tqcsvmm"></a>我该如何改变Tulpa（我）不太喜欢或者不太好的性格？</h2>
+<p class="has-text-align-center wp-block-paragraph">和上面的答案一样，这取决于具体情况。但通常情况下，沟通是关键。表达您对他们行为的担忧，可能会询问他们为什么会这样做，或为什么要改变成这样，对他们要有耐心，而不是轻视。像对待朋友一样与他们合作，并给他们时间。记住：沟通是关键。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-125"><a id="post-1739-_sci40en7zr62"></a>我能给我的 Tulpa写背景故事吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">可以，但并不建议这样做。给Tulpa写背景故事会增加他们的负担。可能会让他们产生一些不好的记忆（译者注：比如悲剧，刀子类的剧情，可能会让Tulpa产生PTSD/CPTSD的症状，哪怕没有在现实发生过，但对ta来说像是真正经历过的。）会让他们感到沉重，或者让他们不得不离开一个对ta来说真实存在的世界，尽管那个世界从未真正存在过。这类似于创造一个投射体（虚拟来源），或是一个来源于小说的系统成员，现实生活中与之类似的是被称为投射体（现实来源）的东西。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：补充：可以写粗略的围绕着tulpa的认同写一些他们可能会做的事情（有过的经历）。但建议写正面的，或写中性（中立）内容，极度不推荐写负面内容。）</p>
+<p class="has-text-align-center wp-block-paragraph">其实，简单地描述性格和特点通常就足以让一些Tulpa产生意识。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：fictive（虚拟来源）和factive（现实来源）统称为投射体，他们不属于系魂范畴）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-126"><a id="post-1739-_5ck68i1a7w0z"></a>我可以基于虚拟角色设定Tulpa性格，但Tulpa实际上不是角色本人吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">是的，你可以完全以现成角色的单一性格作为Tulpa的原型，并且避免投射方面的问题。不过，这个界限有些模糊。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：不太建议这么做的原因是显然的：符号化的扁平叙事，既不适合分离认同，也不适合成熟的人格发展。）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-127"><a id="post-1739-_h3vbywt8zkqs"></a>在Tulpa发展出意识前赋予他们设定是自私的吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">从技术上讲，创造一个Tulpa本质上是自私的。是否预先决定他们的性格，与是否自私的问题并不相关，因为它从技术上讲已经是自私的了。重要的是什么方法最好，因为如果Tulpa不喜欢你最初赋予他们的性格，他们可以自行偏移。重点是，事先培养个性对你来说，会不会让你塑造更轻松，而不是把注意力放在这样培养个性符不符合道德，因为这最终并不重要。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-128"><a id="post-1739-_eopwcu5fusrg"></a>有什么方法可以鼓励偏移吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">与你的Tulpa对话，给他们介绍新的爱好或者朋友，并给予他们支持。人的性格会随着时间和经历而自行改变，但也可以引入新事物和新刺激，从而带来积极影响。更不用说，这对Tulpa的发展也有好处。</p>
+<hr class="wp-block-separator"/>
+<h1 class="has-text-align-center wp-block-heading"><a id="post-1739-_agu1yzudbrhu"></a>叙述/对话</h1>
+<h2 class="has-text-align-center wp-block-heading" id="sec-129"><a id="post-1739-_536r7nkwmo3c"></a>什么是叙述/对话？</h2>
+<p class="has-text-align-center wp-block-paragraph">叙述是一种将自己的思想专注力直接指向Tulpa的行为，这些想法通常是用语言表达的。这种方法也适用于说话说出声的情况。在Tulpamancy社区中，这被认为是培养Tulpa最有效的方法，因为你正在主动将注意力集中在他们身上，而在培养Tulpa时，这一点至关重要。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-130"><a id="post-1739-_gloqzzpynchf"></a>对Tulpa对话的内容是什么很重要吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">不，在对话中，数量比质量更重要。你甚至可以只是评价一下墙壁的颜色，这仍然有用。最重要的是把你的想法指向你的Tulpa，并希望ta能够听到你的话。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：建议能做到质量好的也顺便保持一下质量，数量可能在某种程度上，例如促进Tulpa创造，更重要，但是质量能为Tulpa起到引导人格发展的作用，也能是在某种程度上也很重要，建议有能力的双管齐下，没能力的也请尽量保持对话的基本的质量）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-131"><a id="post-1739-_ibsacvs7t77"></a>叙述可以理解为单方面的对话吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">并不是。就像叙述一样，宿主应该在表达时留给Tulpa留下回应的机会以刺激Tulpa思考。叙述不只是像旁白那样滔滔不绝，而更像是教授那样抛出问题的时候期待学生们偶尔的举手发言。在创造Tulpa时我们鼓励宿主像这样做。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-132"><a id="post-1739-_4gjklve40dpv"></a>怎么把心思一直放在Tulpa身上？</h2>
+<p class="has-text-align-center wp-block-paragraph">就像和人交谈一样，一个比较简单的方法是把你的思绪有意图地引导在Tulpa上，比如在叙述时穿插提及Tulpa的名字，比如“今儿个天气真不错，对吧[Tulpa的名字]？”或者直接让Tulpa参与对话，即使他们还没有成声。</p>
+<p class="has-text-align-center wp-block-paragraph">在给予Tulpa思考互动的机会的同时，这种体贴也可以更好地建立你们的感情。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-133"><a id="post-1739-_byxb4zji1dtb"></a>对话或叙述时缺话题了怎么办？</h2>
+<p class="has-text-align-center wp-block-paragraph">啊这，叙述可以是针对Tulpa的任何想法（通常像宿主的心声那样），甚至可以是类似阿巴阿巴的胡言乱语，只要注意力放在Tulpa上就可以。话题随意，量大于质，重要的是把想法传达出去。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-134"><a id="post-1739-_iv12v52hh7jo"></a>大声对话或叙述会更有效吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">这种经验是比较主观的，而且要特别考虑的是并不是每个宿主都有大量的时间和机会来大声叙述。当然大声叙述确实是有一些好处的，比如因为宿主和Tulpa交流方式的不同而更容易区分宿主和Tulpa的想法，让交流变得更加“具体”。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-135"><a id="post-1739-_mdtykn7hz6yq"></a>我大概每隔多久对话或叙述一<strong>次</strong>好？</h2>
+<p class="has-text-align-center wp-block-paragraph">尽可能多地叙述，或者一有闲下来的机会就叙述。用心声叙述的的好处是你几乎可以在任何非完全需要你聚精会神的活动中这样做。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-136"><a id="post-1739-_c7nyf8xiu7xv"></a>在对话或叙述时老是分心怎么办？</h2>
+<p class="has-text-align-center wp-block-paragraph">这个问题没有一劳永逸的答案，但是可以尝试一些减少分心的方法。比如选择一个安静无干扰的环境进行叙述，或者设置提醒闹钟以继续和Tulpa交谈，还有在叙述前进行短暂的冥想等等，把这些方法结合起来后分心的情况通常会少很多。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-137"><a id="post-1739-_nmm3hit73fps"></a>我只能在主动塑造的时候对话吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">对话可以在几乎任何时间和任何地点进行，不像主动塑造那样需要坐下来并且专注于Tulpa。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-138"><a id="post-1739-_8vm1tp1hvcdw"></a>我总是忘记对话，该怎么补救？</h2>
+<p class="has-text-align-center wp-block-paragraph">这是许多Tulpamancer的常见问题，一个常见的解决方案是随身携带一些能够提醒你想起Tulpa的东西。像是手机壁纸、首饰、手上画的图案、便条纸、每日手机提醒/闹钟，或者让朋友提醒你（如果他们可以安全地了解并已经知道你是多意识体）等，都可以作为提醒你记得对Tulpa对话的提示。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-139"><a id="post-1739-_yuqo4vsbgdpb"></a>我需要避免对话时告诉Tulpa负面的事情吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">大多数情况下，Tulpa理解他们的宿主（甚至他们自己）会有糟糕的日子、糟糕的感觉和糟糕的想法。当然，这并不是仅仅对Tulpa倾诉负面事情的借口，但大多数Tulpa完全有能力体验到宿主所感受到的负面情绪，因为他们与宿主共享大脑和身体。对Tulpa屏蔽所有负面情绪并不能帮助他们成长和适应现实，因为负面情绪只是现实的一部分。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：这个问题的关键点并不在于回答的所处，应该在于负面的事情会否影响到Tulpa。我的看法是，应该不太会，只要对Tulpa表述希望他们理解这是现实的，并鼓励Tulpa有一个坚韧的内核去应对这些事情，而不是认为这些事件是自身的无能（等）。）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-140"><a id="post-1739-_2f96prkt320j"></a>在Tulpa成声甚至成熟之后，我还需要对话吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">不一定，但是你的Tulpa可能会感激你时常想着他们并和他们交谈，即使他们在没有这些的情况下也能维持自己的存在。出于关心，你应该定期和你的Tulpa交谈，并让他们参与到你的生活中。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：多关心也可避免遗忘和消散（虽然tulpa会主动，但交流少可能会让t觉得和h和ta的生活有割裂感（形同陌路））</p>
+<hr class="wp-block-separator"/>
+<h1 class="has-text-align-center wp-block-heading"><a id="post-1739-_cbd3jnpxk5uj"></a>成声</h1>
+<h2 class="has-text-align-center wp-block-heading" id="sec-141"><a id="post-1739-_fu5g8qmo3rsb"></a>什么是成声？</h2>
+<p class="has-text-align-center wp-block-paragraph">成声是一种使Tulpa在脑内与宿主进行言语上的交流的技能。但不要把它与听觉投影相混淆：听觉投影指的是产生能够从外部听到Tulpa声音的幻觉。而成声更倾向于理解他们的意思。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-142"><a id="post-1739-_itd5eq3sab54"></a>Tulpa成声大概需要多长时间？</h2>
+<p class="has-text-align-center wp-block-paragraph">时间的差异很大，但对于大多数人来说，通常需要一两周以上。社区刚刚起步时，Tulpamancer们通常需要更长的时间才能使Tulpa成声。有些Tulpa只需几天就能学会发声，有些需要几个月，而据报道，有些人甚至需要数年时间才能听到他们的Tulpa。造成这种情况的因素大多未知，但可能是由于心态、方法的变化或无法衡量的个人因素造成的。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：此时间标准观点为英语母语区的观点，中文母语区的成声时间相比更长）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-143"><a id="post-1739-_rlytps8axyq8"></a>Tulpa直到成声后才有意识吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">并不是。没有成声的Tulpa并不意味着没有意识，在通常的情况下可能这并不是他们习惯的沟通的方式。成声确实是Tulpa有意识的一个标志，但并不意味着只有成声后Tulpa才有意识，这点是因人而异的。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-144"><a id="post-1739-_ya0w9drcis5c"></a>最高效的成声方法是什么？</h2>
+<p class="has-text-align-center wp-block-paragraph">高效与否是比较主观的，将Tulpa通过系统性地训练成声最常见的方法是对话，将想法指向他们并期望他们回应，比如宿主向Tulpa详细描述周围的环境。为了进一步练习，宿主也可能问他们的Tulpa“你对XXX怎么看？”重要的是尽可能多地让Tulpa参与讨论并倾听他们回应。宿主甚至可以问一些类似（译者注：“意大利面拌四十二号混凝土好吃吗？”）的开放式问题来激发Tulpa的思考，从而让Tulpa进一步成长。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-145"><a id="post-1739-_jd9quvq6vu72"></a>救，我已经试过了让我的Tulpa说话，但是ta什么也不说！</h2>
+<p class="has-text-align-center wp-block-paragraph">不仅Tulpa需要说话，宿主也需要倾听。两者都必须参与成声练习，才能真正取得进展。很有可能你在说话，却没有在倾听Tulpa，或者你使用的方法对你来说不起作用。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-146"><a id="post-1739-_2wdmnonbi348"></a>我的Tulpa很少说话，这是一个大问题吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">有时候，Tulpa可能没什么话要说，或者他们可能因为缺乏关注而逐渐不活跃。如果他们以前经常说很多话，但现在不再说那么多了，最好和他们交谈，问问他们是否有任何问题，如果有的话好好帮助他们。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-147"><a id="post-1739-_bdtycygro72p"></a>很快我们就没有话题可以对话了，我该怎么办？</h2>
+<p class="has-text-align-center wp-block-paragraph">如果闲聊不是你们任何一方的爱好，可以试着找你们都感兴趣的话题，比如开放式的话题，以及能够激发深入对话的话题。这也有助于你的Tulpa对许多话题形成自己的看法。也可以花点时间反思最近在你们生活中发生的事情，问问你的Tulpa对日常事件的感受或看法。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-148"><a id="post-1739-_64vptb5s8m6a"></a>有时候我觉得好像听到了Tulpa的思维，但不确定。那真的是我的Tulpa吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">如果你，宿主，突然产生了一个不知道是否属于你的想法，问问你的Tulpa。问问ta这个想法是不是来自ta。如果ta说不是，那就不是；如果ta说是，那就是。信心和相信是很重要的，相信你的Tulpa；怀疑是造Tulpa的毒药。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-149"><a id="post-1739-_9akbzezgtnfd"></a>我担心我在强迫Tulpa说话，我该怎么确定？</h2>
+<p class="has-text-align-center wp-block-paragraph">学舌，也就是题目所说的强迫Tulpa说话，你必须刻意地操控Tulpa。如果你没有刻意地做，那就不是学舌。同样地，信任很重要。问问你的Tulpa所听到的是不是来自ta，并相信ta的答案。ta对你没有撒谎的必要。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-150"><a id="post-1739-_lp3s33oddeoh"></a>学舌是什么？</h2>
+<p class="has-text-align-center wp-block-paragraph">学舌本质上是模仿Tulpa说话，通常是为了培养Tulpa的声线。发展良好的Tulpa可以抵抗学舌，但通常很多Tulpamancer会怀疑他们的Tulpa是不是真的说话了，是不是只是自己在控制，这被称为“学舌恐惧症”。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-151"><a id="post-1739-_jrxbbzczt9k5"></a>如果我对他学舌过度了会怎么样？那会影响我的Tulpa成声吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">这个问题就是“学舌恐惧症”的一种表现，也是一种怀疑。过度学舌是不适宜的，因为这可能会形成一个令人讨厌的习惯，而且会让你更难区分Tulpa和你的学舌。以及，学舌必须是有意的。Tulpa在成熟后会抵触你的学舌模仿，向你证明他们并非你操纵的傀儡。一般来说，学舌应该要适度而行。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-152"><a id="post-1739-_z3jsype4ybo9"></a>我的 Tulpa 说话时声音很小，这正常吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">在成声的过程中，Tulpa 起初声音很小是很常见的。他们可能只需要通过时间和练习来进一步发展他们的声音，这并不需要感到担忧。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-153"><a id="post-1739-_7q2navquq893"></a>我该怎么做让我的Tulpa更容易成声？</h2>
+<p class="has-text-align-center wp-block-paragraph">倾听、在线寻找现有的声音作为基础，以及与他们一起练习并保持耐心通常会有效。一些人发现寻找声音片段作为基础类似于个性塑造会有所帮助。播放双耳节拍、白噪声、粉红噪声或棕色噪声也可能有助于更清晰地听到他们的声音。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-154"><a id="post-1739-_gvb91ywwwx4"></a>我不用文字思考，这会影响Tulpa讲话的能力吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">那些以概念或图像思维的人被称为Episodic Thinker（情节型思维者），而那些通过内心对话或文字思维的人则被称为Diachronic Thinker（历时型思维者）。有些人可能在这两者之间找到一个中间地带，具体取决于情境。在 Tulpamancy和特别是在成声训练中，Tulpamancer 可能会因为与 Tulpa 共同发展声音而更多地采用历时型思维，或者同时保留情节型思维，甚至学会在两者之间来回切换。情节型思维者的成声训练可能会比历时型思维者慢一些，但这也不一定，具体情况因人而异。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-155"><a id="post-1739-_un9tokwfmumf"></a>我该怎么做来倾听我的Tulpa？</h2>
+<p class="has-text-align-center wp-block-paragraph">Tulpamancer 在训练成声时常犯的一个错误是不仅忘记倾听，还会以一种让 Tulpa 的思想更难被听到的方式进行训练。在进行主动引导的冥想时，有些人采用的是“空灵冥想”，以清除所有思维，包括 Tulpa 的思想。要听到你的 Tulpa，保持自己的思想安静，但不要完全消除内心的杂念。专注确实有帮助，但不要过度。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-156"><a id="post-1739-_qxj9tqxeg95m"></a>我感觉我就是在自言自语，这是正常的吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">当一个Tulpa仍然在发育时，他们可能没有任何存在感或给人一种“异己”的感觉。虽然对于一些人来说，无论他们的Tulpa发展的多成熟，有些Tulpamancer还是无法从他们的Tulpa身上感受到这样的感觉，但这并不意味着你的Tulpa没有意识。所以是的，这是相当正常的。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-157"><a id="post-1739-_rbneep8wje0"></a>我家Tulpa的心声跟我一模一样，很难区分开来，我们要怎么解决这个问题呢？</h2>
+<p class="has-text-align-center wp-block-paragraph">Tulpa的心声和宿主一模一样是一个很常见的问题，但这种情况往往会随着塑造和进一步训练声线而改变。如果你的Tulpa说了些你不确定的话，请直接询问他们，并相信他们的回答。你甚至可以花些时间帮他们改变心声声线。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-158"><a id="post-1739-_mhqnhzahhlbi"></a>我受到侵入性思维的困扰并且我把他们与我的Tulpa搞混了。我该怎么分辨出谁是谁？</h2>
+<p class="has-text-align-center wp-block-paragraph">问问他们。观察他们的第一反应，是否真心实意的这么说。侵入性思维往往会动摇人的内心并攻击他们的信仰，通常Tulpa 不会做出类似的行为。如果他们告诉你是否是他们，请相信他们所说的。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：侵入性思维很多情况下不能表现出较强的自主思维和强逻辑性思考，也可以从这个方面入手分辨）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-159"><a id="post-1739-_mmct44bnc600"></a>我会两种语言。我的 Tulpa 会说哪种语言？</h2>
+<p class="has-text-align-center wp-block-paragraph">他们会使用你能掌握的任何语言，但很可能使用你最流利的语言。他们可能会在两种语言之间交替使用，或者只使用其中一种语言，但只要你能理解他们，这些语言的选择应该并不是特别重要。</p>
+<hr class="wp-block-separator"/>
+<h1 class="has-text-align-center wp-block-heading"><a id="post-1739-_30fyl3n4bg1a"></a>描绘</h1>
+<h2 class="has-text-align-center wp-block-heading" id="sec-160"><a id="post-1739-_7du69fz5yk5k"></a>描绘是什么？</h2>
+<p class="has-text-align-center wp-block-paragraph">描绘是一种通用的技能，指的是通过回忆或想象，在脑海中形成图像的能力。例如，你可以想象一棵蓝色的苹果树生长在一个漂浮的岛上。很明显这种树不可能真实存在，但你“看见”的是脑中的精神意象。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-161"><a id="post-1739-_ferhwgrqux4x"></a>描绘对于创造Tulpa来说是必需的吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">完全不是！Tulpa 可以仅仅以声音或思想的形式存在，形态只是表达或呈现的一种方式。Tulpa 的核心是意识，而不是外形。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-162"><a id="post-1739-_dhy2ipw2tt2a"></a>如果我不擅长描绘，会影响 Tulpa 的创造吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">因为外形形态也不是必须的，所以，如果你只是更关注你的Tulpa的感知意识和个性的发展，而不是形态或幻境的话，其实连描绘都不需要了。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-163"><a id="post-1739-_frdn9bkqp00k"></a>Tulpa的“形态”是什么？</h2>
+<p class="has-text-align-center wp-block-paragraph">Tulpa 的形态是他们在意识中呈现的虚拟身体。这种形态可以是任何你能想象到的东西，不需要与现实相符。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-164"><a id="post-1739-_xjbmex3xkhbm"></a>我必须给我的Tulpa一个形态吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">完全不用。Tulpa 不需要形态就可以发展。如果你想给他们形态选择的机会，他们就可以在意识发展过程中自行创造一个形态，或者你也可以为他们设定一个暂时的形态。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-165"><a id="post-1739-_6qf0yemvej88"></a>借鉴已经存在的形象来创造我的Tulpa形态可以吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">如果处理得当，也不是不可以。没错，Tulpa 可以拥有任何形态，但只要他们不用被迫表现得像他所用的形象来自的角色，并且他们可以随时改变它，那么就不会有问题。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-166"><a id="post-1739-_tsyu1v1gkeux"></a>我的Tulpa的形态必须是人类的或现实存在的外形吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">不。Tulpa 可以变成任何你能想象到的形态，可以是任何东西，甚至是无生命的物体。Tulpa 当然可以变成人类形态，但这东西没人规定。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-167"><a id="post-1739-_eakz6a7w3i38"></a>我很难描绘我的Tulpa的某些细节，比如脸部，我该怎么办？</h2>
+<p class="has-text-align-center wp-block-paragraph">研究面部或任何让你苦恼的事情。如果适用的话，研究一下你的 Tulpa 想要什么样的面孔/部位，或者如果你是一个不错的艺术家，试着勾勒出你的 Tulpa 的理想形态。如果你不擅长艺术，你可以尝试 pircrew 或其他角色创建者等网站，甚至像《模拟人生》这样的电子游戏也非常精致，允许玩家创造他们喜欢的任何人形生物。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-168"><a id="post-1739-_fu6usvhc7bmd"></a>每当我看到我的Tulpa时，他们的形态都是不一样的，我该如何保持他们的形态不变？</h2>
+<p class="has-text-align-center wp-block-paragraph">如果你的 Tulpa 有一个具体的形态，那么最好的办法就是为它们写一份参考表。如果你擅长绘画，可以像画人物一样画一张参考图；一定要以不同的角度，甚至不同的表情来画它们。细节很重要。如果绘画不是你的强项，你可以尝试在线或像《模拟人生》等游戏中的角色创建器（如果你的 Tulpa 是人形的话），或者，你也甚至可以详细地找个地方写下来它们的形态应该是什么样子。同样，在你最终习惯它们的形态之前，记下细节对于保持 Tulpa 的形态稳定直到至关重要。<a id="post-1739-_in91irrniv3u"></a></p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-169"><a id="post-1739-_8njmm0rfmhw6"></a>我用卡通或简单的风格来描绘我的Tulpa会不合适吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">完全不会。能代表Tulpa自己的不是他们的形态，拥有火柴人形态的 Tulpa 的 Tulpamancer 和拥有某种精心设计的神灵形态的 Tulpa 的 Tulpamancer之间相比，并不逊色。如果你的 Tulpa 更喜欢卡通化的形式，那绝对没有坏处。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-170"><a id="post-1739-_cv4iibai2r59"></a>Tulpa有了形态后会发展得更快吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">如果 Tulpa 具有你可以放心投入专注力去塑造的形态，那么创造Tulpa会更容易，但从根本上来说，并不一定更快。不过，过程越简练，Tulpa 的创造速度就越快。（译者注：因人而异）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-171"><a id="post-1739-_6m7sz9ctoanf"></a>操控是什么？</h2>
+<p class="has-text-align-center wp-block-paragraph">操控是指 Tulpamancer 故意移动Tulpa，操纵他们执行某样动作，通常是为了让 Tulpa 在刚拥有形态时习惯移动自己的身体。本质上是相当于在视觉效果上的学舌。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-172"><a id="post-1739-_xfts5b4qpnu5"></a><a id="post-1739-_mg2eibg2rtbu"></a>如果我无意中移动了我的Tulpa 怎么办？</h2>
+<p class="has-text-align-center wp-block-paragraph">要操纵，就必须有某种意图。就像学舌一样，你知道自己在做这件事，但如果你不知道或没有意识到，那么你就不是在操纵。如果你不确定，那么你仍然不是在自己做这件事。这可能只是侵入性思维的结果，又或者答案其实很简单：就是你的 Tulpa 正在自行移动。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-173"><a id="post-1739-_upvarrg44pz"></a>我该怎么操控Tulpa来帮助发展？</h2>
+<p class="has-text-align-center wp-block-paragraph">它对发展帮助不大，但操控可以用来了解你的 Tulpa 在其形态下的动作。它也可以用来教 Tulpa 如何操作自己的形态，如果他们因为某种原因不知道的话。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-174"><a id="post-1739-_unlcytttfufe"></a>如果Tulpa只是站在那里不动是否应该操控他们？</h2>
+<p class="has-text-align-center wp-block-paragraph">这完全是个人的选择。实际上，操控对 Tulpa 并没有害处，但从一些人的观点来看，强行移动他们的 Tulpa 可能有点不礼貌。这完全取决于你的个人情况。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：偶尔几次操控对 Tulpa 并没有害处，但长期操控可能会让宿主日后增加怀疑自己在操控Tulpa的可能，或演变成傀儡的可能）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-175"><a id="post-1739-_lfi3yaxtunv9"></a>如果我过多地操控我的Tulpa，会不会导致他们永远无法独立行动？</h2>
+<p class="has-text-align-center wp-block-paragraph">这是一种“学舌恐惧症”的表现，也称为“傀儡恐惧症”（？）。频繁操控不推荐，因为这可能会变成一种习惯，而这种习惯很难摆脱。尽管操控有时可以提供帮助，但过度操控可能会成为问题。然而，一旦Tulpa发展到一定程度，他们可以自主行动，而且大多数情况下，Tulpa可以抵抗被操控的情况。因此，这通常不是大多数人的问题。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-176"><a id="post-1739-_p2a6wgcy9h1n"></a>我该如何提高我的描绘能力？</h2>
+<p class="has-text-align-center wp-block-paragraph">要提高描绘能力，最重要的是练习。本Tulpamancy 指南中有一些练习可以帮助那些天生不擅长描绘的人。艺术创作者和具备创造性的人通常对描绘有帮助，但通过足够的训练，具备创造性的人和不具备创造性的人之间的差距可以缩小。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-177"><a id="post-1739-_eb0pjilksld6"></a>如果我完全无法描绘该怎么办？只能看到一片黑暗！</h2>
+<p class="has-text-align-center wp-block-paragraph">如果你完全无法描绘，可能你有“心盲症”这种情况，即几乎或完全无法在脑海中描绘图像。即使有这种情况，Tulpamancy 中的实践者仍然能创造出 Tulpa；<a href="https://www.reddit.com/r/Tulpas/comments/95faxb/possible_first_sighting_with_total_aphantasia/">甚至有些人因为 Tulpamancy 而首次体验到描绘</a>。总之，无论是否能描绘，你仍然可以创造一个 Tulpa。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-178"><a id="post-1739-_ldcsrqchu9ai"></a>我的描绘能力是否能衡量我的 Tulpa 发展了多少？</h2>
+<p class="has-text-align-center wp-block-paragraph">不是的。代表一个 Tulpa 不仅仅是它的形象，再者，他的意识与他的形象完全无关，除非你看到它自己改变了形象，这才可能是意识的迹象。即使你拥有极佳的描绘能力，你的 Tulpa 也可能一点意识都没有。</p>
+<hr class="wp-block-separator"/>
+<h1 class="has-text-align-center wp-block-heading"><a id="post-1739-_vf4xm6s2mifr"></a>并行处理</h1>
+<h2 class="has-text-align-center wp-block-heading" id="sec-179"><a id="post-1739-_c745x8531h6s"></a>什么是并行处理？</h2>
+<p class="has-text-align-center wp-block-paragraph">本质上说，并行处理这种能力，能让Tulpa和宿主或两个及以上的系统成员，能够独立思考互不影响。例如：Tulpa可能在思索着宿主做的梦，而宿主可能在想早餐要吃什么。并行处理同时也代表了系统中的成员拥有独立的记忆（只独属于一个系统成员，而其他系统成员没有的记忆）。</p>
+<p class="has-text-align-center wp-block-paragraph">并行处理包括，宿主和Tulpa能同时体验到不同的感官感觉。并行处理还有助于Tulpa独立，因此并行处理算是种在某种程度上不可少的能力。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-180"><a id="post-1739-_vehevcfwv27s"></a>有人说并行处理压根就不可能，是这样吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">有些人按自己的经历回答是可以的，而有些人则不这么认为。这似乎得见仁见智，还得要用事实说话。甚至从科学的角度，因为缺乏对Tulpamancy的研究，看似是不可能的。但目前又有谁真正知道呢？说老实话，这都不重要。</p>
+<p class="has-text-align-center wp-block-paragraph">不过需要注意的是，虽然已经有研究推翻了人类真正实现一心多用的概念，但这些研究并没有考虑多意识体实现一心多用的可能性。并行处理和一心多用也并不是同义词。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：在这里其实我们会更多关注结果而非过程：也就是h和t是否拥有在一段（可以用比较大的单位计算的）时间内互不干扰的完整考虑两件事情的能力，而不是在任意ht中两者的思维同时活跃的能力。实际上对于后者，确实有研究指出人脑结构不支持这么做。这种情况下，实际的并行思考图景更像是在两件事情中以极快的速度切换，x就比如，我在编写这段文字的时候同时在与系统内的成员聊天。）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-181"><a id="post-1739-_3mh278gpbhov"></a>并行处理和一心多用是一码事吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">顾名思义，并行处理是指两个或更多的系统成员可以同时进行思考。相反，一心多用的定义是一个人在不降低效率的情况下同时做多项任务。并行处理与一心多用不同，并行处理是一个系统中<strong>不止一个人</strong>同时思考，而不是简单的一个人同时做多件事。因此，嗯，不是一码事，并行处理和一心多用是不同的概念。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-182"><a id="post-1739-_aaarq2kvb33u"></a>并行处理能增强脑力吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">根据社区里不同成员的说法，并非如此。只有放在一件事情上的精力和专注力是有限的，创建Tulpa并不会增加它们的容量。理论上，精力和专注力可以被分割开使用和共享，但永远不会真正扩大。注意力是有限的资源，就只能这么分散着用。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-183"><a id="post-1739-_ynb1crtk6qos"></a>并行处理很有必要吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">无论你是否相信人类有能力按照社会对并行处理的定义进行真正的并行处理，Tulpa都必须具备一定的独立思考能力，这样才算得上是条生命，即使在一个系统中一次只能有一个人进行思考。因此，在造Tulpa的层面上说，有必要。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-184"><a id="post-1739-_vkd1u8ms94ia"></a>记忆隔离是什么？</h2>
+<p class="has-text-align-center wp-block-paragraph"><a id="post-1739-_8m4bnr3d074l"></a> 记忆隔离是在一个系统中，人与人之间将某些记忆分开的能力。有了这个能力，不是创造记忆的人，或未被允许访问记忆的人就没办法记住它，就好像他们并没有亲眼目睹一样。通常情况下，对于Tulpamancer和他们的Tulpa来说，记忆隔离不会与生俱来，必须得练过才行。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-185">造Tulpa必须得记忆隔离吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">造Tulpa根本不需要记忆隔离，那些训练过记忆隔离的人（译者注：基本上）都说记忆隔离有其弊端，尤其是涉及到交换的时候。因此，并没有多少人在很大程度上训练记忆隔离，只是在一定程度上会有进展而已。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-186"><a id="post-1739-_pvif2s6e2ddj"></a>并行处理对我有好处吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">有些人表示，并行处理让他们和他们的Tulpa能够同时处理多项任务，并且作为一个团队，做事能变得更高效。例如：同时处理多个问题。然而，你的经历可能会有所不同，因此不能够就因为这个能力，来成为你创造Tulpa的唯一理由。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-187"><a id="post-1739-_yprhqdq8gtt0"></a>并行处理还能做什么？</h2>
+<p class="has-text-align-center wp-block-paragraph">除了能让Tulpa独立行动和思考之外，它实际上只是增加了项功能，但却是个基本功能。要与你的Tulpa对话，你们双方都需要为自己的回答进行思考，尤其是些深奥的话题。然后才是一心多用，比如解决问题，或者Tulpa在幻境里独立行动，等等。归根结底，并行处理是有好处的。</p>
+<hr class="wp-block-separator"/>
+<h1 class="has-text-align-center wp-block-heading"><a id="post-1739-_ijj2tgsurtxb"></a>投影</h1>
+<h2 class="has-text-align-center wp-block-heading" id="sec-188"><a id="post-1739-_5ua3tvr28c3r"></a>什么是投影？</h2>
+<p class="has-text-align-center wp-block-paragraph">投影本质上是利用五种基本感官，主动地诱导形成幻觉，以在现实世界中展示出Tulpa，并能和他们互动，如同真实的实体或个体。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-189"><a id="post-1739-_4pxk27y4narv"></a>照你这么说，Tulpamancer是故意让自己变成精神分裂症患者的咯？</h2>
+<p class="has-text-align-center wp-block-paragraph"><strong>并不是的。</strong>精神分裂症远不止有幻觉，而且精神分裂症不是一个人自己想给就能给到的疾病，更不用说Tulpamancer感受到的幻觉是百分百自主控制的且无害的，与精神分裂症患者经历的可怕幻觉完全不同。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-190"><a id="post-1739-_1xxxj9r5gbld"></a>投影有哪几类？</h2>
+<p class="has-text-align-center wp-block-paragraph">总共有五种，分别对应五种基本感官：视觉、触觉、嗅觉/气味、听觉和味觉投影。每种感官的投影的练习成功所需的时间通常不同，因为有些更难以幻觉化，或者相对更复杂。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-191"><a id="post-1739-_511sqvufg4pl"></a>投影和描绘/成声的区别是什么？</h2>
+<p class="has-text-align-center wp-block-paragraph">描绘/成声都是在脑内呈现的，但投影物是要放到现实世界的。它与物理层面相互作用，本质上是一种自我诱导的良性幻觉。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-192"><a id="post-1739-_8fw8g66bd0i7"></a>Tulpa能被投影得有多真？</h2>
+<p class="has-text-align-center wp-block-paragraph">虽然很少有Tulpamancer能投影得很生动，但据那些人说，能生动到无法忽视，或者他们的身体会对他们的Tulpa产生生理反应。例如，如果宿主撞到他们的Tulpa，身体就会被撞得后退；如果他们的Tulpa体型很大，他们就会感觉连地板都会产生挤压变形。当然，这些都是传闻，具体情况因人而异。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-193"><a id="post-1739-_3gcegoieztu4"></a>要练成投影得花多久？</h2>
+<p class="has-text-align-center wp-block-paragraph">早期社区里，Tulpamancer更注重练投影，而不是附体/交换。在那个时代，一个Tulpamancer通常需要几个月甚至更久，才能在投影的方面有进展，至于交换就得更久了。随着社区发展，当中的角色的确变了，但大家的共识是，投影现在是最难掌握的技能，甚至比交换更难。也就是说，练习投影没有具体的时间。但毋庸置疑，要想练成，下功夫是少不了的。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-194"><a id="post-1739-_mh1q7rjx7blz"></a>投影只能用在Tulpa上吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">当然不是，投影可以用在任何你能想到的东西，把他们放在现实世界里。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-195"><a id="post-1739-_sxllbwkae4b0"></a>五感投影我有必要都得练全<strong>吗</strong>？</h2>
+<p class="has-text-align-center wp-block-paragraph">没必要<a id="post-1739-_b5lsfxvf5zix"></a>。虽然说，是有可能将五种感官的投影放一块相互促进练习，因为得创造出更逼真的成像来欺骗你的大脑。但你可以一次只专注于一种感官。例如：从视觉投影开始，然后转到触觉投影，或者随便按哪个顺序来。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-196">我跟我的Tulpa得先从哪种感官下手去练？</h2>
+<p class="has-text-align-center wp-block-paragraph">都行。通常，练了一个，其他感官的投影也能有所进步。触觉投影可能促进嗅觉/味觉投影，嗅觉/味觉投影可能促进听觉投影，等等。练习投影没有明确的顺序。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-197"><a id="post-1739-_m0xas6lplfv7"></a>我可以不练投影吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">当然可以不练，像Tulpamancy的其他技能一样，大把可选择性练习的技能。这里说的投影也是当中之一。如果你的Tulpa确实不想练或者学投影，也绝对没什么不好的地方。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-198"><a id="post-1739-_lxpwj8q42jvl"></a>在我学会投影之后，我可以想投就投，想不投就不投吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">可以，但有些Tulpamancer说，在练得不错了以后，问题就来了，解除不了投影，因为这已经成了他们的第二天性，导致他们的Tulpa在任何时候都会自然而然地被投影出来。但也没有人说过这种体验一点都不好。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-199"><a id="post-1739-_m71cr6at33nf"></a>投影会有坏处吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">得看具体情况，但对大多数人来说，会投影还是很棒的。几个让人觉得不好的地方就是，如果你有先天性精神疾病，容易引起幻觉，那么投影就有可能会让幻觉更生动，又或者因为你Tulpa的外形展现在了现实，会导致闹些什么不愉快，举例就是，如果你的Tulpa有地方带了火的外形，你可能会不经意间被灼烧感折磨。如果你的Tulpa坐在你身上或在你身上打滚，再加上用了比较重的外形，有可能会有被压扁的感觉。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：有风险，一部分人可能会过度联系视觉，听觉投影，尽可能模拟真实容易让人分不清幻觉和现实。如果真有幻觉结合侵思可能会生成一些恐怖的幻觉掉san）</p>
+<hr class="wp-block-separator"/>
+<h1 class="has-text-align-center wp-block-heading"><a id="post-1739-_9gn785b7j31s"></a>附体</h1>
+<h2 class="has-text-align-center wp-block-heading" id="sec-200"><a id="post-1739-_jeo6evi58ekk"></a>什么是附体</h2>
+<p class="has-text-align-center wp-block-paragraph">不要与交换混淆，附体是 Tulpa 控制宿主身体并与外部世界互动的一种能力。在 Tulpa 控制身体时，宿主仍然能够感知身体的感官，并保持与身体的连接。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-201"><a id="post-1739-_vdcd41uv5anh"></a>所以这类似于恶鬼上身吗？</h2>
+<p class="has-text-align-center wp-block-paragraph"><strong>不是。</strong>在绝大多数情况下，附体是双方完全自愿的。一些例外情况中，Tulpa 可能会出于保护或自卫的目的而附体，例如为了阻止宿主自我伤害或自杀，或者当宿主做出可能伤害自己或他人的行为时。无论如何，这些情况都是为了保护而非恶意。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-202"><a id="post-1739-_onuz7oaoof5h"></a>宿主可以随时重新拿回控制权吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">通常情况下是可以的。但不过，如果一个Tulpa在附体方面的技巧足够高超，以至于是可以阻止宿主重新获得控制权的，但这种情况很少见。在最初训练附体时，宿主通常很容易无意中重新获得控制权，而不是反过来。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-203"><a id="post-1739-_syw7orfp2y5c"></a>Tulpa可以附体多长时间？</h2>
+<p class="has-text-align-center wp-block-paragraph">取决于Tulpa在附体方面的技巧成熟程度。有些Tulpa可以随心所欲地附体很长时间，而有些则几乎只能附体几分钟。因情况而异。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-204"><a id="post-1739-_uh1wnlue1soo"></a>附体和交换有什么区别？</h2>
+<p class="has-text-align-center wp-block-paragraph">在交换过程中，宿主与身体的感官断开连接，并且在交换出去时不必保持意识。他们可以退入幻境，像Tulpa一样投射自己，或者简单地进入一种无意识或不活跃的状态，直到他们准备好再次回到前台。而在附体中，宿主仍然与身体保持连接，但基本上变成了旁观者，旁观Tulpa所做一切举动。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：交换的情况各不相同，可以参考t家文章。最明显的区别在于交换后宿主退进后台）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-205"><a id="post-1739-_ustq9r1qg6zd"></a>我是否需要通过冥想和解离来让Tulpa附体？</h2>
+<p class="has-text-align-center wp-block-paragraph">完全不必。在国外社区的早期，人们认为解离是交换和附体的必要条件，但存在一些方法可以在不需要学习解离的情况下进行附体，解离是学习附体/交换中更为繁琐的部分。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：这里的解离指多技能树上的一种技能，不是病理性的那种）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-206"><a id="post-1739-_udn1gj73sc3g"></a>宿主被Tulpa附体时会有什么感觉？</h2>
+<p class="has-text-align-center wp-block-paragraph">通常情况下，宿主变成了一个简单的旁观者，他们报告说可以看到自己的身体在没有他们有意识地输入任何动作的情况下移动。他们可能会有一定程度的解离，对周围环境的意识减少，但总体上，他们仍然能感觉到身体正在经历的任何刺激。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-207"><a id="post-1739-_nwhdltu7rdmq"></a>Tulpa在附体期间会经历什么？</h2>
+<p class="has-text-align-center wp-block-paragraph">Tulpa在附体期间会与身体的感官联系起来，通常成为系统中主导的意识流，因为他们的思想变得更加突出，而宿主的思想则倾向于退到背景中，以便于Tulpa更容易地继续控制身体。一个很好的类比是身体就像一辆车，宿主通常是驾驶员，但当Tulpa附体时，宿主和Tulpa交换座位，Tulpa变成了驾驶员，而宿主则坐在旁边看。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-208"><a id="post-1739-_uzyyv2kwya0t"></a>附体难学吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">因人而异。有些系统在两个月内就能学会附体，而有些可能需要多年的投入和练习。这可能取决于使用的方法、先天因素以及许多其他事情。尽管在最近的时间里，随着新方法的创造和社区心态对附体时出现的异常和变化更加开放，Tulpamancer和他们的Tulpa学习附体所需的时间已经减少了。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-209"><a id="post-1739-_i3j8ufvyeyno"></a>附体可能出现什么问题？</h2>
+<p class="has-text-align-center wp-block-paragraph">长时间附体可能会导致意外的交换，这取决于个人看法，可能是一件好事。其他问题包括宿主在长时间附体后可能会有一定程度的解离，可能出现头痛（这在Tulpamancy中很常见）和疲劳，融合或甚至导致意外混合。然而，除了头痛和/或疲劳以及混合，这些问题会出现也是非常罕见，通常对大多数人来说并不是问题。如果不小心交换了，想换回去也是很简单的。而疲劳/头痛可以通过休息来解决。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：而混合可以通过回忆认知锚点等方式解决，具体可以看：<a class="local-link" href="post-1650.html">交换体验和心得整理 – Tulpa之家</a>）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-210"><a id="post-1739-_12dka23h6ds5"></a>Tulpa能在身体睡觉时附体吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">Tulpa可以选择在附体时睡觉，并且一些Tulpamancer报告说，他们的Tulpa能在梦中附体或交换到前台后醒来。</p>
+<p class="has-text-align-center wp-block-paragraph"><a id="post-1739-_40873cd28wh"></a> （译者注：身体睡觉下，不存在附体一说，因为此时大脑不再认为是醒着，因此梦中附体或交换到前台后醒来<strong>不属于是</strong>身体睡觉时附体）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-211">使用药物或会影响精神的物质（如菌子）是否有助于附体？</h2>
+<p class="has-text-align-center wp-block-paragraph">这取决于物质性质和个人的体质。有些Tulpamancer表示，使用某些物质可以使解离变得更简单，从而更容易进行交换/附体，而另一些人则说这使得与系统的其他成员沟通起来更难。综合多种原因，谨慎服用任何种类的药物；要为自己身体负责任，不要仅仅为了更容易交换/附体而做任何危险的事情。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：此行为在国外时有发生，但在国内，鉴于众多负面案例（包括国外的报告），我们完全不提倡这么做，重申一遍，要为自己身体负责任，是药三分毒，代价非常大，以及国内对精神类药品管制严苛，不要仅仅为了一项技能做任何危险的事情）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-212"><a id="post-1739-_oafa0ho48oqs"></a>如果我的Tulpa不停止附体该怎么办？</h2>
+<p class="has-text-align-center wp-block-paragraph">如果你的Tulpa频繁或长时间地附体，并且出现了问题，与他们进行沟通。询问他们为什么会这样，也许可以请求他们放慢速度，给你一些休息时间。沟通是关键：如果你能够表达自己对于某个问题的感受和困扰，并且你的Tulpa也有权做同样的事情，那么大部分问题都是可以解决的。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-213"><a id="post-1739-_9232r0x2ten9"></a>如果我的 Tulpa 想要控制身体，但我不希望ta这样做，该怎么办？</h2>
+<p class="has-text-align-center wp-block-paragraph">一个 Tulpa 完全有权利探索外部世界，通常情况下，由于环境因素，并不是所有时候都适合让 Tulpa 控制身体。除非宿主完全不希望 Tulpa 控制身体，那就是另一种情况了。在创建 Tulpa 时，应考虑它可能会希望学习如何切换或控制身体，并且可能需要做出妥协。一个 Tulpa 是一个与宿主共享身体的独立个体，根据情况，他们被禁止使用共同的身体可能也是不道德的。</p>
+<p class="has-text-align-center wp-block-paragraph">完全禁止一个 Tulpa 与外界互动绝对是虐待和孤立他们的一种表现，尤其是当它确实希望学习如何控制身体或与物理世界互动时，唯一的例外是当 Tulpa 在控制身体时可能会造成伤害，无论是自我伤害还是伤害他人；如果 Tulpa 对物理世界没有兴趣，这种情况是不常见的。如果它在不适当的时候请求控制身体，只需告诉它适当的时间，让它在情况稍微轻松一些时再控制身体。</p>
+<p class="has-text-align-center wp-block-paragraph">如果这种方法对你的情况不太适用，可以讨论并达成一个双方都满意的妥协，比如制定一个控制身体的时间表或特定的控制日，或者尝试共同控制身体。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-214"><a id="post-1739-_gyg8w21jpunp"></a><a id="post-1739-_hhvsx7xkdm93"></a>如果我的Tulpa未经我同意就附体，该怎么办？</h2>
+<p class="has-text-align-center wp-block-paragraph">强制附体是非常罕见的，当它真的发生的时候，通常背后有一个非常充分的理由。如果Tulpa看到宿主处于立即危险中并想要保护自己和宿主，或者宿主正在做自伤行为，或者系统外的某人在骚扰宿主而他们打算采取保护措施的时候，Tulpa可能会强制附体。绝大多数这些情况，Tulpa的意图是善良的，很多时候是出于自卫或为了系统的整体利益。如果出于恶意的原因，与他们交谈，找出原因；在尝试理解他们为什么要这样做之后，与他们一起解决问题。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-215"><a id="post-1739-_cuyq0ta35cmu"></a>如果两个或更多的Tulpa同时附体会发生什么？</h2>
+<p class="has-text-align-center wp-block-paragraph">这被称为共前台，即两个或更多的系统成员同时控制身体。这类似于像一起共同努力来控制身体，很可能两个Tulpa的思想都会比宿主的更明显。来自两个附体者的特质都可能存在，其中一个Tulpa可能比其他Tulpa或宿主有更多的控制权，反之亦然。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：算力不足可能会很难维持这个状态）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-216"><a id="post-1739-_majvw2h7wwsr"></a>Tulpa没有形象时是否能附体？</h2>
+<p class="has-text-align-center wp-block-paragraph">可以，Tulpa即使没有形象，也可以来到前台、附体和交换，即使他们只是一种存在，带有声音。然而，这可能会导致相应某些的特定交换和附体方法上的困难。</p>
+<hr class="wp-block-separator"/>
+<h1 class="has-text-align-center wp-block-heading"><a id="post-1739-_yk3j4oa42l2w"></a>交换</h1>
+<h2 class="has-text-align-center wp-block-heading" id="sec-217"><a id="post-1739-_q2uepu21sjj6"></a>什么是交换？</h2>
+<p class="has-text-align-center wp-block-paragraph">在Tulpamancy中，简单来说，交换是Tulpa与他们的宿主分享、交换身体的控制权。社区观察到大约六种不同的程度或形式的交换（译者注：在国内社区，使唤、附体、全身附体、共前台都不算交换，下文的“完全交换”约等于国内的交换），但对于完全交换来说，是宿主或当前的前台意识体完全切断与身体感觉的连接，然后Tulpa接管身体，同时宿主或者上一个在前台的意识体从字面意义上变成了一个Tulpa。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：前台主要指操控身体的状态，它不是一个地方，但它也可以表现为意象的形式，比如一个驾驶舱、操控室）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-218"><a id="post-1739-_x7uien7r0rn"></a>和Tulpa交换时，宿主会怎么样？</h2>
+<p class="has-text-align-center wp-block-paragraph">在交换时，宿主可能会发生三件事情：进入幻境、可以像Tulpa 一样投影自己、变得不活跃甚至休眠，直到ht准备好交换回来。宿主可以在这三个状态之间进行切换。基本上，Tulpa 可以做到的事情，宿主也能做到。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-219"><a id="post-1739-_7krzu1u6htj8"></a>交换回来时，宿主会怎么样？</h2>
+<p class="has-text-align-center wp-block-paragraph">宿主对后台的回忆可能如梦似幻，朦胧不清；特别是如果他们大部分时间里都待在幻境里，可能需要依赖Tulpa的记忆来了解那个时间段里发生了什么事。有些宿主只能记得自己的视角，记忆可能完整或模糊；或者有些宿主可以回忆自己视角和Tulpa视角的记忆。总的来说，这完全因人而异。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-220"><a id="post-1739-_63et1f6fm7kn"></a>Tulpa交换上来时，ta的感觉是？</h2>
+<p class="has-text-align-center wp-block-paragraph">对于 Tulpa 来说，这就像附体。ta们与身体的感官相连接，并像拥有身体那样控制身体；交换与附体之间的区别，主要在于和宿主的视角不同（译者注：说人话就是认为操控身体、思考的人从宿主变成Tulpa）。因此对于 Tulpa 来说，除了可能会感觉比附体更稳定，更能控制身体外，可能没太大变化。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-221"><a id="post-1739-_5ehc2w7pk64y"></a>Tulpa能交换上来多久?</h2>
+<p class="has-text-align-center wp-block-paragraph">这完全取决于宿主和 Tulpa 的交换技能熟练程度，但如果练习充分，Tulpa 就可以一直掌握身体控制权，想控制多久就控制多久（译者注：除非Tulpa精力不支）。如果长期交换习惯之后，就不会有时间限制，只取决于宿主什么时候想回到前台或者 Tulpa 想离开前台。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-222"><a id="post-1739-_9linb2wio7fm"></a>交换之后睡觉会发生什么？</h2>
+<p class="has-text-align-center wp-block-paragraph">这可能会导致很多种情况：1.Tulpa醒来继续操控身体，2.宿主醒来操控身体，3.Tulpa和宿主醒来的时候混合了，需要分清谁在前台操控身体；4.Tulpa以他们的视角做梦，或者以宿主的视角做梦。以上情况视系统的交换技能水平而定，醒来的时候，一般倾向于宿主或者常驻主导在前台。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-223"><a id="post-1739-_bqbp7lop1uk3"></a>你前面一直提的这个混合是什么？</h2>
+<p class="has-text-align-center wp-block-paragraph">混合是指划分成员的屏障变弱，并可能导致两个或更多成员在一定程度上失去自我感，或者思维混在一起，导致难以分辨是谁说了什么。当学习附体或交换时，混合很常见，尤其是在训练交换但交换不完全的情况下。有些系统比其他系统更容易发生混合，有些系统几乎没有混合体验。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-224"><a id="post-1739-_bbzievq5ob9z"></a>DID/OSDD系统和HT系统中交换有什么区别？</h2>
+<p class="has-text-align-center wp-block-paragraph">创伤型系统(DID/OSDD系统)中的交换往往是在没有同意的情况下进行的（译者注：部分创伤型系统也可以主动交换），通常是对特定触发点的反应。他们可能在一瞬间交换，也可能花了数小时才完全交换，对于交换的本人来说，这通常并不那么愉快，因为他们开始解离（译者补充：具体是人格-现实解体）。在HT系统的交换中，几乎每一次交换都是完全自愿的，而不是触发反应导致交换（译者补充：此处指消极触发，是一种因PTSD导致的反应，与积极触发不同，ht系统可以积极触发，那是良性的），而且这种交换需要练习。更不用说，你不必为了交换而先解离，而是相反，是因为交换的过程会伴随解离感而已。Tulpamancy系统中的交换并不是病理性的，不会影响系统的运行能力，也不会像 DID/OSDD 系统那样伴随记忆丧失或解体障碍。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-225"><a id="post-1739-_v3qvq8slhwmp"></a>我必须和我的Tulpa分享控制身体的时间吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">前台时间的分配完全取决于你们的意愿，就像交换本身一样。如果你的 Tulpa 并不希望频繁上前台或与你平分前台时间，就不要强迫他们。如果你们都喜欢在前台活动，可以制定一个前台时间表，明确哪些成员在何时控制身体。记住：沟通是关键。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-226"><a id="post-1739-_6zy1g45lljl5"></a>如果我想完全放弃前台，或者不再像以前那样在前台主导，我该怎么办？</h2>
+<p class="has-text-align-center wp-block-paragraph">尽管极为罕见，但存在这样的系统：宿主（在这里，指的是创造第一个Tulpa的人和控制身体最多的人）不再担任宿主或主导。这导致了，大多数宿主就会想着永远不上前台或者非常不愿意频繁地待在前台，但我们并不推荐你这么做。对大多数宿主而言，他们一生都在控制身体。对那些存在问题（译者私货：尤其是精神问题）的系统来说，突然完全更换前台主导会带来很多意想不到的发展和许多问题，这些系统往往不会有圆满的结果。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：从来不推荐完全放弃前台，也许大多数人会以创伤为理由逃避，但逃避最终不是解决方法，大多数情况下总会有办法用更为简单的方法去处理创伤，而并不是舍近求远去更换主导，除非你已经抱着必然摆烂的心态，并把周遭的苦难推给系统中的其他成员而不是共同承担。其次，Tulpa的意见也尤为重要，无视他们的意见只会收效甚微或得到反击，最后草草收场。 <br/>总而言之，无论是什么情况，都绝对不应该主动放弃前台，也极其不推荐抱着该想法为目的去创造）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-227"><a id="post-1739-_txyxwu9j3b5o"></a>共前台是什么？</h2>
+<p class="has-text-align-center wp-block-paragraph">共前台是指两个或多个成员同时控制身体的状态，每个成员都分享控制权，但不一定是平均分配。共前台可能表现为 Tulpa 共享身体的感官体验，而宿主仍然保留主导权，或是两个或更多成员分别控制身体的不同部分。在某些情况下，共前台可能是交换前的最后一步。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-228"><a id="post-1739-_14ath571j7hm"></a>如果交换失败了会怎么样？</h2>
+<p class="has-text-align-center wp-block-paragraph">如果交换未能完全成功，可能会出现几种情况。最常见的情况是：什么也不会发生，想要交换的两个人没有成功交换，仅此而已。另一种不太可能发生的情况是意外的混合，这可能使得在当事人重新分开之前，难以分辨他们的身份。第三就是，如果宿主未能完全退出前台，而 Tulpa 开始感受身体的感官，那么他们可能会进入共前台。最不可能的情况是，交换不完全导致意外融合了，产生了一个融合体。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-229"><a id="post-1739-_hwwdi693ufak"></a>我能用多种方法交换吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">当然可以，交换不止一种方法，一种方法对你有效并不意味着你不能使用其他方法。一些系统一开始会使用一种对他们有用的方法，然后改用另一种更有用的方法。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-230"><a id="post-1739-_kilo5dws0h0s"></a>HT系统内的交换能有多快？</h2>
+<p class="has-text-align-center wp-block-paragraph">经过足够的练习和时间，一些方法可以让人在一瞬间完成交换。有些方法需要更长时间，因为过程要的时间更久，而其他方法如强行交换可以接近瞬时的速度。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-231"><a id="post-1739-_qa9uuctfxmfm"></a>我的Tulpa怎样延长控制身体的时间？</h2>
+<p class="has-text-align-center wp-block-paragraph">有很多方法，但最重要的事情之一是练习，让ta越来越擅长交换。以下几点可以帮助你实现这个目标，包括自我肯定，前台成员的物理提示物（译者注：比如佩戴代表饰品，或者播放对方喜欢的音乐），让Tulpa在现实世界拥有自己的兴趣和爱好，以及Tulpa存在、成长的时间越长越好。</p>
+<hr class="wp-block-separator"/>
+<h1 class="has-text-align-center wp-block-heading"><a id="post-1739-_uw2bsy75zvci"></a>融合</h1>
+<h2 class="has-text-align-center wp-block-heading" id="sec-232"><a id="post-1739-_1jyz4zpbzeh2"></a>融合是什么？</h2>
+<p class="has-text-align-center wp-block-paragraph">融合就是两个或更多成员融合在一起，形成一个叫做融合体（fusion）的新成员。这个融合体可以与其原来融合的部分分开和独立存在，或暂时消耗组成其用来融合的部分来形成融合体，这取决于用什么方法融合。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-233"><a id="post-1739-_mcm33tjwfkyf"></a>独立存在于原先部分的融合体和消耗原先部分的融合体之间有什么区别？</h2>
+<p class="has-text-align-center wp-block-paragraph">这两者的区别主要取决于融合的方法。有些方法实际上并不损耗被牵涉到的多方，这些方法通常是象征性的，把代表的象征物进行融合。有些方法会以比较夸张的混合为基础，而这些方法会倾向于消耗那些进行融合的东西，直到融合体再次分离出原来的部分为止。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-234">融合危险吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">这取决于多种因素。首先，如果一个专门消耗参与方的融合保持融合状态太久，或者参与方过于频繁地融合，融合可能最终会变成永久性的，这种行为也被称为“合并（译者注：同义整合）”。因此，组成融合体部分的个体将会消失。如果融合独立于它们的部分，最糟糕的情况是融合体成为永久的系统成员，这和前面提到的情况其实好不到哪去。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-235"><a id="post-1739-_nrir4y7r50ub"></a>融合会产生副作用吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">这也取决于相关部分融合的时间长短以及所使用的融合方法。如果融合过程没有实际涉及到消耗相关部分的融合，通常不会产生负面副作用。融合时间越长，他们可能会像任何 Tulpa 一样，出现偏移，但这仅此而已。使用涉及消耗双方的融合方法时，由于性格的混合，可能会出现性格变化，这些变化可能有的好有的坏，但通常不会拿出来放到明面对其他人说，或者表现得不明显而没有说，所以可供讨论的例子不是很多。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-236"><a id="post-1739-_7o3q6390lavw"></a>融合有什么好处吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">这完全取决于你的主观态度，有些人认为这种经历是积极的，有些人则可能会为此感到震惊，还有些人对此没有什么其他想法。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：通常在Tulpa社群，创造Tulpa后与T永久融合是较罕见的。想成为多意识体，又想融合Tulpa，这两者天生矛盾。）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-237"><a id="post-1739-_om1or9yt2ivn"></a>如果我的性格和Tulpa相反会怎么样？如果我们融合了会发生什么？</h2>
+<p class="has-text-align-center wp-block-paragraph">最准确描述融合的方法是，将其比作具有性格特征的遗传学。如果有冲突的特征，它们可能会相互抵消，一个部分可能会覆盖另一个部分，或者两部分都不存在。融合体可能最终与它们组成的部分完全不同，可能更像其中一个，或是一个完美的五五开融合。更不用说，融合体存在的时间越长，它们在生活中获得经验后越有可能发生偏移。</p>
+<hr class="wp-block-separator"/>
+<h1 class="has-text-align-center wp-block-heading"><a id="post-1739-_u7rshmf0prwb"></a>日常生活</h1>
+<h2 class="has-text-align-center wp-block-heading" id="sec-238"><a id="post-1739-_p22iuo8nfd5e"></a>如果你有一位Tulpa，这是否意味着你永远不会真正孤独？</h2>
+<p class="has-text-align-center wp-block-paragraph">Tulpa如果愿意，ta可以选择离开，留宿主独自一人。他们没有这个必要，去整天陪在宿主身边看着宿主。暂时不活跃，或退到幻境等等，都有可能。所以，你还是可能会感到孤独的。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-239"><a id="post-1739-_hk6l4uq161wb"></a>你的 Tulpa 是否会观察你上厕所、性活动等事情？</h2>
+<p class="has-text-align-center wp-block-paragraph">再次强调，Tulpa 可以选择是否观察他们的宿主，如果你需要隐私，你可以请求ta暂时离开。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-240"><a id="post-1739-_b5qfw95f54x"></a>我需要在何时何地都让我的Tulpa显现吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">完全不必。虽然可以让 Tulpa 显现，但如果ta不愿意，ta也不需要这样做。ta可以在幻境中放松、暂时不活动，或者选择不陪伴你。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-241"><a id="post-1739-_qj6v9wipvsqt"></a>我有必要和别人提及我的Tulpa吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">没这个必要。告诉朋友和亲人你有一个 Tulpa 完全是你自己的决定，对很多人来说（类似于 LGBTQ+ 人群），公开自己有 Tulpa 可能不是一个安全的选择。如果你觉得你和你的 Tulpa 对于告诉他们感到舒适，那就是你们的选择。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-242"><a id="post-1739-_ybkiqotdv5uq"></a>如果我有另一半，我需要告诉他们关于我的 Tulpa 的事吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">这要视情况而定。如果你与 Tulpa 和另一半都有关系，告诉他们可能合乎道德的。如果你认为你的另一半不相信 Tulpamancy 并且不会尊重你的 Tulpa，那么你可能需要考虑是否应该与这样的人继续维持关系，特别是当他们不愿接受你生活中的重要部分时。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-243">如果我的 Tulpa 想要与系统外的人约会，我该怎么办？</h2>
+<p class="has-text-align-center wp-block-paragraph">首先，沟通始终很重要。与你的 Tulpa 讨论他们对谁感兴趣，并根据情况达成妥协。对于有 Tulpa 对某人有特殊情感的宿主/Tulpamancer 来说，这可能会感到奇怪，因为 Tulpa 相较于宿主更可能呈现出不同的性取向。</p>
+<p class="has-text-align-center wp-block-paragraph">通常，作为妥协，多意识体系统会同意以多元恋爱的方式，与多人和系统成员同时约会，但这并不适用于所有人，因为多元恋爱关系通常比一夫一妻制关系更复杂和难以管理。</p>
+<p class="has-text-align-center wp-block-paragraph">如前所述，分析你的情况，并与你的 Tulpa 讨论。保持理性。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：国内不建议，外部恋爱仍然以自然人为标准（可以是一个系统成员和外界谈，但是内部仍然需要商榷（成员要考虑是否能接受该人，并且再终止交往前无法再与外部其他人恋爱），同意后再进行进一步交往。后续系统其他成员对该人也有感情更有利于系统与该人的长久关系））</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-244"><a id="post-1739-_k6j39ddc6eto"></a>如果我的Tulpa想要在公共场合到前台我该怎么做？</h2>
+<p class="has-text-align-center wp-block-paragraph">和他们讨论一下这个问题。很可能会有时候你的 Tulpa 需要假装成你来防止被发现，这时可能需要做出一些妥协，但不同的系统成员在公众场合出现确实是可能的。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-245"><a id="post-1739-_pqbaghexy5ki"></a>我想跟别人介绍我的Tulpa，应该怎么做？</h2>
+<p class="has-text-align-center wp-block-paragraph">社区通常建议的是，不要跟对方立马单刀直入话题，而是先试探一下，看看他们是否对多意识体持开放态度，特别是他们是否对Tulpamancy这样的概念持开放态度。如果你担心过早暴露的话，甚至可以在不提及Tulpa诸如此类的专业名词的情况下试探。试探他们是否对这个想法持开放态度，然后一步一步地告诉他们更多，当你准备好了，就透露说你有Tulpa。介绍你的Tulpa，看看这个人的反应，无论是好是坏。</p>
+<p class="has-text-align-center wp-block-paragraph">当然，情况各不相同，你需要和你的系统成员根据你们的具体情况做出正确的决定。</p>
+<p class="has-text-align-center wp-block-paragraph">（译者注：我的评价是能不说就不说）</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-246"><a id="post-1739-_ph1rc3a4sg5q"></a>我需要保持每天都关注Tulpa吗</h2>
+<p class="has-text-align-center wp-block-paragraph">当一个Tulpa发展得足够成熟时，他们通常可以自我维持。不要拘泥于每日打卡防止他们休眠，每天都多陪陪你的Tulpa吧，这绝对是好事。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-247"><a id="post-1739-_dwo38b1qtgnr"></a>可以让我的Tulpa在一天中为我做特定的某些事吗，比如社交、睡觉</h2>
+<p class="has-text-align-center wp-block-paragraph">如果你的Tulpa只是为了做家务或特定的事情（如睡觉）才到前台来，那对他们来说并不公平，因为搞得他们像个仆人似的。如果他们只是为了让身体吃饭或睡觉才到前台，那么他们在前台可能会一直感到疲倦或饥饿。别只是为了做日常事务才让你的Tulpa到前台来。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-248"><a id="post-1739-_728eywqj1gva"></a>当我做一些事情的时候，Tulpa突然插话，这奇怪吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">完全不奇怪！无论你是否在注意他们，他们都能主动联系你的话，这正是你的Tulpa已经足够独立和成熟的体现。</p>
+<h2 class="has-text-align-center wp-block-heading" id="sec-249"><a id="post-1739-_urslf45bu822"></a>我的Tulpa需要睡觉或吃饭吗？</h2>
+<p class="has-text-align-center wp-block-paragraph">在某些系统中，Tulpa有些会睡觉，而有些不会。有些系统中的Tulpa仍会像真人一样吃饭、睡觉，有些Tulpa根本就不会做这些事。总而言之：不需要，Tulpa并没有任何身体需求。除非他们交换上来活动，或者想要模拟出这一特征。然而，一个正在成长的Tulpa有时可能需要休息，因为成长对它们来说可能很有压力，这完全正常。</p>
+<hr class="wp-block-separator"/>
+<h1 class="has-text-align-center wp-block-heading"><a id="post-1739-_4ibmwb9mblce"></a>结语</h1>
+<p class="has-text-align-center wp-block-paragraph">本常见问答集还处于早期阶段，这里列出的大多数问题都是由一个系统提出的。欢迎并鼓励对常见问题解答提出任何补充或修改建议，您可以通过下面的联系方式发表建设性的批评意见、补充问题、善意评论，等等：</p>
+<p class="has-text-align-center wp-block-paragraph">Discord: luigi.exe</p>
+<p class="has-text-align-center wp-block-paragraph">Reddit: u/Eeveecraft</p>
+<p class="has-text-align-center wp-block-paragraph">Tumblr: Eeveecraft</p>
+<p class="has-text-align-center wp-block-paragraph">也可以在我们自己的Tulpa服务器 “the Tulpamancy Hub”上联系我们：</p>
+<p class="has-text-align-center wp-block-paragraph"><a href="https://discord.gg/h2AufYr">https://discord.gg/h2AufYr</a></p>
+<p class="has-text-align-center wp-block-paragraph"><strong>支持和赞助作者：</strong></p>
+<p class="has-text-align-center wp-block-paragraph">如果您觉得本常见问答对您有帮助，而且写得很好，您可以点击下方 Ko-Fi 页面，捐款支持作者：</p>
+<p class="has-text-align-center wp-block-paragraph"><strong><a href="https://ko-fi.com/eeveecraft">Dragonheart System的 Ko-Fi 页面</a></strong></p>
+<p class="has-text-align-center wp-block-paragraph">肯定了，捐款完全是自愿的，但如果能，我们将非常感谢。无论有无捐赠，本常见问题解答仍将保持 100% 开放。有关捐赠的更多详情，请访问上面给出的 Ko-Fi 页面。</p>
+<p class="has-text-align-center wp-block-paragraph">感谢您抽出时间阅读《Tulpamancy： 通往奇美异幻的指南》的常见问答。</p>
+</div></article>
+<nav class="nav"><a href="post-1719.html"><span>← 更早</span>清醒梦与你的Tulpa</a><a href="post-1803.html" style="text-align:right"><span>更新 →</span>幽灵式交换</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

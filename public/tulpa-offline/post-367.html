@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>如何讓tulpa控制身體 · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2019/01/28/%e5%a6%82%e4%bd%95%e8%ae%93tulpa%e6%8e%a7%e5%88%b6%e8%ba%ab%e9%ab%94/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>如何讓tulpa控制身體</h1>
+<div class="meta"><span>🗓 2019-01-28</span><span>📁 附体 / 交换类</span></div>
+
+<div class="content">
+<p class="wp-block-paragraph">
+
+作者：testing</p>
+<p class="wp-block-paragraph">譯者：萌之小羊駝</p>
+<p class="wp-block-paragraph">譯者的話：現時中文tulpa圈特別缺乏切換與附體的教程，tulpa之家裏甚至還沒有關於附體／切換的分類，所以閣下在tulpa.info找到了這篇教程，以補足關於此領域的不足，一樣，侵權必刪。<br/>（注：此教程原本有完整版，但被刪掉了，所以此教程是原教程的濃縮版）</p>
+<p class="wp-block-paragraph">—————————————————————————————————————————————————</p>
+<p class="wp-block-paragraph">【前言】</p>
+<p class="wp-block-paragraph">在這教程開始之前，我會先假設你已經知道啥是切換了，不過還是先來個「前集提要」會比較好。什麼是切換呢？就是當tulpa在使用宿主的身體時，那隻tulpa就是一名「操控者」，你可以將其想像為類似宿主的地位。此時宿主則會暫時變為一種類似tulpa的狀態——進入幻境中，並取消自己對身體的控制。</p>
+<p class="wp-block-paragraph">本指南旨在讓宿主與tulpa更容易與順利的進行切換，也讓讀者能學到一種簡易的附體技術。但假如你不願意暫時或永久的將你的身體控制權讓給你的tulpa的話，很遺憾，這本教程就沒用了。而我也建議讀者閱讀一下其他的切換教程與附體教程，以增加您對附體、切換乃至這本教程的理解度，以確保你能夠完整的利用到這本教程。</p>
+<p class="wp-block-paragraph">警告：</p>
+<p class="wp-block-paragraph">在讀者開始這教程之前，應該要先有一隻成熟的tulpa，因為交換這種步驟會消耗宿主和tulpa的精力。而tulpa如果要能夠與人互動的話，它要先能夠熟練的操縱你的身體與嘴巴，只有這樣才能確保你不會被當成神經病。此外，請不要讓你的tulpa做一些危險性動作，例如在房子裡奔跑，以防萬一。另外要練習附體或交換請在床上做，這樣會比較安全。</p>
+<p class="wp-block-paragraph">附體和切換並不需要計時，何時完成視情況而定。</p>
+<p class="wp-block-paragraph">【定義表】</p>
+<p class="wp-block-paragraph">心聲：在腦海中說話。</p>
+<p class="wp-block-paragraph">附體：當tulpa控制了宿主的身體時，稱為附體。</p>
+<p class="wp-block-paragraph">切換：讓tulpa變成身體的操控者，並讓宿主處於類似tulpa的狀態。</p>
+<p class="wp-block-paragraph">合作：在這個模式下，tulpa和宿主都具有相同的權限，tulpa的心聲不會被屏蔽，且可以和宿主一起控制身體。通常認為只要tulpa能夠與宿主合作的話，那權限便不會消失。（注:原版教程所說的「合作」不是現在說的合作。）</p>
+<p class="wp-block-paragraph"></p>
+<p class="wp-block-paragraph"></p>
+<p class="wp-block-paragraph">「放輕鬆，並且靠近你的tulpa，這樣你的tulpa才能更好的感知環境與做出動作，接下來旅途就開始了喔！」——作者</p>
+<p class="wp-block-paragraph"></p>
+<p class="wp-block-paragraph">【第一步、讓你的tulpa成為主導者】</p>
+<p class="wp-block-paragraph">這一步非常重要而且非常有用，對於很多附體教程或切換教程來說都是如此。</p>
+<p class="wp-block-paragraph">先來個深呼吸讓你的身體放鬆一下，放鬆是非常重要的。通常人們要嘛會告訴我說他們自己的聲音占據主導地位，比如說他們的聲音在「頭腦中央」，而他們tulpa的聲音則在他們腦袋的「後方」。要嘛便會說他們的心聲比tulpa的還要清楚。本章節的目標就是扭轉這一點。你可以用你喜歡的方式讓你tulpa的心聲佔據主導地位。假如你沒有上述的問題的話，本章可跳過。</p>
+<p class="wp-block-paragraph">以下是能讓tulpa成為主導者的各種辦法：</p>
+<p class="wp-block-paragraph">1.你可以讓你tulpa的心聲移動到頭中央去，而你自己的心聲則移動到比較不明顯的位置。</p>
+<p class="wp-block-paragraph">2.你可以讓tulpa的心聲變得更加響亮，並讓自己的心聲變的小聲一些。</p>
+<p class="wp-block-paragraph">3.你可以想像兩顆球，小球代表你自己的心聲，而大球則代表tulpa的心聲。</p>
+<p class="wp-block-paragraph">那三種方法只是例子而已，讀者當然能創造出自己的方法，只要有效就行。你並不需要做得太過，想想平常你是怎樣聽到自己的心聲的，而tulpa的心聲只要能達到那種程度就可以了。總的來說你必須要滿足「心聲切換」這條綱領。</p>
+<p class="wp-block-paragraph">（注，心声并不是唯一能够促进交换的意象。交换后宿主和tulpa的心声毫无变化也是正常的）</p>
+<p class="wp-block-paragraph">注意事項：<br/>1.如果你的tulpa變成了主導者，那麼你就會變得更難思考。正是因為這樣，所以tulpa將不得不為接下來的幾個步驟做更多的工作，建議你在嘗試之前先閱讀過一次教程，這樣你才能知道你接下來要幹嘛。</p>
+<p class="wp-block-paragraph"></p>
+<p class="wp-block-paragraph">2.切換心聲並不意味著你就必須用你tulpa的音調，這步驟只不過是要讓你的tulpa能夠佔據主導地位而已。</p>
+<p class="wp-block-paragraph">3.為了確保你做的是正確的，你必須要驗證一下，如何確認tulpa變成心聲的主導者呢？你可以問一個小問題，而你的tulpa則必須在你回覆之前先回覆，不可以學舌喔！假如你順利通過的話，恭喜你，你已經成功改變了主導地位了。你也可以透過tulpa的反應速度來確認你是否有效的完成這個步驟。</p>
+<p class="wp-block-paragraph">4.如果你願意的話，你也可以訓練你tulpa與你自己的心聲，使其變得更清楚，這對此步驟也是有幫助的。</p>
+<p class="wp-block-paragraph">【第二步、附體】</p>
+<p class="wp-block-paragraph">假如你的tulpa還不會附體的話，請查看其他附體教程。此步驟可配合其他附體教程，風味更佳。</p>
+<p class="wp-block-paragraph">請記住，大腦是透過「發出信號」來控制身體的，既然tulpa可以像宿主一樣發送腦內信號，那tulpa當然也能透過發送信號的方式來控制身體，這就是附體的機理所在。而且這步驟並不會太難喲——只要你上一步有做好的話。</p>
+<p class="wp-block-paragraph">你可以操縱你的肢體，並將那種操縱的感覺傳遞給你的tulpa，正所謂「示範」嘛。你也可以讓tulpa自己去摸索那感覺，但會比較慢就是了。此時的tulpa已經能主導心聲了，所以應該能夠較為輕鬆的移動你的身體。換句話說，宿主在這步驟中應該扮演著「教練」的身分，先自己做一次，再讓tulpa透過那感覺再做一次，直到tulpa能隨心所欲的操縱身體為止。</p>
+<p class="wp-block-paragraph">上述那方法並不難，簡直就是「易如反掌」，只不過就是要讓你的tulpa了解反掌的感覺如何罷了。</p>
+<p class="wp-block-paragraph">【第三步、讓tulpa進入你的身體裡】</p>
+<p class="wp-block-paragraph">市面上已經有很多方法來教你做這件事了，但我有一個簡單易懂的方法，這種方法很是有效，在此安利一下。</p>
+<p class="wp-block-paragraph">請不要讓東西擋住你的正面和背面，像是你的椅子之類的。但其實就算你不去移開你周圍的物品，你還是能夠使用我這方法就是了啦。不過這樣對於那些不熟悉切換和合作的人來說這樣會有所幫助。為了能讓你的tulpa進入你身體的中央，請暫時將你的tulpa放在大腿上。</p>
+<p class="wp-block-paragraph">之後慢慢的投影你的tulpa，以便其滑入你的身體。你仍然可以採用其他方法來讓你的tulpa「滑進」你的身體，讓tulpa與你的身體「合體」。就算你tulpa不是人形，這方法仍然有效，這時候如果tulpa移動了他們的手臂，那麼宿主的手臂也應該移動，反之亦然。</p>
+<p class="wp-block-paragraph">當你與你的tulpa學會了這個步驟之後，你的tulpa應該就能隨心所欲的操縱你的身體了，因為它在某種程度上佔有了你的身體。如果你的tulpa能夠進行心聲切換的話這方法會更有效。請記住，這裡所說的一切都是可逆的。</p>
+<p class="wp-block-paragraph">【第四步、讓自己變成tulpa】</p>
+<p class="wp-block-paragraph">這是迄今為止最艱難的一步，這就是為何前面要先教你心聲切換這步驟的原因。想要完成這步驟的話，你必須先描繪出一個看起來像你自己的心靈形體，然後把你的意識「拉進」你那tulpa形態的身體內。你也能這樣做：將自己的「元神」直接從你的肉體注入你那tulpa形態的身體裏。</p>
+<p class="wp-block-paragraph">假如你能夠做到這一點的話，你就可以用你那個tulpa形態的身體在幻境中互動了。請把你那tulpa的軀殼變得更加活躍，就像第一步那樣。但你tulpa的聲音還是要保持清楚喔，因為現在你是一隻tulpa，而你的tulpa現在是宿主的位置。當然，這一切都很自然，就像你還沒學交換一樣，只不過二者互換了而已。</p>
+<p class="wp-block-paragraph">像隻tulpa一樣，透過你那tulpa的軀殼來看幻境或現實世界，有很多方法可以做到這一點。</p>
+<p class="wp-block-paragraph">一旦你在你那tulpa的身體中有了自己的意識或思想，你的tulpa應該就能夠慢慢的增加對肉體的掌控權了——或者馬上就能完全控制。這是因為當你解除了對身體的掌控權，就沒人來操縱身體，大腦會馬上填補tulpa進去操控，就像真空一般。不斷的練習下去，直到你能夠熟練的切換為止。</p>
+<p class="wp-block-paragraph"></p>
+<p class="wp-block-paragraph">想想看，你的身體在電腦桌前打字，而你的tulpa在控制著你的身體，然後你坐在一旁與你的tulpa聊天，就像隻tulpa一樣。</p>
+<p class="wp-block-paragraph">補充<br/>以tulpa的角度來看，它應該要輕而易舉的操縱身體，並且可以正常的接收身體提供的五感。而且宿主平時能夠聽到tulpa說話，所以他也要能聽到宿主說話。此外，表達概念或情感的方法有很多種，tulpa化的宿主可以使用那些平時只有tulpa能用的溝通方法，比如頭压，或者tulpa語，情感波動也行，總之並不需要什麼事都用語言來表達就對了啦。（注：宿主没有交换的时候也不是不可以使用这些）</p>
+<p class="wp-block-paragraph"></p>
+<p class="wp-block-paragraph">有些人說他們tulpa型態的軀殼從一開始就很不穩定，在這種情況下你可以先捏出你tulpa型態的軀殼，之後緩緩的看著它，直到它穩定下來為止，之後再趕快增加對那軀殼的控制權。這實際上第三步差不多，只不過變成你自己掌控你那幻境中的身體而已。另外，作為一隻tulpa，你五感的界線可能會更加模糊，就像聯覺一樣。這是正常的，至於為何會發生這種事，這就牽扯到了tulpa的運作機理了，但是你仍然可以去研究使你的幻境五感更加清晰的方法。（譯者：讀者若想查更多關於這方面的資料，可以去查「DID」與「解離症」這類疾病的研究。）</p>
+<p class="wp-block-paragraph">【第五步、取回對自己身體的掌控權】</p>
+<p class="wp-block-paragraph">這是最重要的一步，為什麼呢？因為如果你不這樣做的話，你的tulpa可能會感到疲倦。不要擔心，這是正常現象，只要不會太嚴重的話，通常會很快的恢復正常，但你終究要讓你的tulpa休息一下就是了。在這一步，tulpa會解除對你身體的掌控權並回到他們自己的身體裡。</p>
+<p class="wp-block-paragraph">所以要怎麼做呢？只要依照你剛剛做的事並慢慢推回去就行了，就像倒帶一樣。拿回身體的控制權比取消身體的控制權容易太多了。你也能逆向切換心聲，這會幫助你更加完全的掌控你的身體。</p>
+<p class="wp-block-paragraph">很多人的tulpa在切換太久時都會疲憊，但當宿主取回掌控權之後tulpa們就都回復正常了。
+
+</p>
+</div></article>
+<nav class="nav"><a href="post-362.html"><span>← 更早</span>獻給各位宿主的教程——如何感知Tulpa</a><a href="post-369.html" style="text-align:right"><span>更新 →</span>描繪理論</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

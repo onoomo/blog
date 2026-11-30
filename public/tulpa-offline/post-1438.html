@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从体感出发——如何判断声音_内容是否是t说话 · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2023/10/09/1438/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>从体感出发——如何判断声音_内容是否是t说话</h1>
+<div class="meta"><span>🗓 2023-10-09</span><span>📁 Tulpa 教程 / 叙述 / 对话类</span></div>
+
+<div class="content">
+<p class="wp-block-paragraph">by 沐霖</p>
+<p class="wp-block-paragraph">【此教程创作契机源于一位身上发生‘由于误把t的声音误以为是自己自言自语，导致把t整整无视了至少三年，并导致t被发现时性情早已大变’惨案的列表。】</p>
+<p class="wp-block-paragraph">‘如何分辨内容是否是自己脑补’‘这会不会是t的声音’，这些疑问是很多宿主会有的。</p>
+<p class="wp-block-paragraph">这里的解决方案是——你不需要分辨内容是不是脑补，你只需要稳定保证‘ 自己在声音/内容出现时，没在进行思维活动’就可以了。</p>
+<p class="wp-block-paragraph">但，怎么做呢？</p>
+<p class="wp-block-paragraph">在多年与自家成员的交互中我发现，事实上我们脑内自言自语以及不开口思维发言、默读时——也就是有意识且主动地进行思维活动，和他们说话的感觉是完全不同的。</p>
+<p class="wp-block-paragraph">（需要说明的是，tulpa和其他意识体说话，给宿主的不是‘现实亲耳听到’的感觉，而是和默读和自言自语类似的感觉——这也就是为什么萌新宿主很容易会搞不清t说的话，或者把t和其他意识体的话误解为自己脑抽突然冒出奇怪的念头。）</p>
+<p class="wp-block-paragraph">那是怎么样的感觉呢？语文课上教过默读吧，尝试着默读看看，或者脑内描绘画面、心算计算题。感受一下大脑是怎么在活动的，那就是我们自己在进行有意识思维时的感觉。</p>
+<p class="wp-block-paragraph">而tulpa和其他意识体说话和传达信息时，常见表现形式为‘毫无预兆突然冒出某种念头’，有的人能感受到其他意识体的思考过程，此时的感觉类似‘自己的思维像水下的的卵石一样呆在那里，不属于自己的思考像流水一样滑过大脑和思维’。<br/>但不管是发生哪种情况，这期间我们都不会感受到自己的大脑会像上文提到的一样发生活动。</p>
+<p class="wp-block-paragraph">所以，判断自己有没有脑补和开口，其实只要记住这种‘有意识进行思维活动’的感觉，并在事件发生时注意一下自己的大脑那时候有没有像这样动起来。</p>
+<p class="wp-block-paragraph">判断之后遵循一个定律——脑子里冒出念头时，如果自己当时没主动想任何内容（没感知到大脑出现‘有意识进行思维活动’时的感觉），一律当这句话是其他人说的。</p>
+<p class="wp-block-paragraph">遵循以上判断步骤，再加上补问tulpa一句‘你刚刚是不是说了xxxxx（重复感知到的内容）’，你就可以确认你能不能感知到你家t的意思了。</p>
+<p class="wp-block-paragraph">（之所以要问，是因为侵入性思维会伪装成其他意识体的声音做出恶言和负面发言，如果恶言出现时不对当事人进行询问确认就直接以为是对方发言的话，是会导致误会和与t之间情感受伤的关系隔阂的。）</p>
+<p class="wp-block-paragraph">由于不少tulpa的声音早期并不会和宿主区分太明显（特别是和宿主性别相同和年龄相近的），所以做这种判断时，你其实连判断感知到的声音是否与自己默读时的声音有区别都不需要。</p>
+<p class="wp-block-paragraph">就像我说的——你只要在疑似tulpa和其他意识体声音的突然念头和心声出现时，确认自己的思维有没有出现‘有意识进行思维活动’时的感觉，就可以了。</p>
+</div></article>
+<nav class="nav"><a href="post-1432.html"><span>← 更早</span>Tulpa技能危险性及常见误区及私货</a><a href="post-1445.html" style="text-align:right"><span>更新 →</span>记忆，身份与世界——再论系魂和tulpa</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

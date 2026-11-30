@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>幽灵式交换 · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2025/01/23/ghost-switching/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>幽灵式交换</h1>
+<div class="meta"><span>🗓 2025-01-23</span><span>📁 附体 / 交换类</span></div>
+<details class="toc"><summary>本文目录（2 节）</summary><ol><li><a href="#sec-0">分离</a></li><li><a href="#sec-1">连接</a></li></ol></details>
+<div class="content">
+<p class="has-text-align-center wp-block-paragraph" style="font-size:28px"><strong>我们的交换方法：幽灵交换 </strong></p>
+<p class="wp-block-paragraph"><strong>作者：sophieinwonderland</strong>
+</p>
+<p class="wp-block-paragraph"><strong>译者：海音铃，阿维希德</strong>
+</p>
+<p class="wp-block-paragraph"><strong>校对：鸢语系统（无名，泽），羽</strong>
+</p>
+<p class="wp-block-paragraph">
+  任何完整的交换都需要两个步骤：分离和连接。你既要断开现在在前台的意识体和身体的连接，又要将其他想要到前台的意识体连接到身体。
+</p>
+<p class="has-vivid-red-color has-text-color wp-block-paragraph"><strong>！！！请注意，此方法极其依赖意象法，对于无法使用意象法的人来说可能无效。！！！</strong>
+</p>
+<p class="wp-block-paragraph">
+  这种方法的目的是将当前在前台的意识体和想要到前台的意识体看作想要交换身体控制权的幽灵。
+</p>
+<h2 class="wp-block-heading" id="sec-0"><strong>分离</strong>
+</h2>
+<p class="wp-block-paragraph">
+  本节是在前台的意识体需要做的。你首先需要坐下来。闭上眼睛。放松身体的每个部位。
+</p>
+<p class="wp-block-paragraph">
+  你通过从你的大脑经过神经系统输送的各种信号来控制身体。你现在需要做的是停止这些信号的传出。你可能仍在接收传入的感觉信号，但也要尽可能地将它们拒之门外。
+</p>
+<p class="wp-block-paragraph">
+  现在，从身体里走出来。睁开想象的眼睛，把自己想象成一个幽灵，离开自己的身体。当然，你不是字面意义上的幽灵。这只是你自己的精神的代表，你的意识。
+</p>
+<p class="wp-block-paragraph">
+  现在，转过身来，看看身体。你在那里看到的不是你。它从来都不是。它只是你居住和控制的容器，用来与物理世界互动。现在你已经走出了它，让别人接管了。
+</p>
+<p class="wp-block-paragraph">
+  花点时间回头看看身体，相信这是真的。
+</p>
+<p class="wp-block-paragraph">
+  把准备接管身体的意识体描绘到你旁边。
+</p>
+<p class="wp-block-paragraph">
+  很好，现在将视角传递给想要到达前台的意识体。
+</p>
+<h2 class="wp-block-heading" id="sec-1"><strong>连接</strong>
+</h2>
+<p class="wp-block-paragraph">
+  这部分是想要到达前台的意识体要做的。
+</p>
+<p class="wp-block-paragraph">
+  当我谈论视角时，我希望你采取你自己的第一人称视角。
+</p>
+<p class="wp-block-paragraph">
+  花点时间用这个视角环顾四周，通过你的心灵之眼想象你周围的空间。感受你的形象。看看之前在前台的意识体的形象，再看看身体。
+</p>
+<p class="wp-block-paragraph">
+  将双腿放入身体的腿里，根据需要收缩或伸展腿部让它们贴合。
+</p>
+<p class="wp-block-paragraph">
+  让你的双腿完美地贴合身体。不过不要把身体一下子全放进来，先只把腿放进来。
+</p>
+<p class="wp-block-paragraph">
+  腿现在是你的了。专注于你的腿的感觉。它们在接触什么？不久前，上一个在前台的意识体停止了对身体输出信号。现在你负责感官输入，通过腿感受一切。通过你的腿。
+</p>
+<p class="wp-block-paragraph">
+  一旦你成功打开了感官输入，你对身体发送信号就会很容易。当你感到舒适时，摆动你的脚趾。如果你想，你可以试着向前移动一只脚。用一只脚蹭蹭另一只脚。做任何你想做的事，因为脚现在是你的了。
+</p>
+<p class="wp-block-paragraph">
+  靠向身体让自己的形象更多的放入身体，接着重复这个过程。在做下一步之前，扭扭屁股来确认一下你有没有成功。
+</p>
+<p class="wp-block-paragraph">
+  接下来，胳膊和手也这样做，再次接管输入和输出。晃晃手指，伸伸胳膊等等。
+</p>
+<p class="wp-block-paragraph">
+  最后，将头靠在身体的头部。这是意识在身体中的位置。将它据为己有。集中地感受头的全部，而不仅仅是触觉。倾听从耳朵里传来的声音，通过鼻孔闻到世界的气味。然后，当你准备好了，你可以睁开眼睛。这个动作不是由之前闭眼的那位意识体做到的，而是另一个人。
+</p>
+<p class="wp-block-paragraph">
+  如果一切顺利，你系统地将身体一部分一部分地据为己有，就完全到达了前台。
+</p>
+<p class="wp-block-paragraph">   祝贺！ </p>
+<hr class="wp-block-separator"/>
+<p class="wp-block-paragraph"><strong>结束语：</strong>这种方法很长，因为它是针对初学者的。不过，通过练习，你可能会只需要让 “在前台的意识体退出，新的意识体进入，！！完成。”而且你可以在慢跑时做到，在2秒内就完成一次完整的交换而没有错过节拍。（译者注：在不熟悉交换时最好在安全的地方练习交换）随着你越来越熟练交换，你可以根据自己的情况减少一些非必需的步骤。
+</p>
+<p class="wp-block-paragraph"><strong>给第一次来到前台的意识体的信息，关于前台的怀疑和程序记忆：</strong>
+</p>
+<p class="wp-block-paragraph">
+  心理学上有一个著名的或臭名昭著的HM案例研究。简而言之，HM接受了脑叶切除术，他的大脑中负责形成新记忆的部分被移除，这使他无法形成长期记忆。
+</p>
+<p class="wp-block-paragraph">
+  结果发现，当被要求执行某些绘图任务时，他会在几分钟内就忘记自己完成了这些任务。然而，当他第二天重复这项任务时，尽管他没有有意识地记得以前执行过这项任务，但他表现出水平提高的迹象。
+</p>
+<p class="wp-block-paragraph">
+  这是由于所谓的程序记忆。肌肉记忆和身体技能的记忆在很大程度上与意识脱节。
+</p>
+<p class="wp-block-paragraph">   第一次到前台时，你可能会发现身体想要按照不属于你自己的习惯行事。这是完全正常的，无需担心，因为许多习惯被身体记住了（译者注：也就是“<a href="https://wiki.pluralitycn.com/%E5%89%8D%E5%8F%B0%E6%83%AF%E6%80%A7">前台惯性</a>”）。所以，当你发现你的手在你不注意的时候移动到上一个在前台的人习惯放置的位置时，请不要惊慌。这并不意味着你没有真正来到前台。这只是程序记忆，没什么好担心的。 </p>
+<p class="has-pale-pink-color has-text-color has-medium-font-size wp-block-paragraph"><strong>感谢你的阅读，祝你有愉快的前台体验！</strong>😁
+</p>
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"><p>原文地址：<a href="https://sophieinwonderland.tumblr.com/post/694689189489508352/our-switching-method-ghost-switching">https://sophieinwonderland.tumblr.com/post/694689189489508352/our-switching-method-ghost-switching</a></p></blockquote>
+<p class="wp-block-paragraph"></p>
+</div></article>
+<nav class="nav"><a href="post-1739.html"><span>← 更早</span>Tulpamancy： 通往奇美异幻的指南 | 常见问答</a><a href="post-1820.html" style="text-align:right"><span>更新 →</span>对话以外的塑造方法</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

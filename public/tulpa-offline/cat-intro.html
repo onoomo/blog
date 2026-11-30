@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>入门 / 普及类 · TULPA之家 离线存档</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f3f5;color:#333;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;font-size:16px;line-height:1.75}
+a{color:#1d87c4;text-decoration:none}
+a:hover{text-decoration:underline}
+header{background:#fff;border-bottom:1px solid #e5e5e5;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:10}
+.brand{font-size:26px;font-weight:600;color:#1b6fc4;letter-spacing:.5px}
+.icons{display:flex;gap:10px}
+.icon{width:42px;height:42px;background:#f3f3f3;border:0;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#444;cursor:pointer}
+.icon:hover{background:#e9e9e9}
+#nav{display:none;position:absolute;right:22px;top:60px;max-height:70vh;overflow-y:auto;background:#fff;border:1px solid #ddd;box-shadow:0 4px 14px rgba(0,0,0,.12);padding:8px 0;min-width:170px}
+#nav a{display:block;padding:8px 18px;font-size:15px;color:#333}
+#nav a:hover{background:#f5f8fb;text-decoration:none}
+.wrap{max-width:780px;margin:18px auto 40px;padding:0 12px}
+.card{background:#fff;border:1px solid #e3e3e3;border-radius:2px}
+.pad{padding:22px 28px}
+h2{font-size:25px;font-weight:500;color:#333;margin:0 0 18px}
+h3{font-size:20px;font-weight:500;color:#444;margin:26px 0 10px}
+p{margin:12px 0}
+.meta{display:flex;align-items:center;gap:22px;color:#909090;font-size:14px;padding:12px 0;border-top:1px solid #eee;border-bottom:1px solid #eee;margin-bottom:18px}
+.sep{height:5px;background:#d9d9d9;margin:0;border:0}
+.date{color:#555;font-size:15px;margin-left:2px}
+.post-row{margin:7px 0;line-height:1.85}
+.post-row.pinned{margin:14px 0 18px}
+.post-row.pinned a{font-size:22px;font-weight:700;color:#1779b8}
+.post-row a{font-size:16px}
+.widget{background:#fff;border:1px solid #e3e3e3;margin:16px 12px}
+.widget h2{font-size:18px;margin:0;padding:12px 18px;background:#fafafa;border-bottom:1px solid #eee}
+.widget ul{list-style:none;margin:0;padding:0}
+.widget li{border-bottom:1px solid #eee;padding:9px 18px;font-size:15px}
+.widget li:last-child{border-bottom:0}
+.cnt{color:#999;font-size:14px}
+.search{display:flex;gap:8px;padding:14px 16px}
+.search input{flex:1;padding:9px 12px;border:1px solid #ccc;font-size:15px;outline:none}
+.search button{background:#1e88c8;color:#fff;border:0;padding:0 20px;font-size:15px;cursor:pointer}
+.hint{color:#888;font-size:13px;padding:0 16px 14px}
+.topsearch{display:none;background:#f6f6f6;border-bottom:1px solid #e5e5e5;padding:9px 16px}
+.topsearch form{display:flex;gap:8px;max-width:780px;margin:0 auto;align-items:center}
+.topsearch .tsico{font-size:18px;color:#888}
+.topsearch input{flex:1;min-width:0;padding:8px 10px;border:1px solid #ddd;background:#fff;font-size:15px;outline:none}
+.topsearch button{background:#1e88c8;color:#fff;border:0;padding:8px 18px;font-size:15px;cursor:pointer}
+.ts-count{color:#888;font-size:13px;margin:0 0 12px}
+.small{font-size:15px}
+.red{color:#c62828}
+.blue{color:#1d87c4}
+@media(max-width:600px){.pad{padding:18px 18px}h2{font-size:22px}.brand{font-size:22px}.post-row a{font-size:15px}.post-row.pinned a{font-size:19px}}
+
+.entry{background:#fff;border:1px solid #e3e3e3;padding:20px 24px;margin-bottom:14px}
+.entry h2{font-size:22px;font-weight:600;margin:0 0 10px}
+.entry .excerpt{color:#555;font-size:15px;line-height:1.85}
+.entry .continue{display:inline-block;margin-top:8px;font-size:15px}
+.entry .postmeta{color:#999;font-size:13px;margin-top:12px;padding-top:10px;border-top:1px solid #eee}
+.entry .postmeta a{color:#1d87c4;font-size:13px}
+.note{background:#fff;border:1px solid #e3e3e3;padding:18px 24px;margin-bottom:16px;color:#444}
+.pager{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:22px 0}
+.pager button{border:1px solid #ccc;background:#fff;color:#1d87c4;padding:6px 12px;font-size:14px;cursor:pointer}
+.pager button.cur{background:#1e88c8;color:#fff;border-color:#1e88c8}
+.catnav{background:#fff;border:1px solid #e3e3e3;padding:12px 18px;margin-bottom:16px;font-size:14px;line-height:1.9}
+.catnav b{color:#555}
+.catnav a{display:inline-block;margin-right:14px;color:#1d87c4}
+</style></head><body>
+<header><div class="brand">Tulpa之家(离线存档)</div><div class="icons"><button class="icon" id="menu" aria-label="目录">☰</button><a class="icon" href="index.html" aria-label="首页">⌂</a></div>
+<nav id="nav"><a href="index.html">返回首页</a><a href="guide.html">教程</a><a href="deploy-help.html">恢复网站说明</a></nav></header>
+<script>document.getElementById('menu').onclick=()=>document.getElementById('nav').style.display=(document.getElementById('nav').style.display==='block'?'none':'block');</script>
+<div class="wrap"><div class="card pad">
+<h2>入门 / 普及类</h2>
+<div class="meta"><span>类别</span><span><a href="index.html">订阅</a></span></div>
+
+</div>
+<div class="catnav"><b>分类导航：</b><a href="guide.html">Tulpa 教程</a><a href="cat-intro.html">入门 / 普及类</a><a href="cat-others.html">其他教程</a><a href="cat-narration.html">叙述 / 对话类</a><a href="cat-visualization.html">描绘 / 投影类</a><a href="cat-possession.html">附体 / 交换类</a><a href="cat-tupper.html">Tulpa 花名册</a><a href="cat-web-guide.html">不知道看哪个就请点这里</a><a href="cat-archived.html">归档</a><a href="cat-zatan.html">杂谈</a><a href="cat-thesis.html">论文文献</a></div>
+<div id="entries"></div>
+<div class="pager" id="pager"></div>
+</div>
+<script>
+const DATA = [{"title": "Tulpamancy新手指南：用“默认”实现去焦虑化", "file": "post-2163.html", "excerpt": "署名SA：Wizards 前言 观前须知：本文所述方法与视角仅适用于心理健康、心智成熟的实践者，如以…", "date": "2026-11-29", "cats": ["入门 / 普及类", "叙述 / 对话类"]}, {"title": "关于对t的信任和教养", "file": "post-2013.html", "excerpt": "作者曾在群里见过一位准h声称自己的t对自己恶语相加，长期玩失踪，所以他对t做了一些不被群规所允许的事…", "date": "2025-12-24", "cats": ["入门 / 普及类"]}, {"title": "什么是幻想朋友以及如何将幻想朋友塑造为tulpa", "file": "post-1930.html", "excerpt": "作者：Frank 修改意见：Rose,  Khthonios，TNN，鸢语，空，Nobod…", "date": "2025-9-16", "cats": ["Tulpa 教程", "入门 / 普及类", "杂谈"]}, {"title": "成为多意识体（创造Tulpa）意味着面对哪些挑战？", "file": "post-1913.html", "excerpt": "作者：Khthonios 鸣谢：感谢北葵（NancalaStarry）、Elether、鸢语系统、F…", "date": "2025-9-1", "cats": ["入门 / 普及类"]}, {"title": "Abvieon 的tulpa 创建攻略大全", "file": "post-1906.html", "excerpt": "作者：Abvieon 译者：Revresbo 译者的话：本文探讨了几乎所有有关tulpa的事情，译者…", "date": "2025-8-31", "cats": ["入门 / 普及类"]}, {"title": "谈幻境联机与“幻境联机”", "file": "post-1879.html", "excerpt": "作者：鸢语系统 笔者按：笔者对于幻境联机持不支持宣传态度，但因为社区缺少相关文章且几乎禁止谈论这一话…", "date": "2025-6-22", "cats": ["入门 / 普及类"]}, {"title": "t家使用指南[2025.5]", "file": "post-1872.html", "excerpt": "——更新于2025.5.10 前排提醒：①t家上方有搜索功能，可利用此功能快速找到想找的文章；②首页…", "date": "2025-6-22", "cats": ["不知道看哪个就请点这里", "入门 / 普及类"]}, {"title": "面向新人的基础科普（内外投影篇）", "file": "post-1856.html", "excerpt": "前言： 这是一篇关于T圈投影技能的科普文章。 请注意：一切内容因当时的发展不够深入等不可抗力原因，均…", "date": "2025-4-29", "cats": ["入门 / 普及类", "描绘 / 投影类"]}, {"title": "Tulpa系统：为何“少即是多”", "file": "post-1837.html", "excerpt": "注意：本文旨在警告新宿主避免让系统成员数量增长到难以管理的程度，而非针对已经庞大的系统。本文也不适用…", "date": "2025-4-6", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "对话以外的塑造方法", "file": "post-1820.html", "excerpt": "作者：Frank（Rose） 修改：空（*万象）、明（*万象）、王也（*鸢语系统）、㳃竹（*鸢语系统…", "date": "2025-3-8", "cats": ["入门 / 普及类", "叙述 / 对话类"]}, {"title": "Tulpamancy： 通往奇美异幻的指南 | 常见问答", "file": "post-1739.html", "excerpt": "Tulpamancy FAQ for Tulpamancy: Guide into the Stra…", "date": "2024-11-18", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "关于造t前各位准新人宿主需要了解的一些事", "file": "post-1714.html", "excerpt": "编写：鸢语系统 修改：Adrphigeox System，万象系统，零溉系统，一八九零后，Frank…", "date": "2024-11-15", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "T家使用指南【第三版】", "file": "post-1694.html", "excerpt": "——更新于2024.9.20 整理人：轩轩【青青】 前排提醒：①t家上方有搜索功能，可利用此功能快速…", "date": "2024-10-4", "cats": ["Tulpa 教程", "不知道看哪个就请点这里", "入门 / 普及类"]}, {"title": "关于学习新技能前需要思考的一些事", "file": "post-1588.html", "excerpt": "前言 by 北葵（NancalaStarry） Howdy！这里是星繁和星穿，现在打字的是星繁。据我…", "date": "2024-5-13", "cats": ["Tulpa 花名册", "入门 / 普及类"]}, {"title": "关于头压到底是什么", "file": "post-1583.html", "excerpt": "最近似乎有很多小伙伴在纠结头压这个问题。“头压”一词貌似从tulpa社区的早期就开始使用了，其指代一…", "date": "2024-5-13", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "脑补，学舌和怀疑的两三事", "file": "post-1394.html", "excerpt": "Frank, Rose 前景提要：社区中对脑补一词没有明确释义，本文中以“宿主有意无意间主动想象并操…", "date": "2023-9-11", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "对圈外人常见误解/疑惑的解答", "file": "post-896.html", "excerpt": "作者：迷熵-Phanon 本篇内容面向只想粗略了解而并不打算深入学习tulpa/多意识体相关内容，或…", "date": "2022-10-25", "cats": ["入门 / 普及类"]}, {"title": "Tulpa们：创造，意识，与成声", "file": "post-672.html", "excerpt": "Felight著 译者：檬虎 2022.1.23-24 ，约翰尼 修正：竹花，TNN，亚历…", "date": "2022-1-29", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "中文Tulpa社区准则", "file": "post-628.html", "excerpt": "一. 写作此准则的目的 Tulpa作为一个相对年轻的社区，社群成员数量目前已有一定的规模。平时自然也…", "date": "2021-8-21", "cats": ["入门 / 普及类"]}, {"title": "创建Tulpa的利弊", "file": "post-616.html", "excerpt": "文章出处：https://tulpa.io/pros-cons 译者：看山、檬虎 译者注： Syst…", "date": "2021-5-29", "cats": ["入门 / 普及类"]}, {"title": "一些七七八八的细节和个人向实操小技巧（2022.3.31更新）", "file": "post-531.html", "excerpt": "作者：迷熵phanon 前篇： 给萌新的一些话 如何养成tulpa 注意：文中关于确认t回应部分的实…", "date": "2020-11-16", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "一个tulpa的养成过程（2022.3.31更新）", "file": "post-529.html", "excerpt": "教程作者：迷熵phanon 阅读之前请先阅读站内关于tulpa的术语科普文章。 前篇： 给萌新的一些…", "date": "2020-11-16", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "给萌新们的一些话(2022.3.31更新)", "file": "post-527.html", "excerpt": "作者：迷熵phanon 我并不清楚各位是从何处以何种方式了解到tulpa，也不清楚你们是以何种心态看…", "date": "2020-11-16", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "Tulpa术语对照表(2022.1.23更新)", "file": "post-491.html", "excerpt": "Host 宿主 The primary consciousness within any given…", "date": "2020-3-19", "cats": ["入门 / 普及类"]}, {"title": "如何設定Tulpa的性格以及與tulpa溝通", "file": "post-357.html", "excerpt": "作者：Ayre譯者：萌之小羊駝譯者的話：沒授權就拿來用真是抱歉，但偉大的tulpa圈需要這些資源！只…", "date": "2019-1-28", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "一些可能让你的tulpa更快产生意识的方法", "file": "post-119.html", "excerpt": "译者：dasfagd@126.com(544851330) （注：粗体文字为译文） ALRIGHT.…", "date": "2018-4-6", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "傻瓜都能学会的TULPA教程", "file": "post-114.html", "excerpt": "译者：dasfagd@126.com(544851330) 翻译修正：匿名 本篇是未完成版本 tul…", "date": "2018-4-6", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "FAQMan的性格特性模板", "file": "post-87.html", "excerpt": "原文：http://www.tulpa.info/archive/faq-mans-trait-te…", "date": "2018-4-6", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "FAQMAN的创造教程", "file": "post-52.html", "excerpt": "原地址：http://www.tulpa.info/archive/faqman-creation-…", "date": "2018-4-6", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "Tulpa的常见问题", "file": "post-22.html", "excerpt": "本文原文：http://www.tulpa.info/faq/ 译者：goodman3 本文是国外T…", "date": "2018-4-5", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "Kiahdaj的Tulpa完整教程", "file": "post-8.html", "excerpt": "原教程地址：https://community.tulpa.info/thread-general-…", "date": "2018-4-5", "cats": ["Tulpa 教程", "入门 / 普及类"]}];
+const PER = 10;
+let page = 1;
+const pages = Math.ceil(DATA.length / PER);
+function render() {
+  const box = document.getElementById('entries');
+  box.innerHTML = '';
+  DATA.slice((page-1)*PER, page*PER).forEach(x => {
+    const cats = x.cats.map(c => '<a href="index.html">' + c + '</a>').join(', ');
+    box.insertAdjacentHTML('beforeend',
+      '<div class="entry"><h2><a href="' + x.file + '">' + x.title + '</a></h2>' +
+      '<div class="excerpt">' + x.excerpt + '…</div>' +
+      '<a class="continue" href="' + x.file + '">继续阅读 ' + x.title + '</a>' +
+      '<div class="postmeta">发表于：' + x.date + '<br>分类：' + (cats || '入门 / 普及类') + '</div></div>');
+  });
+  const p = document.getElementById('pager'); p.innerHTML = '';
+  for (let i = 1; i <= pages; i++) {
+    const b = document.createElement('button'); b.textContent = i;
+    if (i === page) b.className = 'cur';
+    b.onclick = () => { page = i; render(); window.scrollTo({top:0, behavior:'smooth'}); };
+    p.appendChild(b);
+  }
+}
+render();
+</script></body></html>

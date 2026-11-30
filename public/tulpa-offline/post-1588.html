@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>关于学习新技能前需要思考的一些事 · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2024/05/13/learning_new_skills/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>关于学习新技能前需要思考的一些事</h1>
+<div class="meta"><span>🗓 2024-05-13</span><span>📁 Tulpa 花名册 / 入门 / 普及类</span></div>
+<details class="toc"><summary>本文目录（4 节）</summary><ol><li><a href="#sec-0">检验动机正确</a></li><li><a href="#sec-1">确保足够了解</a></li><li><a href="#sec-2">理解双方意愿</a></li><li><a href="#sec-3">分析现实可行性</a></li></ol></details>
+<div class="content"><h1 class="western"><span lang="zh-CN"><span style="color: #7287fd;">前言</span></span></h1>
+<p class="wp-block-paragraph"><span style="font-size: medium;">by </span><span style="font-size: medium;"><span lang="zh-CN">北葵（</span></span><span style="font-size: medium;">NancalaStarry</span><span style="font-size: medium;"><span lang="zh-CN">）</span></span></p>
+<p class="wp-block-paragraph"><span style="font-size: medium;">Howdy</span><span style="font-size: medium;"><span lang="zh-CN">！这里是星繁和星穿，现在打字的是星繁。据我了解，星穿并不是我通过常规的</span></span><span style="font-size: medium;">Tulpa</span><span style="font-size: medium;"><span lang="zh-CN">创造手段塑造的，一时间也懒得细细分类是什么型了，干脆把它安排在自发吧（趴）。</span></span></p>
+<p class="wp-block-paragraph"><span style="font-size: medium;"><span lang="zh-CN">总而言之，我只是先声明一下我自家的——（以下我浅浅地将<b><span style="color: #0070c0;">宿主</span></b></span></span><span style="font-size: medium;"><b><span style="color: #0070c0;">/</span></b><span style="font-size: medium;"><span lang="zh-CN"><b>主导主动且带有目的性地去进行创造行为的对象意识体</b></span></span>称为“自家”，同时<b><span style="color: #0070c0;">宿主</span></b></span><span style="font-size: medium;"><b><span style="color: #0070c0;">/</span></b><span style="font-size: medium;"><span lang="zh-CN"><b>主导</b></span></span>也是如此，我会在下文将其称为“家长”，<em class="cjk"><span style="color: #40a02b;">由于我很难靠文字下定义概括，但是这个词本身又很容易将其抽象概括，实在没办法很好下定义（汗，我太菜了）</span></em>）——星穿并不是明确意义上的</span><span style="font-size: medium;">Tulpa</span>&gt;<span style="font-size: medium;"><span lang="zh-CN">，因此接下来的内容，虽然是与“意识体都能试着去掌握的技能”有关，但由于现在我在</span></span><span style="font-size: medium;">Tulpa</span><span style="font-size: medium;"><span lang="zh-CN">的社区里游玩<span style="text-decoration: line-through;">（耶</span></span></span><span style="font-size: medium;"><span style="text-decoration: line-through;">x</span></span><span style="font-size: medium;"><span lang="zh-CN">，对社区的理解也大多在此，容易以偏概全，再加上其他类型的意识体与创造型的或多或少有些区别，所以还是有必要澄清一下的。</span></span></p>
+<figure class="wp-block-image"><img alt="Shape1" decoding="async" loading="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAkAAAAACCAYAAACwlWN4AAAAJklEQVR4nO3OMQEAMAgDsB3411Cn4IIdJApSSfoBABxSvwMAANsGLRwC6I4fRp4AAAAASUVORK5CYII="/></figure>
+<h1 class="western wp-block-heading"><span lang="zh-CN"><span style="color: #7287fd;">正文</span></span></h1>
+<figure class="wp-block-image"><img alt="Shape2" decoding="async" loading="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAkAAAAACCAYAAACwlWN4AAAAJklEQVR4nO3OMQEAMAgDsB3411Cn4IIdJApSSfoBABxSvwMAANsGLRwC6I4fRp4AAAAASUVORK5CYII="/></figure>
+<p class="wp-block-paragraph"><span style="font-size: medium;"><span lang="zh-CN"><span style="color: #dc8a78;"><span style="font-size: medium;">我想把一句话提前在这里声明一下的是：我认为下面提到的第二点、第三点与第一点</span></span></span><b><span style="color: #0070c0;"><span style="font-size: medium;">同样重要</span></span></b></span><span style="color: #dc8a78;"><span style="font-size: medium;">。</span></span></p>
+<p class="wp-block-paragraph"><span style="font-size: medium;"><span lang="zh-CN"><span style="font-size: medium;">因此，我更愿意将这三者的思考放在学习新技能前的</span></span><u><span style="font-size: medium;">同一时期</span></u></span><span style="font-size: medium;">，我会称之为</span><b><span style="color: #0070c0;"><span style="font-size: medium;">冷静期</span></span></b><span style="font-size: medium;">。</span><span style="color: #dc8a78;"><span style="font-size: medium;">学习一项新技能并非儿戏，</span></span><span style="font-size: medium;"><span lang="zh-CN">因此不妨冷静下来，认真想想</span></span><span style="font-size: medium;">，在冷静期思考清楚之后，再<span lang="zh-CN">决定下一步</span></span><span style="font-size: medium;">。</span></p>
+<figure class="wp-block-image"><img alt="Shape3" decoding="async" loading="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAkAAAAACCAYAAACwlWN4AAAAJklEQVR4nO3OMQEAMAgDsB3411Cn4IIdJApSSfoBABxSvwMAANsGLRwC6I4fRp4AAAAASUVORK5CYII="/></figure>
+<p class="wp-block-paragraph"><span style="font-size: medium;"><span lang="zh-CN"><b><span style="color: #0070c0;"><span style="font-size: medium;">技能并非必需品。</span></span></b></span></span></p>
+<p><span style="font-size: medium;"><span lang="zh-CN"><span style="font-size: medium;">我见过有独立意识的意识体，即便尚未成声（这已经是很基础的技能了），也能通过陪伴和行为很好地分担了宿主的低落情绪，和一部分会交换的意识体系统相比，甚至更加幸福。我也体验过因为我和星穿两位的操作失误，第一次交换给我们带来如猛兽般的认知混乱，在几个月时间里被不断折磨又要不断调整，星穿甚至产生过一段时间的性格偏移。因学习技能而带来不幸，这也并非危言耸听。</span></span></span></p>
+<p><span lang="zh-CN">拥有技能不完全等于拥有幸福，不要因一时冲动而盲目学习技能。因此这一观点我认为很有必要一提。永远留给自己一次重新思考的机会总是好的，毕竟自家和家长本身就有</span><b>相当长的相处时间</b>（甚至是<b>一辈子</b>）相互陪伴，如果不是很有必要，一些高难度的技能的训练似乎也没必要那么紧迫，对吧？如果出了什么问题呢？这可能会影响你们一辈子。</p>
+<figure class="wp-block-image"><img alt="Shape4" decoding="async" loading="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAkAAAAACCAYAAACwlWN4AAAAJklEQVR4nO3OMQEAMAgDsB3411Cn4IIdJApSSfoBABxSvwMAANsGLRwC6I4fRp4AAAAASUVORK5CYII="/></figure>
+<h2 class="western wp-block-heading" id="sec-0"><span lang="zh-CN"><span style="color: #7287fd;">检验动机正确</span></span></h2>
+<p class="wp-block-paragraph"><span style="font-size: medium;"><span lang="zh-CN">在我观察到的社区对技能的表现上，对让自家学习技能的<u>动力来源</u>（以下简称“动力源”）有很多，以下是我个人总结（排序无先后顺序）：</span></span></p>
+<ul class="wp-block-list"><li>
+<p class="western" style="line-height: 100%; page-break-inside: auto; orphans: 2; widows: 2; margin-top: 0.19in; margin-bottom: 0in; page-break-after: auto;">[<span lang="zh-CN"><b><span style="color: #0070c0;">扩权</span></b></span>]<span lang="zh-CN">追求自家更高的自由度和独立性</span></p>
+</li><li>
+<p class="western" style="line-height: 100%; page-break-inside: auto; orphans: 2; widows: 2; margin-bottom: 0in; page-break-after: auto;">[<span lang="zh-CN"><b><span style="color: #0070c0;">真实化</span></b></span>]<span lang="zh-CN">体现自家的真实性</span></p>
+</li><li>
+<p class="western" style="line-height: 100%; page-break-inside: auto; orphans: 2; widows: 2; margin-bottom: 0in; page-break-after: auto;">[<span lang="zh-CN"><b><span style="color: #0070c0;">社会化</span></b></span>]<span lang="zh-CN">自家参与到现实生活</span></p>
+</li><li>
+<p class="western" style="line-height: 100%; page-break-inside: auto; orphans: 2; widows: 2; margin-bottom: 0in; page-break-after: auto;">[<span lang="zh-CN"><b><span style="color: #0070c0;">个人目的</span></b></span>]<span lang="zh-CN">自家做某特定的事能满足特定个人意愿（例如兴趣爱好，或者是单纯的命令）</span></p>
+</li><li>
+<p class="western" style="line-height: 100%; page-break-inside: auto; orphans: 2; widows: 2; margin-bottom: 0in; page-break-after: auto;">[<span lang="zh-CN"><b><span style="color: #0070c0;">现实需要</span></b></span>]<span lang="zh-CN">出于现实的某种被迫需要</span></p>
+</li><li>
+<p class="western" style="line-height: 100%; page-break-inside: auto; orphans: 2; widows: 2; margin-bottom: 0in; page-break-after: auto;">[<span lang="zh-CN"><b><span style="color: #0070c0;">好奇</span></b></span>]<span lang="zh-CN">对技能本身或者对技能使用的结果好奇</span></p>
+</li><li>
+<p class="western" style="line-height: 100%; page-break-inside: auto; orphans: 2; widows: 2; margin-bottom: 0in; page-break-after: auto;">[<span lang="zh-CN"><b><span style="color: #0070c0;">攀比</span></b></span>]span lang=”zh-CN”&gt;（包括羡慕导致的内心不平衡，又或者跟风等）</p>
+</li><li>
+<p class="western" style="line-height: 100%; page-break-inside: auto; orphans: 2; widows: 2; margin-bottom: 0in; page-break-after: auto;">[<span lang="zh-CN"><b><span style="color: #0070c0;">自我满足</span></b></span>]<span lang="zh-CN">（仅为了点技能树或挑战自我等）</span></p>
+</li><li>
+<p class="western" style="line-height: 100%; page-break-inside: auto; orphans: 2; widows: 2; margin-bottom: 0.19in; page-break-after: auto;">[<span lang="zh-CN"><b><span style="color: #0070c0;">其他</span></b></span>]</p>
+</li></ul>
+<p class="wp-block-paragraph"><span style="font-size: medium;"><span lang="zh-CN">请注意两点：</span></span></p>
+<ol class="wp-block-list"><li> <p align="left" style="line-height: 100%; page-break-inside: auto; orphans: 2; widows: 2; margin-top: 0.19in; margin-bottom: 0in; page-break-after: auto;"><span style="font-size: medium;"><span lang="zh-CN">以上动力源对学习某一技能而言，可以单独一条成立，也可以叠加多条成立。</span></span></p> </li><li> <p align="left" style="line-height: 100%; page-break-inside: auto; orphans: 2; widows: 2; margin-bottom: 0.19in; page-break-after: auto;"><span style="font-size: medium;"><span lang="zh-CN">动力源的提供者不仅可以是家长，自家本身也可以作为动力源的提供者。</span></span></p> </li></ol>
+<p class="wp-block-paragraph"><span style="font-size: medium;"><span lang="zh-CN">从总结的动力源很容易看出，与在真实的家庭中对待一位家庭成员相比而言，在多个意识体的系统内，家长希望其他意识体能学习某项技能，在动力来源方面，有<u>与现实家庭领域一样的</u>（例如<b><span style="color: #0070c0;">好奇</span></b>），<u>也有完全专属于意识体领域的</u>（例如<b><span style="color: #0070c0;">真实化</span></b>），当然，当应用于多意识体领域中，<u>有些动力源本身促进的行为也会与现实家庭领域有异的</u>（例如<b><span style="color: #0070c0;">扩权</span></b>）。因此我认为新总结出这些动力源是有必要的。</span></span></p>
+<p class="wp-block-paragraph"><span style="font-size: medium;"><span lang="zh-CN">在了解了这些动力源以后，我想引入第一个在学习新技能前需要思考的第一点，<b><span style="color: #0070c0;">检验动机正确</span></b>。</span></span></p>
+<p class="wp-block-paragraph"><span style="font-size: medium;"><span lang="zh-CN">在以上的动力源中，有一些很明显不能作为促进意识体良性发展的动力源，即<b><span style="color: #0070c0;">好奇</span></b>、<b><span style="color: #0070c0;">攀比</span></b>、<b><span style="color: #0070c0;">自我满足</span></b>。这些更像是一时冲动导致的结果，而一时冲动会导致盲目地练习，更容易惹祸上身。即使是与其他动力源叠加，也不应该。本人非常不建议因一时冲动就猛扎进去练习技能，这并非儿戏。</span></span></p>
+<p class="wp-block-paragraph"><span style="font-size: medium;"><span lang="zh-CN">解决办法是，<b><span style="color: #0070c0;">请在排除所有不当的动力源以后再考虑技能训练</span></b>，这无论是对家长还是自家都有显而易见的好处。（不当的动力源是个不具体的概念，例如家长的<b><span style="color: #0070c0;">个人目的</span></b>不利于自家的发展，这也应该列为不当<br/><em class="cjk"><span style="color: #40a02b;">（例如家长让自家学交换代替自己写作业）</span></em>）</span></span></p>
+<p class="wp-block-paragraph"><span style="font-size: medium;"><span lang="zh-CN">没错，这句话不只是对家长说，<b><span style="color: #0070c0;">对于可能在读的自家也同样如此</span></b>，假如，</span></span><span style="font-size: medium;">Tulpa</span><span style="font-size: medium;"><span lang="zh-CN">因为好奇而强制尝试交换，其带来的结果，可能包含认知混乱等一系列问题。</span></span></p>
+<p class="wp-block-paragraph"><span style="font-size: medium;"><span lang="zh-CN">假如确实拥有一时冲动的动力源，没关系，这是人之常情，排除掉就是了，也不要尝试将不当的动力源重新合理化。那么，请冷静下来，以客观的角度重新审视打算进行训练的技能，看看双方是否确实需要该技能。去重新认清自己的动机，花多几天时间去思考，总比胡乱地合理化更有长远帮助。</span></span></p>
+<p class="wp-block-paragraph"><span style="font-size: medium;"><span lang="zh-CN">同时关于其他的动力源，也需要注意的是：所有的动力源都没有绝对的对，所有动力源都需要加以留意<span lang="zh-CN">判断</span>。例如：假如你的</span></span><span style="font-size: medium;">Tulpa</span><span style="font-size: medium;"><span lang="zh-CN">心智尚未成熟，盲目<b><span style="color: #0070c0;">扩权</span></b>可能会使他们缺乏安全感，像作为父母忍心将未成熟的孩子丢到社会摸爬滚打，美名其曰为你好。又例如，关于<b><span style="color: #0070c0;">现实需要</span></b>或者是<b><span style="color: #0070c0;">真实化</span></b>的动力源，是否已经没有了其他的替代手段？或者完全不能以一种更和缓的方式来代替技能训练？有时候人会无意间舍近求远，这当然也是人之常情。</span></span></p>
+<h2 class="western wp-block-heading" id="sec-1"><span lang="zh-CN"><span style="color: #7287fd;">确保足够了解</span></span></h2>
+<p class="wp-block-paragraph"><span style="font-size: medium;"><span lang="zh-CN">地基上建房子，<b><span style="color: #0070c0;">图纸准备好了，材料清单列好了</span></b>，房子自然搭得又快又好看，而且坚固又不易倒塌。而图纸和材料清单就是要提前了解的。学习这类技能也是如此。</span></span></p>
+<p class="wp-block-paragraph"><span style="font-size: medium;"><span lang="zh-CN">我很喜欢群友说过的一个比喻，“对脑子动刀”。我觉得很好理解，无论是造</span></span><span style="font-size: medium;">tulpa</span><span style="font-size: medium;"><span lang="zh-CN">本身，还是学习技能本身，这些都是在扩张普通人大脑的局限，本身就在脑子可承受范围悬崖边上蹦迪试探，都在<span style="color: #0070c0;"><br/></span><b><span style="color: #0070c0;">“对脑子动刀”</span></b><span style="color: #0070c0;"><br/></span>。即便我不想把这些说得太可怕，但为了避免在失败后再去体验可怕的追悔莫及，你也应该要理解这些话的良心用苦。</span></span></p>
+<p class="wp-block-paragraph"><span style="font-size: medium;"><span lang="zh-CN">从</span></span><span style="font-size: medium;"><span style="color: #0000ff;"><u><a class="local-link" href="post-1432.html"><span style="color: #548dd4;">Tulpa</span><span style="font-size: medium;"><span lang="zh-CN">技能危险性及常见误区及私货–</span></span></a></u></span><u><a class="local-link" href="post-1432.html"><span style="font-size: medium;">Tulpa<span lang="zh-CN">之家</span></span></a></u></span>可以看到，即使是最普通的描绘、投影都有潜在风险，这些风险不容小觑，<b><span style="color: #0070c0;">一旦你漏掉了某个关键点，没有谁能担保你不会陷入错误带来的麻烦当中</span></b>。</p>
+<p class="wp-block-paragraph"><span style="font-size: medium;"><span lang="zh-CN">再者，前辈们走过的路，踩过的坑，都是确确实实的。为了尽可能在练习过程中走得正确，<b><span style="color: #0070c0;">跟着前辈留下的足迹和标记</span></b>会比在黑暗中摸索会更好，这些都是为了避免你掉入深坑的保险措施。</span></span></p>
+<p class="wp-block-paragraph"><span style="font-size: medium;"><span lang="zh-CN">同时，为了在练习过程中<b><span style="color: #0070c0;">不抱有有意或无意的侥幸心理</span></b>（例如，认为自己发现了某条新的道路就去尝试，又或者遇到了突发情况但做出了鲁莽的选择，等等），在练习之前有对该技能有充分的知识储备时相对来说比较好的，可以减少因无知带来的侥幸心理。</span></span></p>
+<p class="wp-block-paragraph"><span style="font-size: medium;"><span lang="zh-CN">总之，练习之前，去了解一个技能包括技能大概的实现原理、实现步骤、成功结果、危险警告、危险处理</span></span><span style="font-size: medium;">……</span><span style="font-size: medium;"><span lang="zh-CN">等等等等。总之越详细，越好。</span></span></p>
+<h2 class="western wp-block-heading" id="sec-2"><span lang="zh-CN"><span style="color: #7287fd;">理解双方意愿</span></span></h2>
+<p><span style="font-size: medium;"><span lang="zh-CN">在自家已经拥有了自主意识的情况下，无论如何，练习一个新的技能，<b><span style="color: #0070c0;">都需要双方有足够的沟通</span></b>，在了解到双方的意愿后，才能进行，也才好进行。即便可能出于某些现实原因不得不做的情况下，最好还是依旧保留对方的知情权，有沟通总比无沟通好。在一方不乐意的情况下进行技能练习，可能收效甚微，更有甚者，会产生副作用。</span></span></p>
+<p><span style="font-size: medium;"><span lang="zh-CN">如果一方明知另一方反对或者不情愿，依然继续展开技能练习，可能会导致技能训练进展缓慢，也有可能关系冷淡</span></span><span style="font-size: medium;">/</span><span style="font-size: medium;"><span lang="zh-CN">恶化</span></span><span style="font-size: medium;">/</span><span style="font-size: medium;"><span lang="zh-CN">决裂。而这种情况的发生，有可能是因为双方拥有一定程度的<b><span style="color: #0070c0;">思想隔离</span></b>，详细来说，就是对方有一部分不情愿的原因很可能选择藏在内心不说出来，从而导致，在表象看，<u>将无法有效地进行技能训练</u>，从内心来看，<u>双方也会因为难受而不断内耗</u>。这时候再发现进行沟通，已经消耗了双方部分的时间和精力了。因此提前了解清楚对方的想法是非常重要的。</span></span></p>
+<p><span style="font-size: medium;"><span lang="zh-CN">这句话不仅仅是对家长说的，也是对自家说的。如果任何一方有任何疑虑或者问题，开个茶话会，在一起好好商量。当所有问题都排除清楚了，再开始推进技能训练也为时不晚。如果顶着问题硬着头皮上，双方难受的样子谁也不想体验。因此尊重双方意愿，也同样是在技能训练开始前重要的一环之一，不要因为一时“觉得”双方已经达成共识了，就跳过这一步开始练习。</span></span></p>
+<h2 class="western" id="sec-3"><span lang="zh-CN"><span style="color: #7287fd;">分析现实可行性</span></span></h2>
+<p><span style="font-size: medium;"><span lang="zh-CN">在以上三点排除了不理智、不了解、存在分歧的情况下，如果已经认为练习技能没有问题了，考虑现实可行性就是接下来要做的一步。</span></span></p>
+<p><span style="font-size: medium;">Tulpa</span><span style="font-size: medium;"><span lang="zh-CN">尚未成熟就开始练习交换附体等高难度技能？最近的时间太忙了导致技能练习容易间隔过大？生理或心理在近期或正在遭遇不适（例如疲劳、抑郁等）？等等等等，还有许多应该一一检查。与意识体相关的技能的训练往往需要耗费大量的脑力、精力以及时间、安全的环境等<b><span style="color: #0070c0;">稳定的练习前置条件</span></b>。这些都应该被考虑进去。有些技能的学习时间因人而异，也请给自己准备好长期会稳定的现实条件，再去练习。</span></span></p>
+<p class="wp-block-paragraph"><span style="font-size: medium;"><span lang="zh-CN">在练习过程被迫中断不仅会带来沮丧，在进行某些特殊技能练习的意外中断，更会导致不可预料的结果发生。而这些结果大多有害。因此避免现实因素的干扰也同样重要。</span></span></p>
+<p><span style="font-size: medium;"><span lang="zh-CN">假如你发现现实中确实非常不满足技能训练的展开，不要勉强，不要勉强，不要勉强，把这个技能学习的想法搁一搁，因为抛开可能的风险不说，这更会让你们两位身心俱疲。一个技能学会与否与你们的幸福生活并无很强的相关，毕竟严重的问题一旦出现，甚至将毫无幸福可言。</span></span></p>
+<figure class="wp-block-image"><img alt="Shape5" decoding="async" loading="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAkAAAAACCAYAAACwlWN4AAAAJklEQVR4nO3OMQEAMAgDsB3411Cn4IIdJApSSfoBABxSvwMAANsGLRwC6I4fRp4AAAAASUVORK5CYII="/></figure>
+<p><span style="font-size: medium;"><span lang="zh-CN">既然说到这里，干脆再补充一下在练习技能过程中有些要注意的地方吧。</span></span></p>
+<p><span style="font-size: medium;"><span lang="zh-CN">也许你会被上面一大串<span lang="zh-CN">内容</span>消退了你一部分学习技能的想法？这确实是这篇文章的作用，避免各位会盲目地进行技能训练。</span></span></p>
+<p><span style="font-size: medium;"><span lang="zh-CN">同时也没错，练习技能的确可能会出现问题<span lang="zh-CN">。</span><b><span style="color: #0070c0;">不过</span></b>，一般的问题<span lang="zh-CN">如果</span>通过及时干涉<span lang="zh-CN">，</span><span lang="zh-CN">是</span>可以调整回来<span lang="zh-CN">的</span>，也<span lang="zh-CN">就是说</span>是<u>可逆的</u>。再加上如果在技能练习前做好充足的准备（例如上面提到的），在技能练习过程中多向社区请教自己不懂的地方，掌握好当前技能训练的正确方向，不操之过急等等（也就是一步步踏踏实实地走），问题会发生的概率还是可以人为降低的。</span></span></p>
+<p><span lang="zh-CN">因此对练习技能不必过分恐慌，但<b><span style="color: #0070c0;">一定要谨慎</span></b><span style="color: #0070c0;"><b>，</b></span><b><span style="color: #0070c0;">注意随时观察动向</span></b>。（</span><span style="font-size: medium;"><span lang="en-US">from<br/></span></span><span style="font-size: medium;"><span lang="zh-CN">空大大）</span></span></p>
+<p><span style="font-size: medium;"><span lang="zh-CN">另外一附，如果在练习技能的过程中，出现不可控的局面，而又不清楚如何处理的情况下：</span></span></p>
+<p>① <span style="font-size: medium;"><span lang="zh-CN">在确保安全的前提下尽快终止练习</span></span></p>
+<p>② <span style="font-size: medium;"><span lang="zh-CN">尽快寻求帮助，无论是现实的还是网络社区的，不要怕丢面子或者抱有侥幸心理</span></span></p>
+<p>③ <span style="font-size: medium;"><span lang="zh-CN">冷静下来，总有办法可以解决的</span></span></p></div></article>
+<nav class="nav"><a href="post-1583.html"><span>← 更早</span>关于头压到底是什么</a><a href="post-1593.html" style="text-align:right"><span>更新 →</span>关于t圈伦理观念的调查报告</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

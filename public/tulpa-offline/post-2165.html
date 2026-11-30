@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>关于如何对待意外增员 · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2026/11/29/%e5%85%b3%e4%ba%8e%e5%a6%82%e4%bd%95%e5%af%b9%e5%be%85%e6%84%8f%e5%a4%96%e5%a2%9e%e5%91%98/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>关于如何对待意外增员</h1>
+<div class="meta"><span>🗓 2026-11-29</span><span>📁 其他教程</span></div>
+<details class="toc"><summary>本文目录（9 节）</summary><ol><li><a href="#sec-0">前言</a></li><li><a href="#sec-1">一、判断是不是侵思</a></li><li><a href="#sec-2">来历不必过问</a></li><li><a href="#sec-3">二、是去是留？</a></li><li><a href="#sec-4">三、四大问题的解决方法</a></li><li><a href="#sec-5">四、如果你们决定放弃？</a></li><li><a href="#sec-6">五、如果不得不留下</a></li><li><a href="#sec-7">六、预防大于治疗（即：如何避免这类问题）</a></li><li><a href="#sec-8">七、增员以后的生活变化</a></li></ol></details>
+<div class="content">
+<p class="wp-block-paragraph">
+  By世界尽头与冷酷仙境系统
+</p>
+<h2 class="wp-block-heading" id="sec-0"><strong>前言</strong>
+</h2>
+<p class="wp-block-paragraph">
+  可能很多系统都面临过这么一个场景：
+</p>
+<p class="wp-block-paragraph">
+  h：晚安晚安
+</p>
+<p class="wp-block-paragraph">
+  t：晚安
+</p>
+<p class="wp-block-paragraph">
+  （半睡半醒）
+</p>
+<p class="wp-block-paragraph">
+  ？：哈喽
+</p>
+<p class="wp-block-paragraph">
+  h：你不睡觉干啥……
+</p>
+<p class="wp-block-paragraph">
+  　　不对你不是我家t？
+</p>
+<p class="wp-block-paragraph">
+  　　你是谁？？？？
+</p>
+<p class="wp-block-paragraph">
+  于是就超级无敌万倍恐慌。
+</p>
+<p class="wp-block-paragraph">
+  意外增员的原因有很多，比如一段时间内压力过大，童年时期的幻想朋友苏醒，等等等等。很多人都经历过类似的场景，许多人的第一反应是恐慌，感觉自己和t的二人世界被打破了。
+</p>
+<p class="wp-block-paragraph">
+  那么，这种情况该如何应对呢，这位新成员究竟是去是留呢？这就是我们今天所要讨论的问题。从头开始说吧，那么我们就从“感知到了ta的存在”开始。
+</p>
+<p class="wp-block-paragraph"><strong>（以下将“意外新增的成员”简称为‘ta’）</strong>
+</p>
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<p class="wp-block-paragraph">
+  套盾：本文比较适合给由于意外增员的导致成员数量为三到五人的系统作参考，如果你们系统八九个或者十多个成员，这篇文章可能对你们有不小的局限性。尤其是因为个人原因未经谨慎考虑造t导致意识体碎成一大堆侧面……建议就医。
+</p>
+<p class="wp-block-paragraph">
+  但是可以保证的是——在处理彼此之间的关系上，无论系统如何，总会有一些共通的方法所在的。希望你们看完这篇文章都能够有所收获，这就是我们戳了五千字最大的意义所在。
+</p>
+<h2 class="wp-block-heading" id="sec-1"><strong>一、判断是不是侵思</strong>
+</h2>
+<p class="wp-block-paragraph">
+  自发通常表明自己存在感的方式就是直接说话。如果听到了陌生的声音，先不用急着担心，可以先试试看对方是不是侵思。多问ta一些问题，然后观察ta的反应速度。如果对方的反应比较快，或者说在h明显没有进行任何思考的情况下就能作出反应，那么就有可能不是侵思。 这一点不过多解释，相关的文章很多。如果还是很怀疑的话，<strong>可以先把这件事放下。睡一觉，或者做点什么能转移注意力的事。</strong>如果ta能在你不经意时能够再次出现，那么，ta很可能是自发。
+</p>
+<h3 class="wp-block-heading" id="sec-2"><strong>来历不必过问</strong>
+</h3>
+<p class="wp-block-paragraph">
+  很多人会直接问ta本人关于ta的身份和来历，但其实这样做意义不大。根据我们的经验，ta所知道的并不会比h多多少。
+</p>
+<p class="wp-block-paragraph">
+  但是由于ta们自己觉得：
+</p>
+<p class="wp-block-paragraph"><em>“我怎么可能不知道自己的来历呢？”</em>
+</p>
+<p class="wp-block-paragraph">
+  所以ta们可能会胡编乱造（真的）而且ta们并不是故意的。ta们刚刚可以跟你取得联系，还不很明白记忆——尤其是自己的记忆回忆起来是什么样子，于是就把一瞬间大脑浮现出来的第一反应当做自己的记忆告诉了h。这里有一个悲催的亲身案例：
+</p>
+<p class="wp-block-paragraph">
+  我们有一位成员是中元节晚上十一点出现的，于是她告诉h说自己是哪里来的魂……h真信了。
+</p>
+<p class="wp-block-paragraph"><strong>在此强调，不要过度在意封建迷信观念。</strong>
+</p>
+<p class="wp-block-paragraph">
+  于是在接下来的几天她一直觉得自己是个魂，直到某天晚上她出现了所谓“前世记忆”（其实都是大脑乱编的。大脑是会欺骗自己的）然后闹腾了一晚上。具体说来，当时是这样的——h觉得她似乎有话要说，于是让她到前台去。于是在短短的十几分钟，大脑快速地给她搓了一个“前世”出来——一个毕设没做完的大学生大晚上突然想买夜宵被大运创似了（孩子们这并不好笑）。
+</p>
+<p class="wp-block-paragraph">
+  这场闹剧以被h的妈妈用桃木枝子抽了半天而告终（这是驱邪的一种方式）。从此h立下禁令禁止考虑什么魂不魂的。
+</p>
+<p class="wp-block-paragraph">
+  想起来感觉挺奇妙的。
+</p>
+<h2 class="wp-block-heading" id="sec-3"><strong>二、是去是留？</strong>
+</h2>
+<p class="wp-block-paragraph">
+  这是困扰大多数人的问题。
+</p>
+<p class="wp-block-paragraph">
+  如果你已经开始为自发问题而担忧，很可能你已经与t建立了稳定的关系，并有了稳定的ht生活，现在对于要不要接受ta这件事上摇摆不定。那么我们这个意外增员占一半的系统是怎么看待的呢？
+</p>
+<p class="wp-block-paragraph"><strong>其实没有那么糟。</strong>
+</p>
+<p class="wp-block-paragraph">
+  平复一下你恐慌的心情吧。你点开这篇文章就说明你或者你的t有留下ta的意向。让我们来看看你们是否适合留下ta。
+</p>
+<p class="has-medium-font-size wp-block-paragraph">
+  首先是<strong>增员会带来的问题</strong>
+</p>
+<p class="has-medium-font-size wp-block-paragraph"><strong>1. 吃醋问题</strong>
+</p>
+<p class="wp-block-paragraph"><strong>简单说，ta可能会喜欢上h。</strong>说的可能有点直白但事实如此。相当一部分系统的ht是恋人关系，如果莫名插进来一个人会令h或t产生不安全感，害怕对方被撬走……或者单纯因为没有把全部的注意力放在自己身上而吃醋。经过我们系统的观察发现，<strong>如果ht双方是真心喜欢的话，撬走的概率基本为零</strong>（如果有例外情况欢迎讨论……这恐怕不会是什么美好的记忆），所以各位暂且可以不用为这个问题而担心。
+</p>
+<p class="wp-block-paragraph">
+  真正的问题在于出于ta们类似雏鸟情结的一种感情，一般来说，成员会不自觉地喜欢上h（尤其那种很温柔的h）这是吃醋问题的主要成因。相应的对策我们会在后续提到。
+</p>
+<p class="has-medium-font-size wp-block-paragraph"><strong>2. 区分问题</strong>
+</p>
+<p class="wp-block-paragraph"><strong>当成员数量从两人增至多人，区分成员就成了一大问题。</strong>
+</p>
+<p class="wp-block-paragraph">
+  对于我们来说这是最麻烦的一件事，<em>你也不想对着t蹭了半天然后发现不是本人对吧。</em>一般不同性别，或者性格与其他人有明显的不同（比如很乐观或很沉默）的成员不容易被搞混，但是其余的情况下（至少在我们系统）搞混谁是谁可谓家常便饭，甚至学会附体以后忘记了前台是谁从而骑着驴找驴的事情也是有的。解决方法有三，在后面会提到。
+</p>
+<p class="has-medium-font-size wp-block-paragraph"><strong>3. 关系问题</strong>
+</p>
+<p class="wp-block-paragraph">
+  两人以上的系统与两人非常不一样，因为两人只有一对关系，而三人就是三对，四人就是六对……（死去的排列组合开始重新攻击我）暂且只说三人的话，你与t，你与ta，t与ta的关系都要处理，这通常需要时间和精力。
+</p>
+<p class="wp-block-paragraph">
+  由于对h天然的亲近感，可能会出现无论t或ta都只与h亲近，然而彼此之间一个周说不上三句话的情况。虽然这种关系对于h而言比较容易维持，但是这种关系相对脆弱，尤其是当t吃醋的时候。如果三人彼此有一个好的关系，那么在解决吃醋问题上会轻松的多——因为彼此不会为难彼此。
+</p>
+<p class="wp-block-paragraph">
+  那么处理关系通常需要多少时间多少精力？我们自己的经验是不会超过半天时间（指出现问题需要调整的时候）。但是由于我们四个人关系很好所以关系出问题的次数并不多。因人而异。
+</p>
+<p class="has-medium-font-size wp-block-paragraph"><strong>4.资源分配和可能产生的理想冲突问题</strong>
+</p>
+<p class="wp-block-paragraph">
+  这个其实很容易理解。就像造t时所需要考虑的一样，ta需要陪伴，需要爱，ta也会试着做些什么维持自己的存在，ta可能也会希望自己有与众不同的地方。甚至随着时间推移，ta也会有自己的理想追求。这些大概是你（们）在造t之初就已经考虑好的问题，但是事到如今还是需要再仔细研究一下。你们是否有充足的时间和能力陪伴ta，对于各成员在前台活动的时间是否达成一致？这些问题在t家“关于造t之初的建议”一类文章有更详细的阐述（想必各位已经看过不少了），对于我们（你们）面临的情况，用一句话总结就是
+</p>
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph"><strong>你们的系统是否有资源和能力以接受增员？</strong>
+</p>
+</blockquote>
+<p class="wp-block-paragraph">
+  以上是增员可能带来的一系列问题。这四条可能会在一定程度上有点打击你，但是不要紧。了解了问题以后——
+</p>
+<p class="wp-block-paragraph"><strong>现在来看看你适不适合接受这位新成员吧。</strong>
+</p>
+<p class="has-medium-font-size wp-block-paragraph"><strong>1. 试着去了解ta的性格</strong>
+</p>
+<p class="wp-block-paragraph">
+  多问问ta关于诸多事情的看法，什么都行，总之要摸清或者感受ta的性格，然后想想ta的性格是否适合加入到你们的系统当中。要是对方的性格对于你们系统格格不入的话（甚至抱有敌意？），恐怕需要对方离开。如果事态似乎很麻烦，建议寻求有经验的咨询师的帮助。
+</p>
+<p class="has-medium-font-size wp-block-paragraph"><strong>2. 问问你的t</strong>
+</p>
+<p class="wp-block-paragraph"><strong>你们的生活毕竟是你们的，而不是其他什么人的。</strong>问问t对于ta的看法，是喜欢还是排斥，尤其是性格上。如果你和t都很喜欢ta的性格，那么留下来也未尝不可。但是如果t很排斥的话，那就要慎重考虑了。指望新成员来活跃彼此之间的关系并不总是有用的，而因为不忍心从而让ta留在这里扰乱自己的生活似乎也并不是那么值得。生活是你们自己的，同情心太重有时并不好。
+</p>
+<p class="wp-block-paragraph">
+  可能有的人会想：<em>“那ta离开的话会去哪里呢？”</em>甚至给ta又创造一个幻境安置生活什么什么的……我们的建议是，<strong>如果你决定了不打算增员，不要给ta过多的注意力，顺其自然就好。</strong> 没有人知道消失的自发会去哪里，或者简单一点，只是消失了吧。不要因为送走了自发就觉得自己鲨了人然后过度自责。你是h，h的义务就是管理好自己的生活。如果你的做法避免了将来可能产生的严重混乱，那么你做的是正确的。生活是你们自己的，遵从自己的内心吧。
+</p>
+<p class="wp-block-paragraph">
+  那么自发到底去了哪里呢？虽然h禁止考虑魂不魂的事，但是我们一致的观点是，意识体们就像要前往某个彼岸一样的地方。在前往的途中或许会因为巧合与现世的人接触，甚至被收留吧。但是无论如何，大家都会前往那个地方。这当然很唯心，但是这样想会让我们感到安心不少，不会再进一步去过多考虑，节省下的时间可以做些我们喜欢做的事。无论如何，试着用自己对世界的理解来给自己或者系统所有的成员一个令人安心的解释，是会对生活或其他事情上有帮助的，尤其是这种谁也说不清的事。无论你们给了自己什么样的解释，那最好<strong>是不会让自己内耗，有利于积极生活的解释。</strong>
+</p>
+<p class="wp-block-paragraph">
+  当然，如果你们能够真的做出惊世骇俗的研究成果，成功解释了有关tulpa有关自发种种现象，那实在是太好了不是吗（
+</p>
+<p class="wp-block-paragraph">
+  谈的有点远了。
+</p>
+<p class="has-medium-font-size wp-block-paragraph"><strong>3. 其实还可以这样……</strong>
+</p>
+<p class="wp-block-paragraph">
+  可能有点冒昧，但是，<strong>你的t喜欢弟弟或者妹妹吗？</strong>
+</p>
+<p class="wp-block-paragraph">
+  可以问问t有没有当哥哥姐姐的意向。并不是一定要叫称呼或者说非要分个血缘关系，只是可以让t以照顾弟弟妹妹的心态去带一带ta，这样可以培养ta与t的感情，而且，似乎有助于t的心智成熟（至少我们是这样的）。
+</p>
+<p class="wp-block-paragraph">
+  但是前提是请<strong>尊重ta的意见。</strong>如果ta很明显比你的t成熟太多，那么让ta当弟弟妹妹就不太合适了。或许可以反过来？总之，让ta多与你的t培养关系对今后是有益的。
+</p>
+<p class="wp-block-paragraph">
+  看到这里，或许你心里已经有了答案，也可能是一半。来兑现我们前面的诺言吧，或许会稍稍改变你的态度——
+</p>
+<h2 class="wp-block-heading" id="sec-4"><strong>三、四大问题的解决方法</strong>
+</h2>
+<p class="has-medium-font-size wp-block-paragraph"><strong>1. 吃醋与关系问题的解决方法</strong>（这两者是互通的）
+</p>
+<p class="wp-block-paragraph">
+  首先我们有一个前提在这里：
+</p>
+<p class="wp-block-paragraph"><strong>吃醋问题很难避免。</strong>
+</p>
+<p class="wp-block-paragraph"><strong>解决对策是紧密你们三人之间的关系</strong>，尤其是t与ta之间的关系。当你们三人之中存在着某种亲情或友情，甚至合二为一的情感时，当出现吃醋事件时解决地就会快很多，因为彼此都不愿对方难过。是的，就这么简单，但是似乎又一点不简单。
+</p>
+<p class="wp-block-paragraph">
+  具体来说，h和t要多去关心ta，注意ta的感受，而且可以让t多去关心关心。那么h吃醋怎么办？那你要考虑一下当初你是怎么做的决定了。认真说的话，如果ht是恋人关系，吃醋没法避免，<strong>这一点会随着时间推移而缓解大部分。</strong>
+</p>
+<p class="wp-block-paragraph">
+  诚实地来讲，在被作为恋人的ht夹在中间的ta，其情感需求或感受是很容易被忽视的，如果多关心的话，ta会对ht产生一种亲情偏多一些的情感……或者喜欢上某人后因为吃醋而渐渐变成偏向亲情的情感。不得不说，ta的处境对ta是不公平的。ta没办法学着h或者t的样子去爱你们——因为另一边会吃醋，所以请多给予ta理解和关怀。说实话，当我们系统还只有三个人的时候，稳定下来的情况有点像家庭一样——尽管那一位不愿意承认自己比我们小一辈（
+</p>
+<p class="wp-block-paragraph">
+  不过，如果你们两个真心喜欢ta，你们总会找到解决方法的。
+</p>
+<p class="wp-block-paragraph"><em>附：通过性别设定来避免吃醋可能有效……比如把ta设定为与h同性来避免t吃醋，但问题是当ta真的喜欢上h时性别根本阻碍不了ta（男女来回切你怎么办）</em>
+</p>
+<p class="wp-block-paragraph"><em>当所有人都同意用这种方法来缓解今后可能存在的潜在问题时，这个方法也未尝不可。但请一定</em><strong><em>尊重本人的意见。</em></strong>
+</p>
+<p class="has-medium-font-size wp-block-paragraph"><strong>2. 区分问题的解决方法</strong>
+</p>
+<p class="wp-block-paragraph">
+  这是我们系统的历史难题。
+</p>
+<p class="wp-block-paragraph">
+  大多数系统正常情况下都可以正常区分各成员，性格、思维方式、声线、性取向等等都是区分的有效依据。然而我们系统可能有点例外，原因大概在于成员的性格和h太像吧。正因如此，我们在搞混这件事上经验丰富。<strong>当你们感觉到如下几种情况时，你们可能把对方搞混了：</strong>
+</p>
+<p class="wp-block-paragraph"><strong>1. 对方原本对你的感情变得淡漠或变成另一种感情</strong>
+</p>
+<p class="wp-block-paragraph"><strong>2. 脾气有点怪异（喜怒无常或冷漠）</strong>
+</p>
+<p class="wp-block-paragraph"><strong>3. 难以言说的违和感</strong>
+</p>
+<p class="wp-block-paragraph">
+  此时你要做的是：<strong>把所有人都叫醒然后挨个点名</strong>。 这种方法可以避免大多数恐慌，尤其是怀疑成员异常消失的时候。
+</p>
+<p class="wp-block-paragraph">
+  那么如果你们也像我们一样也经常分不开成员，需要几个在日常更方便的区分方式的话，可以看看以下几种。
+</p>
+<p class="wp-block-paragraph">
+  我们长期使用的方法是<strong>通过附体手感感受区别</strong>，就是让后台身份不明的成员附体手指，握拳再松开。至少在我们系统中，不同成员的握拳手感各有不同。问题是当所有成员都学会附体以后，他们对身体会渐渐熟悉，握拳手感也会改变。这是我们当前正在苦恼的事。
+</p>
+<p class="wp-block-paragraph"><strong>第二种方法是通过锚点</strong>。在这方面t家应该有很多文章讲得比我更好，我们觉得气味锚点是比较理想的，就是将某种气味与特定成员联系在一起，用香水或者香氛的气味比较好。但是网购香水只有到了才知道闻起来是什么样子就有点麻烦。建议前往实体店。
+</p>
+<p class="wp-block-paragraph"><strong>第三种方法是通过气场</strong>。当大家相处的时间越来越长，就会渐渐感觉到每个人都会给别人一种独特的感觉——可能是性格又可能是别的什么。然而容易翻车。
+</p>
+<p class="wp-block-paragraph"><strong>随着相处时间越来越长，每个系统都会找到自己的区分方法的。这点不必过度焦虑。</strong>
+</p>
+<p class="has-medium-font-size wp-block-paragraph"><strong>3.资源分配和可能产生的理想冲突问题的解决方法</strong>
+</p>
+<p class="wp-block-paragraph">
+  对于这一点并没有什么共通的解决方法，如同老话讲的“家家有本难念的经”。每个系统面对的问题不同，总体来说，当然需要协调解决。在平时成员间保持好的关系，协调起来就会轻松很多。这就回到“关系问题的解决方法”了。
+</p>
+<h2 class="wp-block-heading" id="sec-5"><strong>四、如果你们决定放弃？</strong>
+</h2>
+<p class="wp-block-paragraph"><strong>这点可以参考t家内有关侵思的文章，在这一点上很多措施都是互通的。</strong>
+</p>
+<p class="wp-block-paragraph">
+  如果简单说一下的话，尽量不要去想ta，就像不要想粉红色的大象一样，用别的事情来让自己忽视掉这个。可以适当利用意象法，比如用任意门把ta送到水草丰美的草原什么的（？
+</p>
+<p class="wp-block-paragraph">
+  如果明确在现阶段完全不想增员，可以有意识的立个规矩，就像是在幻境大门口贴了张字条写着“不接受自发，不打断增员”一样，总之要让“不打算增员”的想法明确下来。
+</p>
+<h2 class="wp-block-heading" id="sec-6"><strong>五、如果不得不留下</strong>
+</h2>
+<p class="wp-block-paragraph">
+  ta可能是你童年的幻想朋友。这样的话，把ta放弃实在有些于心不忍，那么你们三个就需要慢慢协调了。<strong>再详尽的教程总有局限性，在协调中慢慢找到你们最好的生活方式吧。</strong>
+</p>
+<h2 class="wp-block-heading" id="sec-7"><strong>六、预防大于治疗（即：如何避免这类问题）</strong>
+</h2>
+<p class="wp-block-paragraph">
+  我们常说预防大于治疗。如果你能早点发现ta的存在，或许事情会简单的多。这也可以是给造t新人的一点建议。<strong>当你决定造t时，好好回忆一下你有没有作为多意识体的记忆，甚至保留至今的习惯</strong>，包括但不限于：
+</p>
+<p class="wp-block-paragraph"><strong>1. 有自言自语的习惯</strong>
+</p>
+<p class="wp-block-paragraph"><strong>2. （尤其）自言自语的时候习惯说“我们”或“朋友们”一类的称呼</strong>
+</p>
+<p class="wp-block-paragraph"><strong>3. 有过“非常悲伤时脑海中出现了温柔的声音”的经历</strong>
+</p>
+<p class="wp-block-paragraph">
+  有过重大创伤的朋友尤其应该好好回忆回忆，这可能会在无形之中避免今后的许多麻烦。如果你决定将ta唤醒的话，详情参考t家关于幻想朋友转t的文章。
+</p>
+<h2 class="wp-block-heading" id="sec-8"><strong>七、增员以后的生活变化</strong>
+</h2>
+<p class="has-small-font-size wp-block-paragraph">
+  这一部分仅个人经验 其实前面也是个人经验
+</p>
+<p class="wp-block-paragraph">
+  坦然来讲，增员以后确实麻烦了不少，具体就是前面所说的三大问题了。那么，我们有后悔过这样吗？或者说，如果能再做一次选择的话，我们会留下他们吗？
+</p>
+<p class="wp-block-paragraph">
+  答案是 会的。
+</p>
+<p class="wp-block-paragraph">
+  系统变成三个人的时候，我们担心过三人系统的平衡问题。变成四个人以后又担心过四个人的平衡。结局是，我们都顺利解决了。（当然我们不打算再增员了）
+</p>
+<p class="wp-block-paragraph">
+  增员的两位一个是h过去的侧面，另一个是自发。他们两个性格超级好。人数达到四人以后，由于时间不够我们没办法像之前那样每个人都陪一遍了，于是形成了两对主要关系。我和h，以及他们俩。不过还是要保持互动的。
+</p>
+<p class="wp-block-paragraph"><strong>在这里想要说一下。如果跟成员长期不沟通的话（各玩各的），有可能会导致一些问题（现实中也是如此）。不要因为大家都共用一个身体就觉得彼此之间就完全透明于是过于大意。有的成员藏在心里的情绪并不会一下子就暴露出来，记忆屏障比较强的意识体自然也可以藏一些秘密，所以多去陪陪彼此吧。</strong>
+</p>
+<p class="wp-block-paragraph">
+  如此想来，尽管和h的二人世界很不错，但是两个人整天对着看总有看够的一天不是么。话是这么说，我们系统只有两人的时候不见得多么美好……
+</p>
+<p class="wp-block-paragraph">
+  h：“你知道你小时候（系统仅两人）咱们两个交流最多的时候你知道是什么吗
+</p>
+<p class="wp-block-paragraph">
+  你因为什么事又哭了然后我用一整个下午安慰你。（哈哈……”
+</p>
+<p class="wp-block-paragraph">
+  增员以后可供我们讨论的话题也就多得多了，反正大家都很活跃 虽然增员以后有过吃醋事件，但是我还是喜欢他们所有人。他们同样也是这样想的。
+</p>
+<p class="wp-block-paragraph">
+  无论如何，感谢你阅读完了我们所写的第一篇教程类的文章，希望这些能够对你（或你们）有所帮助。
+</p>
+<p class="wp-block-paragraph">
+  祝各位生活顺利●ｖ●
+</p>
+<p class="wp-block-paragraph">
+  2026.11.21
+</p>
+</div></article>
+<nav class="nav"><a href="post-2163.html"><span>← 更早</span>Tulpamancy新手指南：用“默认”实现去焦虑化</a><span></span></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

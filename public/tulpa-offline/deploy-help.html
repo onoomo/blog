@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>私有→公有后如何恢复网站 · TULPA之家</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f3f5;color:#333;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;font-size:16px;line-height:1.75}
+a{color:#1d87c4;text-decoration:none}
+a:hover{text-decoration:underline}
+header{background:#fff;border-bottom:1px solid #e5e5e5;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:10}
+.brand{font-size:26px;font-weight:600;color:#1b6fc4;letter-spacing:.5px}
+.icons{display:flex;gap:10px}
+.icon{width:42px;height:42px;background:#f3f3f3;border:0;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#444;cursor:pointer}
+.icon:hover{background:#e9e9e9}
+#nav{display:none;position:absolute;right:22px;top:60px;max-height:70vh;overflow-y:auto;background:#fff;border:1px solid #ddd;box-shadow:0 4px 14px rgba(0,0,0,.12);padding:8px 0;min-width:170px}
+#nav a{display:block;padding:8px 18px;font-size:15px;color:#333}
+#nav a:hover{background:#f5f8fb;text-decoration:none}
+.wrap{max-width:780px;margin:18px auto 40px;padding:0 12px}
+.card{background:#fff;border:1px solid #e3e3e3;border-radius:2px}
+.pad{padding:22px 28px}
+h2{font-size:25px;font-weight:500;color:#333;margin:0 0 18px}
+h3{font-size:20px;font-weight:500;color:#444;margin:26px 0 10px}
+p{margin:12px 0}
+.meta{display:flex;align-items:center;gap:22px;color:#909090;font-size:14px;padding:12px 0;border-top:1px solid #eee;border-bottom:1px solid #eee;margin-bottom:18px}
+.sep{height:5px;background:#d9d9d9;margin:0;border:0}
+.date{color:#555;font-size:15px;margin-left:2px}
+.post-row{margin:7px 0;line-height:1.85}
+.post-row.pinned{margin:14px 0 18px}
+.post-row.pinned a{font-size:22px;font-weight:700;color:#1779b8}
+.post-row a{font-size:16px}
+.widget{background:#fff;border:1px solid #e3e3e3;margin:16px 12px}
+.widget h2{font-size:18px;margin:0;padding:12px 18px;background:#fafafa;border-bottom:1px solid #eee}
+.widget ul{list-style:none;margin:0;padding:0}
+.widget li{border-bottom:1px solid #eee;padding:9px 18px;font-size:15px}
+.widget li:last-child{border-bottom:0}
+.cnt{color:#999;font-size:14px}
+.search{display:flex;gap:8px;padding:14px 16px}
+.search input{flex:1;padding:9px 12px;border:1px solid #ccc;font-size:15px;outline:none}
+.search button{background:#1e88c8;color:#fff;border:0;padding:0 20px;font-size:15px;cursor:pointer}
+.hint{color:#888;font-size:13px;padding:0 16px 14px}
+.topsearch{display:none;background:#f6f6f6;border-bottom:1px solid #e5e5e5;padding:9px 16px}
+.topsearch form{display:flex;gap:8px;max-width:780px;margin:0 auto;align-items:center}
+.topsearch .tsico{font-size:18px;color:#888}
+.topsearch input{flex:1;min-width:0;padding:8px 10px;border:1px solid #ddd;background:#fff;font-size:15px;outline:none}
+.topsearch button{background:#1e88c8;color:#fff;border:0;padding:8px 18px;font-size:15px;cursor:pointer}
+.ts-count{color:#888;font-size:13px;margin:0 0 12px}
+.small{font-size:15px}
+.red{color:#c62828}
+.blue{color:#1d87c4}
+@media(max-width:600px){.pad{padding:18px 18px}h2{font-size:22px}.brand{font-size:22px}.post-row a{font-size:15px}.post-row.pinned a{font-size:19px}}
+
+html,body{max-width:100%;overflow-x:hidden}
+body{overflow-wrap:anywhere}
+.card{overflow:hidden}
+pre{background:#f6f6f4;border:1px solid #e5e5e5;border-radius:4px;padding:12px 16px;overflow:auto;font-size:14px;color:#333;white-space:pre-wrap;word-break:break-all}
+code{background:#f3f3f3;padding:1px 5px;border-radius:3px;font-size:14px}
+.warn{background:#fff8e1;border:1px solid #ffe082;padding:12px 18px;margin:14px 0}
+.ok{background:#e8f5e9;border:1px solid #b7dfb9;padding:12px 18px;margin:14px 0}
+.steps{counter-reset:s;padding-left:0;list-style:none}
+.steps li{position:relative;padding:10px 0 10px 40px;border-bottom:1px solid #eee}
+.steps li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:10px;width:26px;height:26px;background:#1e88c8;color:#fff;border-radius:50%;text-align:center;line-height:26px;font-size:14px}
+</style></head><body>
+<header><div class="brand">Tulpa之家(离线存档)</div><div class="icons"><button class="icon" id="menu" aria-label="目录">☰</button><a class="icon" href="index.html" aria-label="首页">⌂</a></div>
+<nav id="nav"><a href="index.html">返回首页</a><a href="guide.html">教程</a><a href="deploy-help.html">恢复网站说明</a></nav></header>
+<script>document.getElementById('menu').onclick=()=>document.getElementById('nav').style.display=(document.getElementById('nav').style.display==='block'?'none':'block');</script>
+<div class="wrap"><div class="card pad">
+<h2>私有 → 公有后如何恢复网站</h2>
+<p>你的账号是 <strong>GitHub Free</strong>。Free 方案只支持<strong>公开仓库</strong>使用 GitHub Pages。把仓库改为私有时，GitHub 会<strong>自动取消发布</strong> Pages 站点，网站就会变成 404。</p>
+<div class="ok">这不是文件丢失：仓库内容、Git 历史、Pages 设置都还在，只是当前部署被删除了，需要重新触发一次部署。</div>
+<h3>1. 把仓库改回公有</h3>
+<ol class="steps"><li>打开 <a href="https://github.com/onoomo/tulpa-archive/settings" target="_blank" rel="noopener">仓库 Settings</a></li>
+<li>拉到最底部 <strong>Danger Zone</strong></li>
+<li>点 <strong>Change repository visibility</strong> → 选 <strong>Public</strong></li>
+<li>按提示输入仓库名确认</li></ol>
+<h3>2. 确认 Pages 发布源</h3>
+<p>打开 <a href="https://github.com/onoomo/tulpa-archive/settings/pages" target="_blank" rel="noopener">Settings → Pages</a>，确认 <strong>Build and deployment → Source</strong> 为：</p>
+<ul><li><strong>Deploy from a branch</strong></li><li>Branch：<code>main</code></li><li>Folder：<code>/ (root)</code></li></ul>
+<h3>3. 触发一次新部署（关键）</h3>
+<p>改回公有后站点<strong>不会自动恢复</strong>。最简单的方法：在 GitHub 网页上打开仓库里任意一个文件（例如 <code>使用说明.txt</code>），点右上角铅笔编辑，随便改动一个字符，然后选 <strong>Commit directly to the main branch</strong> → <strong>Commit changes</strong>。</p>
+<p>也可以用本地命令提交一个空提交：</p>
+<pre>git commit --allow-empty -m "trigger pages rebuild"
+git push origin main</pre>
+<div class="warn">单纯在 Pages 设置里点一次 Save 不一定会触发部署，优先用上面的提交方式。</div>
+<h3>4. 等待构建完成</h3>
+<p>打开 <a href="https://github.com/onoomo/tulpa-archive/actions" target="_blank" rel="noopener">Actions</a> 或 Settings → Pages，等状态从 <code>building</code> 变成 <code>built</code>，一般需要 30 秒到 2 分钟。</p>
+<h3>5. 验证</h3>
+<p>访问 <a href="https://onoomo.github.io/tulpa-archive/" target="_blank" rel="noopener">https://onoomo.github.io/tulpa-archive/</a>，能看到「TULPA之家」首页即恢复成功。如果仍是 404，再等 1～2 分钟，或再 push 一次空提交。</p>
+<h3>恢复后的注意事项</h3>
+<ul><li><strong>网址不变</strong>：仍是 <code>https://onoomo.github.io/tulpa-archive/</code>。</li>
+<li><strong>文件不会丢</strong>：96 篇文章、图片、教程页、Git 历史都保留。</li>
+<li>公开后 <strong>Actions 运行历史和日志所有人可见</strong>；切换可见性也会清除仓库的星标和关注者。</li>
+<li>若改了仓库名，Pages 网址会跟着变。</li></ul>
+<p class="small">完整 Markdown 版见仓库中的 <code>私有转公有后如何恢复网站.md</code>。<br>
+参考：<a href="https://docs.github.com/zh/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility" target="_blank" rel="noopener">GitHub：设置仓库可见性</a> · <a href="https://docs.github.com/articles/unpublishing-a-project-pages-site/" target="_blank" rel="noopener">GitHub：取消发布与重新启用站点</a></p>
+</div></div>
+</body></html>

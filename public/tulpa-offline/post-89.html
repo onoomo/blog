@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>yuki的附体教程 · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2018/04/06/yuki%e7%9a%84%e9%99%84%e4%bd%93%e6%95%99%e7%a8%8b/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>yuki的附体教程</h1>
+<div class="meta"><span>🗓 2018-04-06</span><span>📁 附体 / 交换类</span><span class="tag">#附体.教程</span></div>
+<details class="toc"><summary>本文目录（8 节）</summary><ol><li><a href="#sec-0">简介</a></li><li><a href="#sec-1">如何附体——简短版本</a></li><li><a href="#sec-2">对宿主</a></li><li><a href="#sec-3">对Tulpa</a></li><li><a href="#sec-4">学习附体的准备</a></li><li><a href="#sec-5">掌握附体</a></li><li><a href="#sec-6">象征手法</a></li><li><a href="#sec-7">对于交换的说明</a></li></ol></details>
+<div class="content">
+<p class="wp-block-paragraph">原文：https://community.tulpa.info/thread-possession-possession-by-yuki</p>
+<p class="wp-block-paragraph">译者：goodman3</p>
+<p class="wp-block-paragraph">译注：附体就是让Tulpa控制你的身体。最初作为Tulpa的新发现能力引起许多关注，如今已经是Tulpa的一项普通技能了。</p>
+<p class="has-vivid-cyan-blue-color has-text-color wp-block-paragraph">编者注：该文章为早期翻译的外网文章，文章仅代表作者本人观点。其内容与社区现有用语、观点存在部分出入，故编者用蓝字标注存在较大出入的地方。（2026-2-17）</p>
+<h2 class="wp-block-heading" id="sec-0"><strong><b>简介</b></strong></h2>
+<p class="wp-block-paragraph">学习附身有两个阶段。宿主放开对身体的控制，然后Tulpa将其控制。本文我将同时对宿主和Tulpa介绍附体的基本原理、学习方法和一些象征手法。如果你开始练习，尽量每天坚持，并注意进步的迹象。就和别的技能一样，锲而不舍是成功的关键。</p>
+<h2 class="wp-block-heading" id="sec-1"><strong><b>如何附体——简短版本</b></strong></h2>
+<p class="wp-block-paragraph">有很多种方法可以实现附体，但不管方法如何，有几件事是共通的。宿主需要放开对身体的控制，Tulpa需要控制它。要成功，你必须有正确的心态。你必须相信自己能够做到，并注意进步的迹象。如果觉得“我做不到”、“附体很难”，或者因为某些原因缺乏自信是很有害的。</p>
+<h3 class="wp-block-heading" id="sec-2">对宿主</h3>
+<p class="wp-block-paragraph">你的工作是放弃身体。脱离对身体的控制，给你的Tulpa留出控制的空间。要做到这点你得改变你的视角。你将不再作为身体的主要控制者，而是变成身体的观察者。从情感上远离你的身体，除了观察不要做别的事。当你的Tulpa移动身体，尽量不要干涉它们。旁观身体的移动，但无需关注它在做什么，试着顺其自然。保持平静的心态是关键的一步。</p>
+<h3 class="wp-block-heading" id="sec-3">对Tulpa</h3>
+<p class="wp-block-paragraph">当宿主脱离身体的时候，你需要尝试控制。使用宿主的肉眼观看外界，感受五感。把身体看成是你的私有物，控制时试着放松。移动身体之前，你要想象它正在移动，并用意志去移动它。从小的部位开始：坐下或躺着的时候，移动你的手或手指。相信你能够移动身体，想象它在移动，然后用意志使它移动。在摸索身体移动方法的时候，不妨请教下你的宿主。</p>
+<h3 class="wp-block-heading" id="sec-4"><strong><b>学习附体的准备</b></strong></h3>
+<p class="wp-block-paragraph">开始前，放松情绪。宿主应该先休息一阵子，例如闭上眼睛躺一会。如果害怕睡着的话可以找个舒服的姿势坐下。调整呼吸，不要在意周围发生的事情。除非你感觉不适，否则不要乱动。试着尽量放松你的肌肉。直到几分钟后你平静下来，并尽量维持这个状态。</p>
+<p class="wp-block-paragraph">同时，Tulpa应该试着感受身体的五感。感受你背后床铺的压力、呼吸时胸部的起伏、放松的肌肉。在你尝试控制时，宿主应该尽可能放松他们的手。试着松开、握紧拳头，扭动手腕，或者弯曲单根手指。保持尝试，直到你做出了反应。你可以和你的宿主分享你的感受。</p>
+<p class="wp-block-paragraph">当你们都感觉到身体的移动后，有一些事情是需要考虑的。有些宿主怀疑是自己移动了身体，因为他们感觉移动一点也不陌生，就像自己动的一样。随着时间推移，你脱离身体的能力会越来越强，他们控制身体的感觉就会越来越陌生。最重要的就是相信你的Tulpa。如果你对某个动作产生怀疑，询问你的Tulpa，并相信它们的回答。</p>
+<p class="wp-block-paragraph">信任和尊重是非常重要的一环。宿主必须相信身体是Tulpa自己移动的。而Tulpa需要学会适应新的环境。时刻注意保持沟通，并尊重彼此的愿望和限制。</p>
+<h3 class="wp-block-heading" id="sec-5"><strong><b>掌握附体</b></strong></h3>
+<p class="wp-block-paragraph">首次练习后，Tulpa应该专注如何控制身体的多个部位。当你做出首个动作后，练习将变得越来越容易。每天练习，以控制全身为目标。你也可以一开始就尝试控制整个身体。你和宿主共享一套神经系统，所以你不需要重新学习大部分技巧来控制身体。感谢肌肉记忆，通过练习你可以做到宿主能做的事，或者做得比他更好。当你熟悉基本动作后，你可以通过进行打字、玩游戏或走路等简单活动来练习。你还可以在宿主四处走动或是做某件事情的时候感受身体的感觉。这能让你操控身体时感觉更自然一些。</p>
+<p class="wp-block-paragraph">宿主应该尽量在意识上放松肢体，这可以使你的Tulpa更容易控制。时刻注意Tulpa移动身体的迹象。你可能感觉到肢体上的微小抽搐、麻痹或是刺痛感，这些都是进步的标志。当然，沟通是最重要的。当你的Tulpa能够移动全身后，你就能观察到姿势和身体语言的差异，还有一些有代表性的小动作。</p>
+<p class="wp-block-paragraph">进展不会太快，但不要为此担心。不要因为没有立刻成功就放弃，试着找到对双方来说最合适的办法。担忧和疑惑是不利于进步的，所以请保持乐观，对于宿主和Tulpa来说都是如此。</p>
+<h3 class="wp-block-heading" id="sec-6"><strong><b>象征手法</b></strong></h3>
+<p class="wp-block-paragraph">如果你遇到瓶颈，象征手法可能使你受益。自己思考的办法是最有效的，我将给你一些例子。如果宿主感觉自己很难离开身体，他可以描绘自己在头部的某个部位，然后描绘这个部位移动到了头部的后方，或者头部的外面，让Tulpa接替你的位置。不要把身体想象成自己，想象自己是一个精神实体，然后走出这具身体，腾出空间让你的Tulpa进入。</p>
+<p class="wp-block-paragraph">如果Tulpa感觉很难控制身体，或者不知道如何做，你也可以尝试一些方法。你可以在幻境里创造一件合身的衣服，穿上衣服时做的动作会同步到现实的身体；你可以想象自己在宿主的身体内，就像把皮肤当成一件衣服那样；你可以想象身体是一个巨大的机器人，而你是驾驶员。选择最适合你的那个。</p>
+<p class="has-vivid-cyan-blue-color has-text-color wp-block-paragraph">编者注：段二的方法又可以称为意象法。</p>
+<h3 class="wp-block-heading" id="sec-7"><strong><b>对于交换的说明</b></strong></h3>
+<p class="wp-block-paragraph">交换可以视作附体的高级形态。对于Tulpa来讲它们的感受没什么区别，它们控制身体做自己想做的事。对于宿主来讲有很大区别。我认为交换的定义是宿主可以注意身体所注意的其他事情。也就是说Tulpa在做某件事的时候，宿主可以在精神上从事其他活动，例如探索幻境而不只是观察着身体。我认为交换是长期附体的自然结果。</p>
+<p class="has-vivid-cyan-blue-color has-text-color wp-block-paragraph">编者注：作者本人对交换的定义与社区使用交换定义差别较大。</p>
+<p class="has-vivid-cyan-blue-color has-text-color wp-block-paragraph">交换定义：<a href="https://wiki.pluralitycn.com/%E4%BA%A4%E6%8D%A2"><a href="https://wiki.pluralitycn.com/%E4%BA%A4%E6%8D%A2">交换 – 多意识体中文百科</a></a></p>
+<p class="has-vivid-cyan-blue-color has-text-color wp-block-paragraph">根据一些国内社区实践经验指出，<span style="text-decoration: underline;">交换与附体可能是两个相对独立的技能</span>。部分宿主可以从附体过渡到自然交换；部分宿主表示，系统掌握交换后却未掌握附体。</p>
+</div></article>
+<nav class="nav"><a href="post-87.html"><span>← 更早</span>FAQMan的性格特性模板</a><a href="post-99.html" style="text-align:right"><span>更新 →</span>Shockk的描绘教程</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

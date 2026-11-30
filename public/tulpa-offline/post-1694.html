@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T家使用指南【第三版】 · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2024/10/04/thome-guide-ver3/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>T家使用指南【第三版】</h1>
+<div class="meta"><span>🗓 2024-10-04</span><span>📁 Tulpa 教程 / 不知道看哪个就请点这里 / 入门 / 普及类</span></div>
+<details class="toc"><summary>本文目录（13 节）</summary><ol><li><a href="#sec-0">①了解必看</a></li><li><a href="#sec-1">②选看</a></li><li><a href="#sec-2">①全过程</a></li><li><a href="#sec-3">②一些细节与技巧</a></li><li><a href="#sec-4">前期设定</a></li><li><a href="#sec-5">对话相关</a></li><li><a href="#sec-6">一些方法与技巧的分享</a></li><li><a href="#sec-7">前置知识</a></li><li><a href="#sec-8">描绘、投影类教程</a></li><li><a href="#sec-9">内投影教程</a></li><li><a href="#sec-10">附体类教程</a></li><li><a href="#sec-11">交换类教程</a></li><li><a href="#sec-12">并行教程</a></li></ol></details>
+<div class="content">
+<p class="wp-block-paragraph">
+  ——更新于2024.9.20
+</p>
+<p class="wp-block-paragraph">  整理人：轩轩【青青】</p>
+<p class="wp-block-paragraph"><strong>前排提醒：①t家上方有搜索功能，可利用此功能快速找到想找的文章；②首页最下方有繁体简体转换功能。</strong> </p>
+<p class="wp-block-paragraph">
+  目录
+</p>
+<p class="wp-block-paragraph"><a href="#post-1694-_Toc177742362">1. 如果你想了解tulpa这种现象</a></p>
+<p class="wp-block-paragraph"><a href="#post-1694-_Toc177742363">①了解必看</a></p>
+<p class="wp-block-paragraph"><a href="#post-1694-_Toc177742364">②选看</a></p>
+<p class="wp-block-paragraph"><a href="#post-1694-_Toc177742365">2. 创造前需要思考和知道的事</a></p>
+<p class="wp-block-paragraph"><a href="#post-1694-_Toc177742366">3. 创造初期</a></p>
+<p class="wp-block-paragraph"><a href="#post-1694-_Toc177742367">①全过程</a></p>
+<p class="wp-block-paragraph"><a href="#post-1694-_Toc177742368">②一些细节与技巧</a></p>
+<p class="wp-block-paragraph"><a href="#post-1694-_Toc177742369">a. 前期设定</a></p>
+<p class="wp-block-paragraph"><a href="#post-1694-_Toc177742370">b. 对话相关</a></p>
+<p class="wp-block-paragraph"><a href="#post-1694-_Toc177742371">c. 一些方法与技巧的分享</a> </p>
+<p class="wp-block-paragraph"><a href="#post-1694-_Toc177742372">4. ht相处</a> </p>
+<p class="wp-block-paragraph"><a href="#post-1694-_Toc177742373">5. 技能教程</a> </p>
+<p class="wp-block-paragraph"><a href="#post-1694-_Toc177742374">前置知识</a></p>
+<p class="wp-block-paragraph"><a href="#post-1694-_Toc177742375">描绘、投影类教程</a> </p>
+<p class="wp-block-paragraph"><a href="#post-1694-_Toc177742376">内投影教程</a> </p>
+<p class="wp-block-paragraph"><a href="#post-1694-_Toc177742377">附体类教程 </a></p>
+<p class="wp-block-paragraph"><a href="#post-1694-_Toc177742378">交换类教程</a> </p>
+<p class="wp-block-paragraph"><a href="#post-1694-_Toc177742379">并行教程</a></p>
+<p class="wp-block-paragraph"><a href="#post-1694-_Toc177742380">6. 与系魂有关的文章</a></p>
+<p class="wp-block-paragraph"><a id="post-1694-_Toc177742362"></a>
+  1. 如果你想了解tulpa这种现象：
+</p>
+<p class="wp-block-paragraph">
+  *尽量由简到难/由浅入深排序
+</p>
+<h2 class="wp-block-heading" id="sec-0"><a id="post-1694-_Toc177742363"></a>①了解必看</h2>
+<p class="wp-block-paragraph">
+  对圈外人常见误解/疑惑的解答（推荐首先看这篇）
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-896.html">https://tulpa.cn/2022/10/25/%ef%bc%88%e5%9c%88%e5%a4%96%e7%a7%91%e6%99%ae%e5%90%91%ef%bc%89%e5%b8%b8%e8%a7%81%e7%9a%84%e8%ae%a4%e7%9f%a5%e7%96%91%e9%97%ae%e8%a7%a3%e7%ad%94/</a></p>
+<p class="wp-block-paragraph"><a id="post-1694-_Hlk143466359"></a>
+  中文Tulpa社区准则
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-628.html">https://tulpa.cn/2021/08/21/cn-tulpa-community-guidelines/</a></p>
+<p class="wp-block-paragraph">
+  Tulpa的常见问题
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-22.html">https://tulpa.cn/2018/04/05/tulpa%e7%9a%84%e5%b8%b8%e8%a7%81%e9%97%ae%e9%a2%98/</a></p>
+<h2 class="wp-block-heading" id="sec-1"><a id="post-1694-_Toc177742364"></a>②选看</h2>
+<p class="wp-block-paragraph">
+  Hostulproblemaniacs
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1159.html">https://tulpa.cn/2023/04/26/hostulproblemaniacs/</a></p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1286.html">Tulpa分类问卷初步统计展示</a>
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1286.html">https://tulpa.cn/2023/07/16/tulpa-survey-2023/</a></p>
+<p class="wp-block-paragraph">
+  关于t圈伦理观念的调查报告
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1593.html">https://tulpa.cn/2024/05/15/ethic_report/</a></p>
+<p class="wp-block-paragraph">
+  从Median到Tulpa 
+</p>
+<p class="wp-block-paragraph">
+  *里面包含傀儡转t的理论依据，或许对于以前就有幻想伙伴的人会有帮助
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-926.html">https://tulpa.cn/2022/11/26/%e4%bb%8emedian%e5%88%b0tulpa/</a></p>
+<p class="wp-block-paragraph"><a id="post-1694-_Hlk143638475"></a>
+  [科普]从意识型态的角度解释何谓Tulpa
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-160.html">https://tulpa.cn/2018/04/07/%e7%a7%91%e6%99%aeleviaiz%e7%9a%84%e4%bb%a5%e6%84%8f%e8%af%86%e5%9e%8b%e6%80%81%e7%9a%84%e8%a7%92%e5%ba%a6%e8%a7%a3%e9%87%8a%e4%bd%95%e8%b0%93/</a></p>
+<p class="wp-block-paragraph">
+  无身体的意识——就Leviaiz《从意识形态角度谈何为tulpa》的争论
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-584.html">https://tulpa.cn/2021/03/05/%e6%97%a0%e8%ba%ab%e4%bd%93%e7%9a%84%e6%84%8f%e8%af%86-%e5%b0%b1levi%e3%80%8a%e5%b0%b1%e6%84%8f%e8%af%86%e5%bd%a2%e6%80%81%e8%a7%92%e5%ba%a6%e8%b0%88%e4%bd%95%e4%b8%batulpa%e3%80%8b/</a></p>
+<p class="wp-block-paragraph">
+  Tulpamancy及多意识体研究现状略述
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1094.html">https://tulpa.cn/2023/03/08/tulpa_study_situation/</a></p>
+<p class="wp-block-paragraph">
+  图帕学：超越人类思维中只允许一个意识体存在的假设
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1219.html">https://tulpa.cn/2023/06/05/tulpamancy_transcending/</a></p>
+<p class="wp-block-paragraph">
+  附：一些术语（其他术语可查询<a href="https://wiki.pluralitycn.com/">https://wiki.pluralitycn.com/</a>）
+</p>
+<p class="wp-block-paragraph">
+  Tulpa术语对照表(2022.1.23更新)
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-491.html">https://tulpa.cn/2020/03/19/terms/</a></p>
+<p class="wp-block-paragraph">
+  Tulpa语言
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-580.html">https://tulpa.cn/2021/03/05/tulpa%e8%af%ad%e8%a8%80/</a></p>
+<p class="wp-block-paragraph">
+  何谓Tulpa语
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-383.html">https://tulpa.cn/2019/02/09/%e4%bd%95%e8%b0%93tulpa%e8%af%ad/</a></p>
+<h1 class="wp-block-heading"><a id="post-1694-_Toc177742365"></a>2. 创造前需要思考和知道的事</h1>
+<p class="wp-block-paragraph">
+  *会和上一部分有所重合
+</p>
+<p class="wp-block-paragraph"><a id="post-1694-_Hlk143633552"></a>
+  给萌新们的一些话(2022.3.31更新)
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-527.html">https://tulpa.cn/2020/11/16/%e7%bb%99%e8%90%8c%e6%96%b0%e7%9a%84%e4%b8%80%e4%ba%9b%e8%af%9d/</a></p>
+<p class="wp-block-paragraph"><a id="post-1694-_Hlk143631394"></a>
+</p>
+<p class="wp-block-paragraph">
+  创建Tulpa的利弊
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-616.html">https://tulpa.cn/2021/05/29/pros-cons/</a></p>
+<p class="wp-block-paragraph"><a id="post-1694-_Hlk137728107"></a>
+  中文Tulpa社区准则
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-628.html">https://tulpa.cn/2021/08/21/cn-tulpa-community-guidelines/</a></p>
+<p class="wp-block-paragraph">
+  常见问答
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="page-149.html">https://tulpa.cn/faq/</a></p>
+<p class="wp-block-paragraph"><a id="post-1694-_Hlk137728389"></a>
+</p>
+<p class="wp-block-paragraph">
+  Tulpa的常见问题
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-22.html">https://tulpa.cn/2018/04/05/tulpa%e7%9a%84%e5%b8%b8%e8%a7%81%e9%97%ae%e9%a2%98/</a></p>
+<p class="wp-block-paragraph">
+  《对成熟Tulpa和良性Host-Tulpa关系培养的哲学思考与批判》导言
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-681.html">https://tulpa.cn/2022/01/30/host-tulpa-relationship/</a></p>
+<h1 class="wp-block-heading"><a id="post-1694-_Toc177742366"></a>3. 创造初期</h1>
+<p class="wp-block-paragraph"><a id="post-1694-_Hlk137756906"></a>
+  *如果你真心想要创造一位tulpa，这部分的教程最好全看一遍，“创造Tulpa是一种非常主观的体验，所以没有人会在整个过程中做到100%的客观。个人经验总是以某种形式存在——这根本不可能避免。你不应该把任何人的个人意见当作普遍真理。相反，你应该寻求所有的观点，并将它们作为您自己创造过程的指导方针”。如果你在创造过程中遇到了问题，欢迎来tulpa社区询问（入口为t家首页的qq群），但是其实<strong>大部分问题都可以在教程中找到答案</strong>。
+</p>
+<h2 class="wp-block-heading" id="sec-2"><a id="post-1694-_Toc177742367"></a>①全过程</h2>
+<p class="wp-block-paragraph">
+  Tulpa们：创造，意识，与成声
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-672.html">https://tulpa.cn/2022/01/29/tulpas_creation_sentience_vocality/</a></p>
+<p class="wp-block-paragraph">
+  Kiahdaj的Tulpa完整教程
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-8.html">https://tulpa.cn/2018/04/05/kiahdaj/</a></p>
+<p class="wp-block-paragraph">
+  一个tulpa的养成过程（2022.3.31更新）
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-529.html">https://tulpa.cn/2020/11/16/%e5%a6%82%e4%bd%95%e5%85%bb%e6%88%90tulpa%e8%bf%b7%e7%86%b5phanon/</a></p>
+<p class="wp-block-paragraph">
+  傻瓜都能学会的TULPA教程
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-114.html">https://tulpa.cn/2018/04/06/%e5%82%bb%e7%93%9c%e9%83%bd%e8%83%bd%e5%ad%a6%e4%bc%9a%e7%9a%84tulpa%e6%95%99%e7%a8%8b/</a></p>
+<p class="wp-block-paragraph">
+  FAQMAN的创造教程
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-52.html">https://tulpa.cn/2018/04/06/52/</a></p>
+<h2 class="wp-block-heading" id="sec-3"><a id="post-1694-_Toc177742368"></a>②一些细节与技巧</h2>
+<h3 class="wp-block-heading" id="sec-4"><a id="post-1694-_Toc177742369"></a>前期设定</h3>
+<p class="wp-block-paragraph">
+  FAQMan的性格特性模板
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-87.html">https://tulpa.cn/2018/04/06/faqman%e7%9a%84%e6%80%a7%e6%a0%bc%e7%89%b9%e6%80%a7%e6%a8%a1%e6%9d%bf/</a></p>
+<p class="wp-block-paragraph">
+  如何設定Tulpa的性格以及與tulpa溝通
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-357.html">https://tulpa.cn/2019/01/28/%e5%a6%82%e4%bd%95%e8%a8%ad%e5%ae%9atulpa%e7%9a%84%e6%80%a7%e6%a0%bc%e4%bb%a5%e5%8f%8a%e8%88%87tulpa%e6%ba%9d%e9%80%9a/</a></p>
+<h3 class="wp-block-heading" id="sec-5"><a id="post-1694-_Toc177742370"></a>对话相关</h3>
+<p class="wp-block-paragraph">
+  Schlondark的叙事教程
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-112.html">https://tulpa.cn/2018/04/06/schlondark%e7%9a%84%e5%8f%99%e4%ba%8b%e6%95%99%e7%a8%8b/</a></p>
+<p class="wp-block-paragraph">
+  一些叙述教程
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-35.html">https://tulpa.cn/2018/04/06/%e4%b8%80%e4%ba%9b%e5%8f%99%e8%bf%b0%e6%95%99%e7%a8%8b/</a></p>
+<p class="wp-block-paragraph">
+  对话的话题参考
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-428.html">https://tulpa.cn/2019/11/05/topics-while-talking/</a></p>
+<h3 class="wp-block-heading" id="sec-6"><a id="post-1694-_Toc177742371"></a>一些方法与技巧的分享</h3>
+<p class="wp-block-paragraph">
+  一些七七八八的细节和个人向实操小技巧（2022.3.31更新）
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-531.html">https://tulpa.cn/2020/11/16/%e3%80%90%e6%8e%a5%e5%a6%82%e4%bd%95%e5%85%bb%e6%88%90%e3%80%91%e4%b8%80%e4%ba%9b%e4%b8%aa%e4%ba%ba%e5%ae%9e%e6%93%8d%ef%bc%88%e8%bf%b7%e7%86%b5phanon%ef%bc%89/</a></p>
+<p class="wp-block-paragraph">
+  从成声到流畅说话的一些注意事项
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-963.html">https://tulpa.cn/2023/01/21/%e4%bb%8e%e6%88%90%e5%a3%b0%e5%88%b0%e6%b5%81%e7%95%85%e8%af%b4%e8%af%9d%e7%9a%84%e4%b8%80%e4%ba%9b%e6%b3%a8%e6%84%8f%e4%ba%8b%e9%a1%b9/</a></p>
+<p class="wp-block-paragraph">
+  Tulpa成声/表达练习
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1665.html">https://tulpa.cn/2024/06/22/vocalize-practice-felight/</a></p>
+<p class="wp-block-paragraph">
+  一些可能让你的tulpa更快产生意识的方法
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-119.html">https://tulpa.cn/2018/04/06/%e4%b8%80%e4%ba%9b%e5%8f%af%e8%83%bd%e8%ae%a9%e4%bd%a0%e7%9a%84tulpa%e6%9b%b4%e5%bf%ab%e4%ba%a7%e7%94%9f%e6%84%8f%e8%af%86%e7%9a%84%e6%96%b9%e6%b3%95/</a></p>
+<p class="wp-block-paragraph">
+  獻給各位宿主的教程——如何感知Tulpa
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-362.html">https://tulpa.cn/2019/01/28/%e7%8d%bb%e7%b5%a6%e5%90%84%e4%bd%8d%e5%ae%bf%e4%b8%bb%e7%9a%84%e6%95%99%e7%a8%8b-%e5%a6%82%e4%bd%95%e6%84%9f%e7%9f%a5tulpa/</a></p>
+<p class="wp-block-paragraph">
+  从体感出发——如何判断声音_内容是否是T说话
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1438.html">https://tulpa.cn/2023/10/09/1438/</a></p>
+<p class="wp-block-paragraph">
+  脑补，学舌和怀疑的两三事
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1394.html">https://tulpa.cn/2023/09/11/about_doubt/</a></p>
+<h1 class="wp-block-heading"><a id="post-1694-_Toc177742372"></a>4. ht相处</h1>
+<p class="wp-block-paragraph"><a id="post-1694-_Hlk137754820"></a>
+  给萌新们的一些话(2022.3.31更新)【最后一段】
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-527.html">https://tulpa.cn/2020/11/16/%e7%bb%99%e8%90%8c%e6%96%b0%e7%9a%84%e4%b8%80%e4%ba%9b%e8%af%9d/</a></p>
+<p class="wp-block-paragraph">
+  对ht间相处交流的建议（2022.3.31更新）
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-728.html">https://tulpa.cn/2022/03/31/%e5%af%b9ht%e9%97%b4%e7%9b%b8%e5%a4%84%e4%ba%a4%e6%b5%81%e7%9a%84%e5%bb%ba%e8%ae%ae%ef%bc%882022-3-31%e6%9b%b4%e6%96%b0%ef%bc%89/</a></p>
+<p class="wp-block-paragraph">
+  《对成熟Tulpa和良性Host-Tulpa关系培养的哲学思考与批判》导言
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-681.html">https://tulpa.cn/2022/01/30/host-tulpa-relationship/</a></p>
+<p class="wp-block-paragraph">
+  为什么要在T的主要生活意义里为H保留一席之地？
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-789.html">https://tulpa.cn/2022/09/26/th/</a></p>
+<p class="wp-block-paragraph">
+  HT关系的有机统一是怎么样的？——对HT系统的总体性哲学思考
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-786.html">https://tulpa.cn/2022/09/26/htht/</a></p>
+<p class="wp-block-paragraph">
+  关于Tulpa和侵入性意象的理论假说
+</p>
+<p class="wp-block-paragraph">
+  *对于解决t圈常见问题——侵入性思维/意象有所帮助
+</p>
+<p class="wp-block-paragraph"><a href="https://tulpa.cn/2023/04/19/tulpa_phenomenon/" rel="noopener" target="_blank" title="站内页面需联网查看">https://tulpa.cn/2023/04/19/tulpa_phenomenon/</a></p>
+<h1 class="wp-block-heading"><a id="post-1694-_Toc177742373"></a>5. 技能教程</h1>
+<h2 class="wp-block-heading" id="sec-7"><a id="post-1694-_Toc177742374"></a>前置知识</h2>
+<p class="wp-block-paragraph">
+  六技能科普 by公孙明 沅空
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-597.html">https://tulpa.cn/2021/03/30/%e5%85%ad%e6%8a%80%e8%83%bd%e7%a7%91%e6%99%ae-by%e5%85%ac%e5%ad%99%e6%98%8e-%e6%b2%85%e7%a9%ba/</a></p>
+<p class="wp-block-paragraph">
+  TULPA技能危险性及常见误区及私货
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1432.html">https://tulpa.cn/2023/09/30/tulpa-risk/</a></p>
+<p class="wp-block-paragraph">
+  关于学习新技能前需要思考的一些事
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1588.html">https://tulpa.cn/2024/05/13/learning_new_skills/</a></p>
+<h2 class="wp-block-heading" id="sec-8"><a id="post-1694-_Toc177742375"></a>描绘、投影类教程</h2>
+<p class="wp-block-paragraph">
+  *懒了
+</p>
+<p class="wp-block-paragraph"><a href="https://tulpa.cn/category/guide/visualization/" rel="noopener" target="_blank" title="站内页面需联网查看">https://tulpa.cn/category/guide/visualization/</a></p>
+<h2 class="wp-block-heading" id="sec-9"><a id="post-1694-_Toc177742376"></a>内投影教程</h2>
+<p class="wp-block-paragraph">
+  关于如何交换【第四，五，六步】
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-323.html">https://tulpa.cn/2018/07/24/%e5%85%b3%e4%ba%8e%e5%a6%82%e4%bd%95%e4%ba%a4%e6%8d%a2/</a></p>
+<h2 class="wp-block-heading" id="sec-10"><a id="post-1694-_Toc177742377"></a><a id="post-1694-_Hlk137726904"></a>附体类教程</h2>
+<p class="wp-block-paragraph">
+  *按照时间顺序排列
+</p>
+<p class="wp-block-paragraph">
+  附体：由一个tulpa为所有tulpa同胞创作的指南
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1677.html">https://tulpa.cn/2024/07/22/possession-translated-yebai-01/</a></p>
+<p class="wp-block-paragraph">
+  关于附体的一些细节性资讯（个人经验总结向）
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1543.html">https://tulpa.cn/2024/03/12/%e5%85%b3%e4%ba%8e%e9%99%84%e4%bd%93%e7%9a%84%e4%b8%80%e4%ba%9b%e7%bb%86%e8%8a%82%e6%80%a7%e8%b5%84%e8%ae%af%ef%bc%88%e4%b8%aa%e4%ba%ba%e7%bb%8f%e9%aa%8c%e6%80%bb%e7%bb%93%e5%90%91%ef%bc%89/</a></p>
+<p class="wp-block-paragraph">
+  对附体可能有帮助的思路（2023.2.3更新）
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1036.html">https://tulpa.cn/2023/02/03/%e5%af%b9%e9%99%84%e4%bd%93%e5%8f%af%e8%83%bd%e6%9c%89%e5%b8%ae%e5%8a%a9%e7%9a%84%e6%80%9d%e8%b7%af%ef%bc%882023-2-3%e6%9b%b4%e6%96%b0%ef%bc%89/</a></p>
+<p class="wp-block-paragraph">
+  yuki的附体教程
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-89.html">https://tulpa.cn/2018/04/06/yuki%e7%9a%84%e9%99%84%e4%bd%93%e6%95%99%e7%a8%8b/</a></p>
+<h2 class="wp-block-heading" id="sec-11"><a id="post-1694-_Toc177742378"></a>交换类教程</h2>
+<p class="wp-block-paragraph">
+  *按照时间顺序排列
+</p>
+<p class="wp-block-paragraph">
+  交换体验和心得整理
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1650.html">https://tulpa.cn/2024/06/19/switching-experience/</a></p>
+<p class="wp-block-paragraph">
+  交换个人心得
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1627.html">https://tulpa.cn/2024/06/07/%e4%ba%a4%e6%8d%a2%e4%b8%aa%e4%ba%ba%e5%bf%83%e5%be%97/</a></p>
+<p class="wp-block-paragraph">
+  离和琳的初级交换教程
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1056.html">https://tulpa.cn/2023/02/23/%e7%a6%bb%e5%92%8c%e7%90%b3%e7%9a%84%e5%88%9d%e7%ba%a7%e4%ba%a4%e6%8d%a2%e6%95%99%e7%a8%8b/</a></p>
+<p class="wp-block-paragraph">
+  交换期间宿主相关体验分享（2023.2.3更新）
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-754.html">https://tulpa.cn/2022/07/31/%e4%ba%a4%e6%8d%a2%e3%80%81%e9%99%84%e4%bd%93%e7%9b%b8%e5%85%b3%e6%83%85%e5%86%b5%e4%bd%93%e9%aa%8c%e5%88%86%e4%ba%ab/</a></p>
+<p class="wp-block-paragraph">
+  如何讓tulpa控制身體
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-367.html">https://tulpa.cn/2019/01/28/%e5%a6%82%e4%bd%95%e8%ae%93tulpa%e6%8e%a7%e5%88%b6%e8%ba%ab%e9%ab%94/</a></p>
+<p class="wp-block-paragraph">
+  关于如何交换
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-323.html">https://tulpa.cn/2018/07/24/%e5%85%b3%e4%ba%8e%e5%a6%82%e4%bd%95%e4%ba%a4%e6%8d%a2/</a></p>
+<h2 class="wp-block-heading" id="sec-12"><a id="post-1694-_Toc177742379"></a>并行教程</h2>
+<p class="wp-block-paragraph">
+  Abvieon的并行处理指南
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-744.html">https://tulpa.cn/2022/06/14/abvieons_guide_to_parallel_processing/</a></p>
+<p class="wp-block-paragraph">
+  Dragonheart System的并行技能练习方法
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1662.html">https://tulpa.cn/2024/06/21/dragonheart-parallel-processing/</a></p>
+<h1 class="wp-block-heading"><a id="post-1694-_Toc177742380"></a>6. 与系魂有关的文章</h1>
+<p class="wp-block-paragraph">
+  *请以最新文章为准
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1445.html">记忆，身份与世界——再论系魂和TULPA</a>
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1445.html">https://tulpa.cn/2023/10/31/soulbond_and_tulpa/</a></p>
+<p class="wp-block-paragraph">
+  中文社区对系魂有关问题的若干补充和提醒
+</p>
+<p class="wp-block-paragraph"><a href="https://tulpa.cn/2023/01/04/%e4%b8%ad%e6%96%87%e7%a4%be%e5%8c%ba%e5%af%b9%e7%b3%bb%e9%ad%82%e6%9c%89%e5%85%b3%e9%97%ae%e9%a2%98%e7%9a%84%e8%8b%a5%e5%b9%b2%e8%a1%a5%e5%85%85%e5%92%8c%e6%8f%90%e9%86%92/" rel="noopener" target="_blank" title="站内页面需联网查看">https://tulpa.cn/2023/01/04/%e4%b8%ad%e6%96%87%e7%a4%be%e5%8c%ba%e5%af%b9%e7%b3%bb%e9%ad%82%e6%9c%89%e5%85%b3%e9%97%ae%e9%a2%98%e7%9a%84%e8%8b%a5%e5%b9%b2%e8%a1%a5%e5%85%85%e5%92%8c%e6%8f%90%e9%86%92/</a></p>
+<p class="wp-block-paragraph">
+  从身份认同出发结合系魂概念探讨Tulpa的背景设定和幻境世界的重要性
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-711.html">https://tulpa.cn/2022/03/10/soulbond_and_wonderland/</a></p>
+<p class="wp-block-paragraph"><a id="post-1694-_Hlk137753940"></a>
+  幻想伙伴的几种种类和详细特点
+</p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-507.html">https://tulpa.cn/2020/06/20/%e5%b9%bb%e6%83%b3%e4%bc%99%e4%bc%b4%e7%9a%84%e5%87%a0%e7%a7%8d%e7%a7%8d%e7%b1%bb%e5%92%8c%e8%af%a6%e7%bb%86%e7%89%b9%e7%82%b9by%e6%ad%8c%e8%80%85/</a></p>
+<p class="wp-block-paragraph">
+  祝你（们）顺利。
+</p>
+<p class="wp-block-paragraph">
+  注：由于本人认为“针对国内Tulpa社区实际宿主人数的统计调查”这篇文章和“归档”类已过时，故不纳入其中
+</p>
+</div></article>
+<nav class="nav"><a href="post-1677.html"><span>← 更早</span>附体：由一个tulpa为所有tulpa同胞创作的指南</a><a href="post-1714.html" style="text-align:right"><span>更新 →</span>关于造t前各位准新人宿主需要了解的一些事</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

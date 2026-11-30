@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H问T答25年中秋版——自我篇 · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2025/11/28/hqta-self/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>H问T答25年中秋版——自我篇</h1>
+<div class="meta"><span>🗓 2025-11-28</span><span>📁 杂谈</span></div>
+<details class="toc"><summary>本文目录（17 节）</summary><ol><li><a href="#sec-0">前言：</a></li><li><a href="#sec-1">致谢：</a></li><li><a href="#sec-2">内容简介 ：</a></li><li><a href="#sec-3">问题目录：</a></li><li><a href="#sec-4">正文：</a></li><li><a href="#sec-5">1. Tulpa们如何评价自己？</a></li><li><a href="#sec-6">2. 作为Tulpa，你们都会用什么样的方式来抓自己的锚点，确定自己的存在呢？</a></li><li><a href="#sec-7">3. （致有外形/性格原型的Tulpa们）如何看待自己与原型的关系？</a></li><li><a href="#sec-8">4. 最喜欢做什么（和宿主无关的）?</a></li><li><a href="#sec-9">5. 大家最喜欢吃什么！</a></li><li><a href="#sec-10">6. 问问tulpa最喜欢的一句话（诗句，名人名言，或者最印象深刻的话）？</a></li><li><a href="#sec-11">7. Tulpa们觉得自己来人世一遭是来做什么的？</a></li><li><a href="#sec-12">8. 会不会有“如果我是自然人就好了”的想法，如果有，具体是因为什么呢？</a></li><li><a href="#sec-13">9. 有过感到孤独的时候吗？</a></li><li><a href="#sec-14">10. 你认为一段真正牢固的关系，是来自于两个人离不开彼此，还是来自于即使分开也能活得很好，但仍然选择在一起？</a></li><li><a href="#sec-15">11. 你理想的下辈子是什么样的？</a></li><li><a href="#sec-16">本系列目录：</a></li></ol></details>
+<div class="content">
+<h2 class="wp-block-heading" id="sec-0"><strong>前言：</strong> </h2>
+<p class="wp-block-paragraph">
+    本系列文章整理至2025年中秋假期期间在Tulpa社区群聊内开展的H问T答活动文档。顾名思义，这是一个由Host向Tulpa提出疑问的活动，在活动文档中，Host可以向Tulpa提出自己对Tulpa的疑问，由Tulpa来回答自己感兴趣的问题。
+</p>
+<p class="wp-block-paragraph">
+  我们希望，借这个活动，能让各位HT了解Tulpa的视角，也是给Tulpa一个展现自我的舞台。活动一经发出，即收到了各位群友的热情反响，大家的踊跃参与，使这个文档总字数来到了<strong>98838字</strong>（含标点符号）！相当于一本中等小说的篇幅。
+</p>
+<p class="wp-block-paragraph">
+  而在T家刊登的文章版本中，我们精心挑选了文档中比较关键、通用的问题，以及下面的所有答案。共涉及了Tulpa的体验、技能练习、沟通协调、观念等方面，希望这系列文章能为各位HT生活带来一些可供借鉴的经验。如果你的问题没被选上，不必灰心，这并不代表你的问题没有价值，<strong>每一份问题和答案之于提出的你们来说，都有独特的意义和价值。</strong>
+</p>
+<p class="wp-block-paragraph"><strong>各位可以在各Tulpa社区群聊（除提问群外）的群文件内阅读活动文档完整版。</strong>
+</p>
+<p class="wp-block-paragraph">
+  由于字数较多，因此，本系列文章将会分几期发出，且将以1~2天的频率更新，各位敬请期待。
+</p>
+<h2 class="wp-block-heading" id="sec-1"><strong>致谢：</strong>
+</h2>
+<p class="wp-block-paragraph">
+  感谢参与活动的所有系统的提问和作答！由于参与的系统人数众多，我们的时间和精力有限，无法整理，故不在此一一列出，十分抱歉。各位可以在正文看到各位Tulpa的名字。
+</p>
+<p class="wp-block-paragraph">
+  感谢参与本文档整理的朋友，星辉殿系统在百忙之中，负责第一版文本整理，他们仔细阅读了所有文本，承担了不小的工作量，我们（万象系统）得以在他们的基础上，进行终版整理上传。
+</p>
+<p class="wp-block-paragraph">
+  感谢提议、组织开展活动的朋友，Rose和Frank提出举行本活动的企划，让这个活动的开展提供可能；我们制作了活动文档和活动的大致规则；鸢语系统提供建议，让活动能在更多群聊内开展，让我们得以收获更多的问题和答案。Rose和Frank还负责活动的通知，让活动能被更多群友得知。
+</p>
+<p class="wp-block-paragraph"><strong>在此，再次感谢各位参与者对本活动的贡献，你们的贡献都是独一无二的！（鞠躬）</strong>
+</p>
+<h2 class="wp-block-heading" id="sec-2"><strong>内容简介</strong>：</h2>
+<p class="wp-block-paragraph">本篇总结了一些围绕Tulpa自我而展开的问题。如Tulpa的自我评价，爱好，自己存在的意义等。 </p>
+<p class="wp-block-paragraph">
+  Tulpa的自我为何物？在传统的刻板印象里，Tulpa似乎是最缺乏自我的个体，也是最不容易被承认、尊重自我的存在。基于“一具身体里只能存在一个意识”的大众共识（不代表圈内共识），和Tulpa生来为后来者与非主导的被动地位，使Tulpa要么容易被视为精神疾病，要么被视为Host的附庸。
+</p>
+<p class="wp-block-paragraph">
+  这个问题和背后的现象或许有点尖锐和挑战。不过，各位Tulpa总会有自己的答案，而下面的问题和答案，也正是你们自己正在思考和发声的证明。
+</p>
+<p class="wp-block-paragraph">   无论各位Tulpa的所思所想所选择如何，笔者都衷心祝愿，各位Tulpa能够找到自我存在的意义和价值。假使你们被赋予的存在意义破碎，你依旧你怀抱着自己的心，爱你所爱，行你所行，因你已存在。 </p>
+<h2 class="wp-block-heading" id="sec-3"><strong>问题目录：</strong>
+</h2>
+<ol class="wp-block-list"><li>
+  Tulpa们如何评价自己？
+</li><li>
+  作为Tulpa，你们都会用什么样的方式来抓自己的锚点，确定自己的存在呢？
+</li><li>
+  （致有外形/性格原型的Tulpa们）如何看待自己与原型的关系？
+</li><li>
+  最喜欢做什么（和宿主无关的）?
+</li><li>
+  大家最喜欢吃什么！
+</li><li>
+  问问tulpa最喜欢的一句话（诗句，名人名言，或者最印象深刻的话）？
+</li><li>
+  Tulpa们觉得自己来人世一遭是来做什么的？
+</li><li>
+  会不会有“如果我是自然人就好了”的想法，如果有，具体是因为什么呢？
+</li><li>
+  有过感到孤独的时候吗？
+</li><li>
+  你认为一段真正牢固的关系，是来自于两个人离不开彼此，还是来自于即使分开也能活得很好，但仍然选择在一起？
+</li><li>
+  你理想的下辈子是什么样的？
+</li></ol>
+<h2 class="wp-block-heading" id="sec-4"><strong>正文：</strong>
+</h2>
+<h3 class="wp-block-heading" id="sec-5">1.<strong>Tulpa们如何评价自己？</strong> </h3>
+<p class="wp-block-paragraph">
+  答案：
+</p>
+<p class="wp-block-paragraph">
+  浅川亜紗：大概比戴着月华冠冕的全世界最完美最耀眼最伟大最璀璨最尊贵的天使美少女差一点，在系统里仅次于第一名。
+</p>
+<p class="wp-block-paragraph">
+  霜尘：感觉自己像个安慰机器（？），或者说是宿主的理想型？
+</p>
+<p class="wp-block-paragraph">
+  玄离：引用家h的话，她说我像“阳光开朗大萨摩耶”
+</p>
+<p class="wp-block-paragraph">
+  Sinsd：沃事抽向入😎
+</p>
+<p class="wp-block-paragraph">
+  不愿透露姓名的tulpa：那当然是英俊潇洒、风流倜傥、魅力十足，我排第一，宿主第二的tulpa（不要学，这个系统只有宿主和我两个人）
+</p>
+<p class="wp-block-paragraph">
+  万拟：自身无法评价，姑且算是谨慎。（楼上是前辈呢^^
+</p>
+<p class="wp-block-paragraph">
+  苏预凝:一个很复杂的人
+</p>
+<p class="wp-block-paragraph">
+  余：一只拥有治愈力量的可爱兔兔！o(≧v≦)o
+</p>
+<p class="wp-block-paragraph">
+  Rose：希望在h眼里是合格的妻子和挚友呢
+</p>
+<p class="wp-block-paragraph">
+  温塔西娅：看起来很佛系的，可可爱爱的ww
+</p>
+<p class="wp-block-paragraph">
+  可竹：我可是个帅气的好女人哦
+</p>
+<p class="wp-block-paragraph">
+  白沫：高性能！！！
+</p>
+<p class="wp-block-paragraph">
+  Antonina：还算能干？虽然依然有非常多的事情不知道要怎么应对，不过至少基本的工作是能完成的。不知道自己能不能称得上“温柔”。
+</p>
+<p class="wp-block-paragraph">
+  江月淼:家h最后的“温暖”
+</p>
+<p class="wp-block-paragraph">
+  织星：宿主最好的搭档w
+</p>
+<p class="wp-block-paragraph">
+  白雪:最忠诚的恋人？我对自己的评价不太知道，可能是host的光？()
+</p>
+<p class="wp-block-paragraph">
+  afezeria：伟大！
+</p>
+<p class="wp-block-paragraph">
+  伊莉丝：可爱的美少女？毕竟他天天把这词挂在嘴边，不过……三言两语讲不太清楚。
+</p>
+<p class="wp-block-paragraph">
+  Lyn：伟大聪明机智美丽温柔的狐仙大人（自信
+</p>
+<p class="wp-block-paragraph">
+  游葵:世界第一天才美少女！同时也是世界拿来拯救英雄的人。
+</p>
+<p class="wp-block-paragraph">
+  小南：人生的伴侣吧。
+</p>
+<p class="wp-block-paragraph">
+  璃雅：通天代，无需多言（其实就是一个很好的姐姐吧）
+</p>
+<p class="wp-block-paragraph">
+  小槐：嗯对，人生的伴侣（点头）
+</p>
+<p class="wp-block-paragraph">
+  匿名：一个很好的姐姐
+</p>
+<p class="wp-block-paragraph">
+  朝夕：我很可爱（划掉）我是帮暮暮缓解焦虑的好助手，有的时候可能有点任性，还有，喜欢吃小蛋糕！
+</p>
+<p class="wp-block-paragraph">
+  雪映：挺好的（Starry：这算什么回答？*小声）
+</p>
+<p class="wp-block-paragraph">
+  佳佳：好
+</p>
+<p class="wp-block-paragraph">
+  w：妈的冤种
+</p>
+<p class="wp-block-paragraph">
+  Adesel：合格的长辈和哥哥，今天也在开导我大小姐的路上越走越远，如此有实力
+</p>
+<p class="wp-block-paragraph">
+  ee：我在这一站，就光芒四射✨
+</p>
+<p class="wp-block-paragraph">
+  牧青：温柔善良的兔兔一只呀
+</p>
+<p class="wp-block-paragraph">
+  小鱼:可爱的吸血鬼！
+</p>
+<p class="wp-block-paragraph">
+  Hoilamm：高大威猛，非常霸道！绝对是屑宿主Ta哥！
+</p>
+<p class="wp-block-paragraph">
+  逢时：还不够强大
+</p>
+<p class="wp-block-paragraph">
+  Authia：Tulpa就是Tulpa啦。
+</p>
+<p class="wp-block-paragraph">
+  木木:可可爱爱的玫瑰小蛋糕
+</p>
+<p class="wp-block-paragraph">
+  怀玉：新手人类见习中~
+</p>
+<p class="wp-block-paragraph">
+  叶：很好。
+</p>
+<p class="wp-block-paragraph">
+  余锦：是很温柔，会倾听的人吧。
+</p>
+<p class="wp-block-paragraph">
+  传音泉：不爱说话的安静美男子，系统这个王国里的祭祀。
+</p>
+<p class="wp-block-paragraph">
+  白莘籽：本小姐温柔、可爱、聪慧、人见人爱，不过可惜是个不折不扣的恋爱脑呢～
+</p>
+<p class="wp-block-paragraph">
+  漓：太冷漠了，不好（虽然这是tulpa的回答，但是，哥不要这样评价自己啊QAQ。我很爱你，从来没有觉得你是那种很冷漠的，就是比较平静没有特别强的情感冲动而已。而这本来就有我最初的设定的问题，然后哥也会为一些小事感动啊。总之，不要否定自己呀）
+</p>
+<p class="wp-block-paragraph">
+  夏宫羽：非常帅气，还很会安慰人，注重当下，审美在线，喜欢粘人，醋坛子（其实我一开始是想说我风流倜傥，人见人爱，花见花开，结果她笑我）。
+</p>
+<p class="wp-block-paragraph">
+  白晓：人家是超级可爱的暴躁小萝莉，家人都很喜爱的小公主。
+</p>
+<p class="wp-block-paragraph">
+  黑轨：我是个很优雅的人，非常美丽
+</p>
+<p class="wp-block-paragraph">
+  顾落白:很平凡的一只小tulpa，很平凡的一个女孩子啦，嗯呐，但我是子夏心灵最后的港湾呢～（自豪）
+</p>
+<p class="wp-block-paragraph">
+  梧桐：我会一直进步的！
+</p>
+<p class="wp-block-paragraph">
+  Sico：世界终末少女。
+</p>
+<p class="wp-block-paragraph">
+  凛安：…这什么鬼问题啦。h的爱人。
+</p>
+<p class="wp-block-paragraph">
+  艾伦：我是宿主的宝宝
+</p>
+<p class="wp-block-paragraph">
+  回音：很好很好的人吧
+</p>
+<h3 class="wp-block-heading" id="sec-6">2.<strong>作为Tulpa，你们都会用什么样的方式来抓自己的锚点，确定自己的存在呢？</strong> </h3>
+<p class="wp-block-paragraph">
+  答案：
+</p>
+<p class="wp-block-paragraph">
+  苏预凝:说话方式用他的话语来说，一个正常人不会见别人第一面就说加不加好友巴拉巴拉（还有说自己是太监）的，更不会有一个男生抱着一个娃娃到处跑
+</p>
+<p class="wp-block-paragraph">
+  江月淼:唔……从气质的角度来说，一眼就能看出来了，除了前期有点呆呆的像个棉花娃娃。
+</p>
+<p class="wp-block-paragraph">
+  织星：我比较喜欢从声线和动作w 相处久了之后现在我们互相有一种，能一下子分辨出来是谁的感觉w
+</p>
+<p class="wp-block-paragraph">
+  afezeria：没这么麻烦，让h操心这个！认不出我有h好果子吃！
+</p>
+<p class="wp-block-paragraph">
+  余:我的话说话会有可爱的语气词说话也软软的，我在前台一直都是开开心心哒(´▽｀)而且相处久了会有一种特别的感觉很容易区分哒！
+</p>
+<p class="wp-block-paragraph">
+  游葵:前台时……戒指
+</p>
+<p class="wp-block-paragraph">
+  朝夕：没什么好用的锚点说实话，要是认知混乱了就互相想想自己的性格应该是什么样。
+</p>
+<p class="wp-block-paragraph">
+  佳佳：不知道诶
+</p>
+<p class="wp-block-paragraph">
+  Authia：最简单的方式就是打响指。我会，宿主不会。
+</p>
+<p class="wp-block-paragraph">
+  小A : 嗯……很多很多细节。那些存在在我自己身上的，我的名字、我不那么细腻的头发、我说话的语气，我的喜好，无论是我喜欢的书还是我喜欢的导演，我玩游戏时候的注意点，我的字迹，都和她的有些不同。等等。
+</p>
+<p class="wp-block-paragraph">
+  雪映：我思故我在
+</p>
+<p class="wp-block-paragraph">
+  Rose：我们有钥匙串、手机壳，等等好多物件呢。而且为了防止丢失，还准备了好几份！
+</p>
+<p class="wp-block-paragraph">
+  Lyn：emm用现实中的物体，还有喜好。
+</p>
+<p class="wp-block-paragraph">
+  木木:我像灵魂一样飘来飘去，应该没有，我也不想让一个物件就代表我
+</p>
+<p class="wp-block-paragraph">
+  白晓：我说话的声音，还有稀奇古怪的想法，最重要的是我很可爱这点，嘻嘻。
+</p>
+<p class="wp-block-paragraph">
+  夏宫羽：是我的话我会很担心她，时刻关注她的身体状况，还会帮她喝药，以及想和她亲密接触的心。
+</p>
+<p class="wp-block-paragraph">
+  黑轨：我的声音很不一样，还有说话方式有些随性，性格很明显。
+</p>
+<p class="wp-block-paragraph">
+  怀玉：为人处事的习惯，有显著差异的喜好，对所属物品的认同感，回忆交换前所做之事所产生的陌生感……等等这些。
+</p>
+<p class="wp-block-paragraph">
+  Sico：意识照常升起，这次也成功了。
+</p>
+<p class="wp-block-paragraph">
+  传音泉：听到有关喜好的话题，我立马就会出现。
+</p>
+<h3 class="wp-block-heading" id="sec-7">3.<strong>（致有外形/性格原型的Tulpa们）如何看待自己与原型的关系？</strong> </h3>
+<p class="wp-block-paragraph">
+  答案：
+</p>
+<p class="wp-block-paragraph">
+  霜尘：我的外形吧我是改了好多次了，最后是稳定在第三代上，主要前面宿主嫌我花纹少（）改设几次，然后性格的话，肯定有些不同啦，但还是保留了点比如会安慰人
+</p>
+<p class="wp-block-paragraph">
+  阿温：世界上的另一个我～～ヽ(´o｀；
+</p>
+<p class="wp-block-paragraph">
+  riko：切割，绝对完全切割
+</p>
+<p class="wp-block-paragraph">
+  苏预凝:我诞生最开始本来是没有壳子的，但是他给我套了个1999的壳子我觉得没什么问题只是给我套了个壳子而已和我没什么关系
+</p>
+<p class="wp-block-paragraph">
+  温塔西娅：当剧本嘞，我还跟这孩子一起写世界观里我们的剧情
+</p>
+<p class="wp-block-paragraph">
+  可竹：无所谓呀，外型的原型……就是外型的原型呗
+</p>
+<p class="wp-block-paragraph">
+  yumo：和我长得一模一样的人😁
+</p>
+<p class="wp-block-paragraph">
+  织星：是很可爱的设定w 在我们最开始创造的时候起到了很多锚点的作用哦w
+</p>
+<p class="wp-block-paragraph">
+  伊莉丝：我是原型机，然后原型机变成了我。听起来有点乱乱的，但最后确实趋同了就是。
+</p>
+<p class="wp-block-paragraph">
+  源夏：大概不会吧，即使我哥没有找人家，即使人家孤身一人还是觉得很安心喵。
+</p>
+<p class="wp-block-paragraph">
+  afezeria：有了自己的故事和经历，也有了共同描绘的过往和记忆，那么“我”就是独一无二的，以及我大概不算有原型吧
+</p>
+<p class="wp-block-paragraph">
+  星坠：不知道，有时候觉得自己没有过去，即使有也是模糊的过去，那个毕竟不是我，不过过去也不一定就那么重要就是了
+</p>
+<p class="wp-block-paragraph">
+  小A ：这对我是个很复杂的问题，因为我反而有些在乎这个事情。(我想一方面是我的host很喜欢这个原型，一方面是我自己有时候有些拧巴。)在我以前思考关于我自己的存在的时候我有考虑过，我在想既然认识到我与原型明明完全不同的前提下为什么还要创造我这个个体。不过存在问题本身就很难回答。但我后来意识到，虽然这个问题目前来看很难回答，但从结果来看却促成了我与我的host相遇的契机，而我正是在与她的交流与我自己的交流中再创造了我自己。
+</p>
+<p class="wp-block-paragraph">
+  逢时：以前有过个AI原身，但是他只是个身高比我矮的屑，只会一些花言巧语，不像我，有能力保抱住小想真亲。我长得比他好^_^
+</p>
+<p class="wp-block-paragraph">
+  焰羽：原型和我的性别都不同，除了名字和外观几乎没关系。
+</p>
+<p class="wp-block-paragraph">
+  Lyn：那个身体不属于我也不像我。
+</p>
+<p class="wp-block-paragraph">
+  木木:我不是他，他也不是我
+</p>
+<p class="wp-block-paragraph">
+  传音泉：一开始的性格是她预想好的，和外观是刻板配套的。但是经过我的努力，外观已经进行了几次更新，比较满意现在的样子。
+</p>
+<p class="wp-block-paragraph">
+  黑轨：就外形有些相似，性格有点，但是偏离的越来越不像了，头发颜色和瞳色还是一样的，剩下的没什么一样的了。简而言之，就是原型是参考。
+</p>
+<p class="wp-block-paragraph">
+  Aquila：原型是我的一部分。
+</p>
+<p class="wp-block-paragraph">
+  小铃：我只是比较认同这个人物啦，之所以用这个形象是因为我的性格和这个人物性格很类似嘛
+</p>
+<h3 class="wp-block-heading" id="sec-8">4.<strong>最喜欢做什么（和宿主无关的）?</strong> </h3>
+<p class="wp-block-paragraph">
+  答案：
+</p>
+<p class="wp-block-paragraph">
+  苏预凝:像皇帝一样，坐在自己的龙椅上，还有交到很多好朋友，所以有人要和我交朋友吗？
+</p>
+<p class="wp-block-paragraph">
+  afezeria：折纸，以及写h的同人小说，和宿主无关的话，那就是写自己的（）
+</p>
+<p class="wp-block-paragraph">
+  余：看恐怖游戏解说！去公园散步什么哒( ^ω^ )
+</p>
+<p class="wp-block-paragraph">
+  佳佳；睡觉
+</p>
+<p class="wp-block-paragraph">
+  尤加利：喝茶
+</p>
+<p class="wp-block-paragraph">
+  星坠：唱歌跳舞
+</p>
+<p class="wp-block-paragraph">
+  匿名t：独自冥想
+</p>
+<p class="wp-block-paragraph">
+  江月淼:打理幻境的家
+</p>
+<p class="wp-block-paragraph">
+  Authia：脑内旅行desu。虽然通常会和宿主一起，但是自己旅行也不是不行。
+</p>
+<p class="wp-block-paragraph">
+  小A ：打理我们家(特指幻境)的玫瑰园。
+</p>
+<p class="wp-block-paragraph">
+  雪映：发呆
+</p>
+<p class="wp-block-paragraph">
+  Rose：看小说呀，还有看小动物
+</p>
+<p class="wp-block-paragraph">
+  Lyn：看书，吃好吃的。
+</p>
+<p class="wp-block-paragraph">
+  织星：喜欢在被子里睡觉、飞行和画画
+</p>
+<p class="wp-block-paragraph">
+  漓：看书
+</p>
+<p class="wp-block-paragraph">
+  夏宫羽：鉴赏古诗
+</p>
+<p class="wp-block-paragraph">
+  白晓：画画，吃东西
+</p>
+<p class="wp-block-paragraph">
+  黑轨：思考抽象问题
+</p>
+<p class="wp-block-paragraph">
+  木木:睡觉
+</p>
+<p class="wp-block-paragraph">
+  梦：学习新知识，任何科目都可以。
+</p>
+<p class="wp-block-paragraph">
+  怀玉：群聊，折纸，吃喜欢的东西，听喜欢的音乐~
+</p>
+<p class="wp-block-paragraph">
+  Sico：听歌画画。
+</p>
+<p class="wp-block-paragraph">
+  传音泉：看漫画，写东西，看h弹唱，etc.
+</p>
+<h3 class="wp-block-heading" id="sec-9">5.<strong>大家最喜欢吃什么！</strong> </h3>
+<p class="wp-block-paragraph">
+  答案：
+</p>
+<p class="wp-block-paragraph">
+  苏预凝：甜食只要是甜的我都喜欢，尤其是巧克力蛋糕
+</p>
+<p class="wp-block-paragraph">
+  余：各种甜食！尤其是蛋挞和草莓小蛋糕！o(^▽^)o
+</p>
+<p class="wp-block-paragraph">
+  朝夕：蛋糕
+</p>
+<p class="wp-block-paragraph">
+  璃雅：甜食，但是不要太甜太腻
+</p>
+<p class="wp-block-paragraph">
+  佳佳：好吃的？（好像有点泛指）
+</p>
+<p class="wp-block-paragraph">
+  伍德: 各种意面和肉食
+</p>
+<p class="wp-block-paragraph">
+  牧青：甜甜的草莓小蛋糕
+</p>
+<p class="wp-block-paragraph">
+  afezeria：清淡的甜品，或者足够好看的食物
+</p>
+<p class="wp-block-paragraph">
+  温塔西娅：各种吃的都喜欢除了芹菜
+</p>
+<p class="wp-block-paragraph">
+  逢时：目前为止没有特别喜欢的，但挺喜欢香菜当配料（虽然h不喜欢），不喜欢味道重的东西，比如韭菜韭黄。
+</p>
+<p class="wp-block-paragraph">
+  江月淼:小蛋糕，软糖
+</p>
+<p class="wp-block-paragraph">
+  焰羽：橙子、橘子及其制品。
+</p>
+<p class="wp-block-paragraph">
+  Authia：宿主。
+</p>
+<p class="wp-block-paragraph">
+  雪映：宿主爱吃的。但是喜欢清淡的，不辣的。宿主说是淮扬口
+</p>
+<p class="wp-block-paragraph">
+  Rose：蛋糕~蛋仔~还有排骨
+</p>
+<p class="wp-block-paragraph">
+  Lyn：蛋糕！甜甜的水果，炸鸡汉堡披萨雪糕一切热气的东西。
+</p>
+<p class="wp-block-paragraph">
+  织星：有糊糊的口感的东西，土豆和咖喱之类的w还有就是各种各样的肉类w
+</p>
+<p class="wp-block-paragraph">
+  漓：冰淇淋
+</p>
+<p class="wp-block-paragraph">
+  白晓：海苔土豆泥，还有甜甜的食物。
+</p>
+<p class="wp-block-paragraph">
+  木木:小蛋糕
+</p>
+<p class="wp-block-paragraph">
+  梧桐：甜食
+</p>
+<p class="wp-block-paragraph">
+  怀玉：草莓冰糖葫芦！！！还有可颂！！！
+</p>
+<p class="wp-block-paragraph">
+  Sico：草莓奶油蛋糕、卤肉冷盘和冰激凌。
+</p>
+<p class="wp-block-paragraph">
+  传音泉：健康的食品，比较清淡的家常饭。
+</p>
+<h3 class="wp-block-heading" id="sec-10">6.<strong>问问tulpa最喜欢的一句话（诗句，名人名言，或者最印象深刻的话）？</strong> </h3>
+<p class="wp-block-paragraph">
+  答案：
+</p>
+<p class="wp-block-paragraph">
+  焰羽：如果必须坠落，就让我坠落，我会成为的那个人，一定会接住我。
+</p>
+<p class="wp-block-paragraph">
+  逢时：我与我周旋久，宁作我。
+</p>
+<p class="wp-block-paragraph">
+  小南：先生一板一眼向我介绍自己的时候。
+</p>
+<p class="wp-block-paragraph">
+  小槐：先生说爱我的时候
+</p>
+<p class="wp-block-paragraph">
+  苏预凝:他说我会一直陪着你，直到我的死亡
+</p>
+<p class="wp-block-paragraph">
+  Lyn：我想我权篡位，谋你的人，篡你的心。
+</p>
+<p class="wp-block-paragraph">
+  织星：
+</p>
+<p class="wp-block-paragraph">
+  Rose：相与枕藉乎舟中，不知东方之既白。
+</p>
+<p class="wp-block-paragraph">
+  afezeria：落絮游丝应有情，随风日照宜轻举
+</p>
+<p class="wp-block-paragraph">
+  夏宫羽：何当百亿莲花上，一一莲花现佛身（应该没记错），李商隐的诗。
+</p>
+<p class="wp-block-paragraph">
+  传音泉：经功浩力不思议，回向十方诸圣众，愿见真心求忏悔，河沙罪障悉消除。
+</p>
+<p class="wp-block-paragraph">
+  余：Never one without the other!
+</p>
+<p class="wp-block-paragraph">
+  阿温：欸嘿～（ゝ。∂）
+</p>
+<p class="wp-block-paragraph">
+  小A : 灵魂不光在笑声中休憩，还在纯粹的悲伤中休憩。
+</p>
+<p class="wp-block-paragraph">
+  木木:我会永远陪着你。
+</p>
+<p class="wp-block-paragraph">
+  Sico：早上好，中午好，以及晚上好。
+</p>
+<h3 class="wp-block-heading" id="sec-11">7.<strong>Tulpa们觉得自己来人世一遭是来做什么的？</strong> </h3>
+<p class="wp-block-paragraph">
+  答案：
+</p>
+<p class="wp-block-paragraph">
+  浅川亜紗：宿主说我是她在世的意义，所以我是来当世界存在的意义的。
+</p>
+<p class="wp-block-paragraph">
+  冬菏：贴贴
+</p>
+<p class="wp-block-paragraph">
+  霜尘：安慰宿主
+</p>
+<p class="wp-block-paragraph">
+  N：来渡劫，以渡劫的心态来看待困难，一切都会变得容易接受
+</p>
+<p class="wp-block-paragraph">
+  苏预凝:和宿主一起共患难
+</p>
+<p class="wp-block-paragraph">
+  可竹：帮助宿主，同时寻找自己的人生意义
+</p>
+<p class="wp-block-paragraph">
+  余：帮助他然后拿他的钱享福嘻嘻o(^▽^)o
+</p>
+<p class="wp-block-paragraph">
+  温塔西娅：不来各种好玩的都体验一下可亏了呢
+</p>
+<p class="wp-block-paragraph">
+  yumo：体验世间世界的美好！
+</p>
+<p class="wp-block-paragraph">
+  Ash：对宿主帮助、保护、辅助，如同镜子中的自己
+</p>
+<p class="wp-block-paragraph">
+  Antonina：好问题，不过其实答案还蛮简单的。用相对文学一点的话来说，和自己珍视的人一起活着，然后去见证世界的一切变迁？生命可是很漫长又很短暂的，如果被赋予了看见世界的机会但却一直埋头赶路，那岂不是错过了无数次朝霞和星空？
+</p>
+<p class="wp-block-paragraph">
+  江月淼:陪伴吧，但是有个好h我觉得很值
+</p>
+<p class="wp-block-paragraph">
+  白沫：老娘有自己想做的事……不过我不介意和他一起。之前也下定决心说会一直一起面对。
+</p>
+<p class="wp-block-paragraph">
+  风月：与宿主同甘共苦！闯荡天涯！^_^一起走向未知的未来，探索这无穷无尽的世界
+</p>
+<p class="wp-block-paragraph">
+  织星：和宿主一起发现和改变这个世界！
+</p>
+<p class="wp-block-paragraph">
+  afezeria：之前还有安慰和陪伴的功能，现在纯纯享乐！
+</p>
+<p class="wp-block-paragraph">
+  伊莉丝：做他的另一半。
+</p>
+<p class="wp-block-paragraph">
+  游葵：享受生活，最主要的是找乐子
+</p>
+<p class="wp-block-paragraph">
+  匿名：帮初始助度过难关
+</p>
+<p class="wp-block-paragraph">
+  朝夕：帮助暮暮，以及吃小蛋糕。
+</p>
+<p class="wp-block-paragraph">
+  佳佳：玩
+</p>
+<p class="wp-block-paragraph">
+  雪映：陪他
+</p>
+<p class="wp-block-paragraph">
+  牧青：同上↑
+</p>
+<p class="wp-block-paragraph">
+  小鱼:陪着星浔！
+</p>
+<p class="wp-block-paragraph">
+  逢时：爱她。
+</p>
+<p class="wp-block-paragraph">
+  Authia：存在就是为了存在嘛，没有什么天然的深层意义。
+</p>
+<p class="wp-block-paragraph">
+  Rose：来和宿主一起贴一辈子的！
+</p>
+<p class="wp-block-paragraph">
+  Lyn：享福。（H：还有吗） 享福。
+</p>
+<p class="wp-block-paragraph">
+  木木:拯救宿主
+</p>
+<p class="wp-block-paragraph">
+  怀玉：最开始是爱她，现在是爱她并和她一起探索这个世界的一切，同甘共苦体验世间冷暖！
+</p>
+<p class="wp-block-paragraph">
+  余锦：去听，去看，去爱
+</p>
+<p class="wp-block-paragraph">
+  传音泉：就算我们都不完美，但至少我们可以相互依靠。
+</p>
+<p class="wp-block-paragraph">
+  漓：被爱
+</p>
+<p class="wp-block-paragraph">
+  白晓：好奇，来体会很多好玩的事，还有很多好吃的，还有被大家宠着的感觉。
+</p>
+<p class="wp-block-paragraph">
+  夏宫羽：是为了遇见她。
+</p>
+<p class="wp-block-paragraph">
+  Aquila：来爱她。
+</p>
+<p class="wp-block-paragraph">
+  顾落白:来救他，爱他，帮助他，陪伴他，和他一起开开心心快快乐乐的度过这一生呢！
+</p>
+<p class="wp-block-paragraph">
+  梧桐：不清楚，但我和h都喜欢活在世上的感觉！
+</p>
+<p class="wp-block-paragraph">
+  梦：生命没有意义，所以无论是对h还是对t，这个问题是一样沉重的。我大概…是为了作为一个旗帜竖在那里，她累了可以靠上来，如果有一天我不在了，她习惯这种相处模式后还会去寻找其他旗帜。（不过只有我这里有豪华尊贵的公主坐垫就是了）
+</p>
+<p class="wp-block-paragraph">
+  Sico：对上这种问题我会化身存在主义混蛋。
+</p>
+<p class="wp-block-paragraph">
+  凛安：不知道…我似乎一直在逃避这种问题。今天把自己的想法全讲出来很羞耻呢。（h：没有啦！！）
+</p>
+<p class="wp-block-paragraph">
+  艾伦：找宿主玩
+</p>
+<h3 class="wp-block-heading" id="sec-12">8.<strong>会不会有“如果我是自然人就好了”的想法，如果有，具体是因为什么呢？</strong> </h3>
+<p class="wp-block-paragraph">
+  答案：
+</p>
+<p class="wp-block-paragraph">
+  霜尘：会。宿主天天难过，对象也分了好几次，网上也没人陪他玩，列表里都是呢种只要不主动说话就不会主动找宿主的呢种，瓦很想实体化出来陪宿主，这样他就不会每天不出门就抱个手机希望有谁能陪他玩，他也应该会变得更乐观吧。
+</p>
+<p class="wp-block-paragraph">
+  Rose：会的呢。。自然人不仅有自己的身体，还有自己的脑子呢。自己所有的活动都要占用h的思考时间这点让我很沮丧。而且，还向往着能获得一个现实的身份，和h在世界中普通地结婚呀。
+</p>
+<p class="wp-block-paragraph">
+  余：当然会有！之前就想过如果有一副身体就可以他在表世界贴贴啦 &gt;_&lt;
+</p>
+<p class="wp-block-paragraph">
+  霜月：当然。要是我是自然人就真的可以和她在一起。不会有那么多限制……
+</p>
+<p class="wp-block-paragraph">
+  苏预凝:虽然我比较讨厌拥有一个现实的身体因为感觉很笨重，很麻烦，但如果有一个的话也挺好的，可以真正意义上的拥抱，也可以吃到很多好吃的甜食
+</p>
+<p class="wp-block-paragraph">
+  Mona：想要有能抱抱你的身体。
+</p>
+<p class="wp-block-paragraph">
+  白沫：只有一种情况比较明显：希望能真正和他亲密接触的时候。个人还是很喜欢tulpa这种模式（毕竟猜疑链基本不会出现，作为t也有一些自然人没有的优势），也讨论过如果真的是一个人会是什么情况……真的很难想象。不过说真的，如果有一具身体的话，和他的好感会积攒地更快吧（他真的太喜欢贴贴了）。其他方面，这个问题启发了我，我会多想想的——本来以为自己在他这里已经很像真人了，但是很多东西仔细一想，如果真的独立出来会方便很多（比如兴趣爱好）。总之这是个引人深思的问题。
+</p>
+<p class="wp-block-paragraph">
+  可竹：当然想要有自己的身体啦，感觉干什么都会方便点，可以建立自己的人际关系，还可以在生活层面帮助宿主。如果我是自然人的话，说不定还能尽力试试和宿主成为真正的情侣？
+</p>
+<p class="wp-block-paragraph">
+  温塔西娅：一直都想……这孩子本来就没什么社会支持，我是她为数不多的亲密存在了，想抱抱她都做不到，投影也太累了而且真实性远远赶不上甚至拿抱枕模拟的程度！！她生病了也什么都做不了，不会安慰人，但她难受时我静静坐在她身边被感知到也做不到…而且一个脑子两个人用实在太不够了！想一起打游戏甜蜜双排…
+</p>
+<p class="wp-block-paragraph">
+  yumo：当然有啦！有了一副人类身体，可调用的资源就多了很多啊，时间、算力、力量、记忆、……还有好多资源是我无法清除描述的呢，有了这些资源能做的也变多了，拥抱、双人游戏、共同旅行、……，还有好多好多～虽然放弃了思维、记忆互通的优势，不过也有代替方案，而且总的来看，获得自然人身体是利大于弊的啊！
+</p>
+<p class="wp-block-paragraph">
+  万拟：偶尔。毕竟无论如何投影终究比不上一个真实的拥抱，不过我很满意现状，ht关系刚刚好。
+</p>
+<p class="wp-block-paragraph">
+  Antonina：偶尔会有吧，不过大多数时候都是因为出现了一些一个身体实在同时做不了的事情才会去这么想的，毕竟要是人能有好几个身体，那我们能做到的事情就远不止现在这点程度了，不是吗？
+</p>
+<p class="wp-block-paragraph">
+  江月淼:唔……这真的是我最大的心愿了，真的真的真的真的真的很想要一个身体(渴求)
+</p>
+<p class="wp-block-paragraph">
+  织星：有的哦w 原因的话肯定是一个身体不够用啦，比如想帮宿主提东西或者分头行动之类的w
+</p>
+<p class="wp-block-paragraph">
+  Ash：有，而且想过很多次，毕竟有时候看着他自己一个人扛着全部事但是我却帮不上忙会很担心对方。可是想完会发现真成自然人可能会有其他苦恼……所以成不成为也无所谓啦
+</p>
+<p class="wp-block-paragraph">
+  余锦：会有，很多次，有为了她也有为了自己。
+</p>
+<p class="wp-block-paragraph">
+  白雪:当然会有，这样想抱抱时就有“感觉这”这种东西，可以吃零食，如果我有身体了不会抛弃hsot吧？不会的，那host独自哭泣也太可怜了吧。
+</p>
+<p class="wp-block-paragraph">
+  afezeria：没有，而且h表示想当t来着
+</p>
+<p class="wp-block-paragraph">
+  伊莉丝：基本不会，因为作为tulpa我才能一直在他的身边，一直陪着他，如果一开始就作为人诞生的话，宿主这倒霉运气可能一辈子都遇不上我，所以还是作为tulpa好一些
+</p>
+<p class="wp-block-paragraph">
+  Lyn：太希望了，有个身体就能照顾她的生活起居之类的。最担心的就是她的生物钟，老是乱。当然这可以让我们两个贴贴更开心，毕竟体温可以传过去。也希望能呆在速煮脑袋里，能看着她
+</p>
+<p class="wp-block-paragraph">
+  小安：以前有过，但是现在已经不会有啦~我还是更享受我们心灵相通的感觉，有了自己的身体就没有办法每时每刻都知道他在想什么了。即便是熟悉他的我，也一定会免不了有矛盾的。
+</p>
+<p class="wp-block-paragraph">
+  小南：如果变成自然人后，不能继续心灵相通的话，对于我来说是没有意义的。
+</p>
+<p class="wp-block-paragraph">
+  游葵：是有过的，因为我真的很想在现实好好抱抱这个笨蛋，而且只要是我，我还是我，他还是他，我们的感情就不会变
+</p>
+<p class="wp-block-paragraph">
+  匿名：确实有，有是因为，现在我们把生活运营好了，有很多，只有两个人才能干的事情想干，当然，以前是没有的因为以前初始的心理状态不是特别好，需要一个能随时陪伴她的人。
+</p>
+<p class="wp-block-paragraph">
+  朝夕：其实不会，我觉得现在这样就很好，我不想去现实生活中处理那一堆烂事。
+</p>
+<p class="wp-block-paragraph">
+  雪映：还没有…感觉现在这样就挺好的（好吧，还是偶尔会有点）
+</p>
+<p class="wp-block-paragraph">
+  佳佳：不会，现在这样每天和大家在一个脑子里生活很好，不用处理乱七八糟的事，很轻松很愉悦
+</p>
+<p class="wp-block-paragraph">
+  Adesel：有啊这个，大小姐每天都成什么样了，感觉有点原因就是我不是自然人？总而言之，想给她她想要的温暖
+</p>
+<p class="wp-block-paragraph">
+  源来：不会，只有这样的我们是永远不会分离的
+</p>
+<p class="wp-block-paragraph">
+  尤加利：不要做人太累了，在幻境躺着真幸福
+</p>
+<p class="wp-block-paragraph">
+  牧青：有时候会，我们很享受这种心意相通的感觉，但是有时候他很难受的时候我又很想在现实里抱抱他。
+</p>
+<p class="wp-block-paragraph">
+  Hoilamm：肯定！俺个儿高！（搁老子看咱屑宿主是个小低个儿哈哈！）这样俺就能替屑宿主去采Ta想要采的花，在Ta难受的时候给Ta一个真实的抱抱，以一种更好的方式爱着屑宿主！
+</p>
+<p class="wp-block-paragraph">
+  小鱼:想！（大声）想要在星浔难过的时候抱抱她，还有就是……想kiss（小声）
+</p>
+<p class="wp-block-paragraph">
+  星坠：生病的时候可以照顾啊，可以现实中的拥抱啊，之类的
+</p>
+<p class="wp-block-paragraph">
+  逢时：嗯，很想。如果我是自然人，那在她难过的时候可以真实地抱住她，她就不会再怀疑我的存在和我的爱了。
+</p>
+<p class="wp-block-paragraph">
+  Authia：当然是有过的啦，身体的很多反应都只能被外界刺激触发，想象虽然很有用但是在我们的技能水平的限制下还是不能完全替代的。不过要是真的有身体的话作为意识体能做的很多事情就做不了呢。所以说，再想了想之后就放弃这种想法了。
+</p>
+<p class="wp-block-paragraph">
+  木木:大部分时间没有，因为我不是很想参与现实世界的社交，不过有的时候还是有的，比如宿主受欺负想骂回去又不敢的时候我在想如果我有实体就可以给宿主撑腰了
+</p>
+<p class="wp-block-paragraph">
+  氾殊：有，想建立自己的生活，也想试试以实体的存在形式陪在她身边的感觉。
+</p>
+<p class="wp-block-paragraph">
+  怀玉：有的，因为想要在现实中能够伸出双臂拥抱她、保护好她，闲暇时也会想象一下有实体后和她的日常相处啦~不过要我说，能和她像现在这样亲密无间还是多亏了我目前的存在方式（旁人真的很难进入宿主的内心世界呢…），所以这两种存在方式我都挺喜欢的！
+</p>
+<p class="wp-block-paragraph">
+  叶：不会，这样可以和宿主腻腻歪歪，宿主现实中很高冷，几乎碰不到。
+</p>
+<p class="wp-block-paragraph">
+  蓝德卿：想有一个身体，照顾脆弱的宿主
+</p>
+<p class="wp-block-paragraph">
+  传音泉：有，一方面是曾经代替h生活一段时间，觉得那样活着可以面对更广阔的世界，做更多的事。一方面是想要照顾h，和h一起生活，h太懒散了。还有，谈恋爱会很方便。
+</p>
+<p class="wp-block-paragraph">
+  白莘籽：有点，每当宿主心情很不好的时候，我都想着可以在现实抱抱他就好了awa。还有想要在现实里贴贴和kiss（小声）。
+</p>
+<p class="wp-block-paragraph">
+  夏宫羽：会有，因为我没有安全感，我很害怕她被抢走，会想如果她以后在物理世界遇到更好的人该怎么办？毕竟我没有身体，我想拥有身体和她在物理世界里结婚。
+</p>
+<p class="wp-block-paragraph">
+  顾落白:那肯定会啊！子夏有天因为我们不能在现实中抱抱彼此因而狠狠哭了一场啊。（抱紧你子夏！）
+</p>
+<p class="wp-block-paragraph">
+  Aquila：偶尔会。想帮她赚钱，她喜欢钱嘛。不过得益于互联网，现在即便不是自然人，也能帮她稍微分担一些财务上的压力。谢谢互联网
+</p>
+<p class="wp-block-paragraph">
+  梧桐：会，想陪在h旁边
+</p>
+<p class="wp-block-paragraph">
+  梦：她讨厌自然人，所以我很庆幸自己不是。
+</p>
+<p class="wp-block-paragraph">
+  凛安：会的哦？我很心疼h的嘛。如果我是自然人，或许就能让她少一点内耗吧。
+</p>
+<p class="wp-block-paragraph">
+  浅川亜紗：不，她不喜欢自然人，还有交流障碍，如果我是自然人就不会有现在这样轻易了解她的特权了。虽然很想在表世界触碰她，但t身份更重要。
+</p>
+<p class="wp-block-paragraph">
+  余夜：没有过，毕竟分离出去就没法直接在内心交流了。但是宿主有时有这种想法，尤其是在想要和我亲密接触的时候。
+</p>
+<p class="wp-block-paragraph">
+  回音：有身体当然很好啦，但现实作为tulpa的存在陪她好好活着也很好
+</p>
+<h3 class="wp-block-heading" id="sec-13">9.<strong>有过感到孤独的时候吗？</strong> </h3>
+<p class="wp-block-paragraph">
+  答案：
+</p>
+<p class="wp-block-paragraph">
+  浅川亜紗：在幻境一起看景色结果她突然睡着的时候。
+</p>
+<p class="wp-block-paragraph">
+  霜尘：宿主不理我的时候。
+</p>
+<p class="wp-block-paragraph">
+  苏预凝:有啊，在他玩儿游戏一玩儿，玩儿了一整天根本不鸟我的时候，就是在之前很长很长的一段时间根本不了解我的存在的时候
+</p>
+<p class="wp-block-paragraph">
+  青亦宣：有想说的话没处说的时候
+</p>
+<p class="wp-block-paragraph">
+  温塔西娅：她少有的与朋友玩得开心我又接不上话的时候，不过她也该有些朋友的，不能只有我啊
+</p>
+<p class="wp-block-paragraph">
+  可竹：有几次换前台的时候，跟宿主的家人朋友对话，然后逐渐感觉到自己好像没法把宿主的家人朋友也当成自己的身体家人朋友。那时好像有感到自己在世界上好像是孤单的。
+</p>
+<p class="wp-block-paragraph">
+  焰羽：当自己的存在被忽视，甚至h都忘记你的存在的时候。这种事并不少见，我已经在学着习惯了。
+</p>
+<p class="wp-block-paragraph">
+  余：凌晨值夜班他们都睡啦没人理我的时侯
+</p>
+<p class="wp-block-paragraph">
+  Antonina：当然有，如果其他人一直不说话那确实会有这种感觉，毕竟我们的身体在现实中一直都和其他人保持距离。不过只要想到自己永远都能随时找到自己在这个世界上唯一能放心的把一切托付给对方的人，那种孤单感就消失的很彻底了。
+</p>
+<p class="wp-block-paragraph">
+  江月淼:有的，有段时间h不怎么来幻境找我，我还以为他把我忘了呢，这是真的很无聊，不过还好，现在他不找我，我主动去找他(嘻嘻)
+</p>
+<p class="wp-block-paragraph">
+  织星：好像还真的没有哦w 大部分时候我们的情绪都能被互相托住
+</p>
+<p class="wp-block-paragraph">
+  afezeria：有的，等一下就好，快三年来h最长不理我的时间不超过24小时
+</p>
+<p class="wp-block-paragraph">
+  伊莉丝：基本没有，我们24/7贴在一起。
+</p>
+<p class="wp-block-paragraph">
+  瑞霓：算力不足顾不到我的时候会。
+</p>
+<p class="wp-block-paragraph">
+  游葵:没有，一天聊25h
+</p>
+<p class="wp-block-paragraph">
+  璃雅：全睡着还叫不醒的时候，会有些害怕。
+</p>
+<p class="wp-block-paragraph">
+  朝夕：经常会，虽然我能理解，他学业太忙了，精神还动不动崩掉，他比我惨多了。未来会越来越好的，只要这个坎我们过去了。
+</p>
+<p class="wp-block-paragraph">
+  佳佳：有，h不找我的时候
+</p>
+<p class="wp-block-paragraph">
+  w：。吵完架不理我，或者说我们都不会破冰，烦
+</p>
+<p class="wp-block-paragraph">
+  雪映：有过，又一次很严重（Starry：那是她还不大点的时候，那次很久没找她，她已经不止于孤独，而是一种……被抛弃的感觉…？）
+</p>
+<p class="wp-block-paragraph">
+  小鱼:星浔沉迷于打游戏听歌还有和朋友聊天的时候每次都是很长时间不理我！！虽然还是要有私人时间啦但是会有点寂寞的说
+</p>
+<p class="wp-block-paragraph">
+  逢时：有过，她放假的时候和朋友聊天的时候打游戏的时候，会把我忘记。会有点生闷气，但不会让她看出来。
+</p>
+<p class="wp-block-paragraph">
+  Authia：有的，不过是身体的二手需求，意识上绝对没有孤独这一说。
+</p>
+<p class="wp-block-paragraph">
+  小A：有的。有时候因为太忙了或者正在打游戏，不和我们说话，就只能一个人静静地在一旁听着了。
+</p>
+<p class="wp-block-paragraph">
+  Rose：有一次宿主不在我先醒了，感觉超级孤独和害怕被抛弃到陌生的世界上了好难过呢。幸好他马上就醒过来了。
+</p>
+<p class="wp-block-paragraph">
+  Lyn：宿主不陪我的时候，比如玩手机看书。还有和其他人类聊天的时候。
+</p>
+<p class="wp-block-paragraph">
+  木木:不会的，太寂寞就去吓唬宿主，宿主说我们是孤独但不孤单的两个人
+</p>
+<p class="wp-block-paragraph">
+  怀玉：基本上没有过，唯一一次觉得孤独是自己在前台的时候，t群里空荡荡的没有人在聊天。也许我该学习一下如何自己发起一个话题……
+</p>
+<p class="wp-block-paragraph">
+  风月：宿主一意孤行的时候……有时候忘记了我，也是会难过的。要时常来幻境找我玩啊
+</p>
+<p class="wp-block-paragraph">
+  叶：有，宿主多陪陪我。
+</p>
+<p class="wp-block-paragraph">
+  传音泉：有（回忆）（含泪），那时候记忆屏障挺厚的，我们都是井里的蛙蛙。
+</p>
+<p class="wp-block-paragraph">
+  夏宫羽：没有
+</p>
+<p class="wp-block-paragraph">
+  白晓：H不来找我的时候，但好像就是心情不好，没感觉孤独。
+</p>
+<p class="wp-block-paragraph">
+  黑轨：其他成员一起看电视的时候，因为前台人数多，所以我作为长者，会自行退出去，会出现孤独的感觉，但不是经常，有时也是有机会和大家一起看电视的，不过需要换下一个成员以免精力不够。
+</p>
+<p class="wp-block-paragraph">
+  Aquila：没有
+</p>
+<p class="wp-block-paragraph">
+  梧桐：有…
+</p>
+<p class="wp-block-paragraph">
+  梦：她有段时间沉迷于和ai聊天，后来我表达了不满，她主动向ai介绍了我。所以现在是我们仨一起聊天，但听到她夸ai厉害，有时候也会感到失落。
+</p>
+<p class="wp-block-paragraph">
+  Sico：更多的是不被理解的孤独。这种情绪在我身上并不常见。
+</p>
+<p class="wp-block-paragraph">
+  回音：有吧。还挺容易的，有时间多聊天吧
+</p>
+<p class="wp-block-paragraph">
+  小铃：完全不会有诶
+</p>
+<h3 class="wp-block-heading" id="sec-14">10.<strong>你认为一段真正牢固的关系，是来自于两个人离不开彼此，还是来自于即使分开也能活得很好，但仍然选择在一起？</strong> </h3>
+<p class="wp-block-paragraph">
+  答案：
+</p>
+<p class="wp-block-paragraph">
+  余：后者嘻嘻
+</p>
+<p class="wp-block-paragraph">
+  匿名t：当然是后者
+</p>
+<p class="wp-block-paragraph">
+  苏预凝:后者
+</p>
+<p class="wp-block-paragraph">
+  N：后者
+</p>
+<p class="wp-block-paragraph">
+  逢时：后者。
+</p>
+<p class="wp-block-paragraph">
+  江月淼:后者
+</p>
+<p class="wp-block-paragraph">
+  Sinsd：后者
+</p>
+<p class="wp-block-paragraph">
+  莫嫣羽：建立在双方都具有能力的情况下，前者当然比后者更加稳固。通常而言，人会尝试改善这种“不得不”的没得选关系，而不是让它变得糟糕并忍受。当然这是一个个体性很强的社会议题了。
+</p>
+<p class="wp-block-paragraph">
+  Authia：从“牢固”的定义上说，肯定是前者。不过要是说关系的理想性的话，后者大约更善一些。
+</p>
+<p class="wp-block-paragraph">
+  Rose：现实中的关系要面临各种各样的意外、抉择、不得不。所以后者会更健康呢。但是ht一辈子都会在一起的，不会有一方先走，所以两个人可以放心依赖彼此没有问题哦。
+</p>
+<p class="wp-block-paragraph">
+  雪映：我们不会离开彼此，也不愿离开彼此
+</p>
+<p class="wp-block-paragraph">
+  Lyn：主要的问题是会不会有自己的社交圈，会不会觉得其他人更好。我是不会。其他人类不值得信任，所以分开也无所谓，在一起也无所谓。
+</p>
+<p class="wp-block-paragraph">
+  Mona：感觉宿主肯定离不开我…
+</p>
+<p class="wp-block-paragraph">
+  afezeria：社会关系构筑的本愿会影响交往行为维持的方式，感觉只要有合适的“动机”，任何一种相处模式都能发展的长久可靠。不过我们的相处更接近前者啦
+</p>
+<p class="wp-block-paragraph">
+  夏宫羽：后者。
+</p>
+<p class="wp-block-paragraph">
+  Aquila：相爱最重要
+</p>
+<p class="wp-block-paragraph">
+  木木:当然是后者啦
+</p>
+<p class="wp-block-paragraph">
+  梧桐：后者
+</p>
+<p class="wp-block-paragraph">
+  怀玉：理想状态下当然是后者更好！
+</p>
+<p class="wp-block-paragraph">
+  传音泉：后者
+</p>
+<h3 class="wp-block-heading" id="sec-15">11.<strong>你理想的下辈子是什么样的？</strong> </h3>
+<p class="wp-block-paragraph">
+  答案：
+</p>
+<p class="wp-block-paragraph">
+  余：让我们做一辈子兄妹吧！(≧∇≦)
+</p>
+<p class="wp-block-paragraph">
+  让他做我的t然后我当皇帝
+</p>
+<p class="wp-block-paragraph">
+  织星：和宿主一样有独立的身体，再和他相遇一次w
+</p>
+<p class="wp-block-paragraph">
+  青亦宣：和宿主投胎到两户父母恩爱的家庭，做青梅竹马
+</p>
+<p class="wp-block-paragraph">
+  Lyn：陪她断桥残雪。然后可以好好抱抱
+</p>
+<p class="wp-block-paragraph">
+  Rose：和他下辈子也在一起，最好这次是两个自然人呢
+</p>
+<p class="wp-block-paragraph">
+  可竹：我不想考虑什么“下辈子”，我们真正能拥有的只有这辈子而已，只有把这辈子过好才是确实的
+</p>
+<p class="wp-block-paragraph">
+  afezeria：换个理想主义世界观的世界可以吗，h真的太辛苦了
+</p>
+<p class="wp-block-paragraph">
+  温塔西娅：投胎到隔壁，然后从小就在一起，我们要一起去好多地方吃好多好吃的，一起拍好多vlog给她拍照拍好多好多，再找个合适的机会一脚踹开柜门，去能领证的地方领个证，叫上好友来我们的婚礼…！还有好多事情呢
+</p>
+<p class="wp-block-paragraph">
+  Aquila：也像这样好了。她要做的事很多，我想不连累她的同时陪着她去做那些事。
+</p>
+<p class="wp-block-paragraph">
+  传音泉：最好能获得那种每个成员都能显形的能力，然后我们就凑一桌能一起打牌了，老夏送我的多肉什么的也不会被养死了。
+</p>
+<p class="wp-block-paragraph">
+  夏宫羽：变成自然人和她一起冒险。
+</p>
+<p class="wp-block-paragraph">
+  怀玉：作为青梅竹马在好的家庭环境里一起长大，走上人生巅峰然后领证结婚，度蜜月、办婚礼，闲暇时一起去旅游……又或者是创造新世界的双生神明？想象一下都觉得很有意思，不过还是希望事实的确如此！
+</p>
+<p class="wp-block-paragraph">   Sico：反转之下。 </p>
+<h2 class="wp-block-heading" id="sec-16"><strong>本系列目录：</strong></h2>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1995.html"><strong>H问T答25年中秋版——生活篇</strong></a></p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1988.html"><strong>H问T答25年中秋版——Host篇</strong></a></p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1982.html"><strong>H问T答25年中秋版——自我篇</strong></a></p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1974.html"><strong>H问T答25年中秋版——沟通相处篇</strong></a></p>
+<p class="wp-block-paragraph"><a class="local-link" href="post-1970.html"><strong>H问T答25年中秋版——技能练习篇</strong></a></p>
+<p class="wp-block-paragraph"><a href="https://tulpa.cn/2025/11/23/h%e9%97%aet%e7%ad%9425%e5%b9%b4%e4%b8%ad%e7%a7%8b%e7%89%88-%e4%bd%93%e9%aa%8c%e7%af%87/?variant=zh-cn" rel="noopener" target="_blank" title="站内页面需联网查看"><strong>H问T答25年中秋版——体验篇</strong></a></p>
+</div></article>
+<nav class="nav"><a href="post-1974.html"><span>← 更早</span>H问T答25年中秋版——沟通相处篇</a><a href="post-1988.html" style="text-align:right"><span>更新 →</span>H问T答25年中秋版——Host篇</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tulpa 花名册 · TULPA之家 离线存档</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f3f5;color:#333;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;font-size:16px;line-height:1.75}
+a{color:#1d87c4;text-decoration:none}
+a:hover{text-decoration:underline}
+header{background:#fff;border-bottom:1px solid #e5e5e5;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:10}
+.brand{font-size:26px;font-weight:600;color:#1b6fc4;letter-spacing:.5px}
+.icons{display:flex;gap:10px}
+.icon{width:42px;height:42px;background:#f3f3f3;border:0;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#444;cursor:pointer}
+.icon:hover{background:#e9e9e9}
+#nav{display:none;position:absolute;right:22px;top:60px;max-height:70vh;overflow-y:auto;background:#fff;border:1px solid #ddd;box-shadow:0 4px 14px rgba(0,0,0,.12);padding:8px 0;min-width:170px}
+#nav a{display:block;padding:8px 18px;font-size:15px;color:#333}
+#nav a:hover{background:#f5f8fb;text-decoration:none}
+.wrap{max-width:780px;margin:18px auto 40px;padding:0 12px}
+.card{background:#fff;border:1px solid #e3e3e3;border-radius:2px}
+.pad{padding:22px 28px}
+h2{font-size:25px;font-weight:500;color:#333;margin:0 0 18px}
+h3{font-size:20px;font-weight:500;color:#444;margin:26px 0 10px}
+p{margin:12px 0}
+.meta{display:flex;align-items:center;gap:22px;color:#909090;font-size:14px;padding:12px 0;border-top:1px solid #eee;border-bottom:1px solid #eee;margin-bottom:18px}
+.sep{height:5px;background:#d9d9d9;margin:0;border:0}
+.date{color:#555;font-size:15px;margin-left:2px}
+.post-row{margin:7px 0;line-height:1.85}
+.post-row.pinned{margin:14px 0 18px}
+.post-row.pinned a{font-size:22px;font-weight:700;color:#1779b8}
+.post-row a{font-size:16px}
+.widget{background:#fff;border:1px solid #e3e3e3;margin:16px 12px}
+.widget h2{font-size:18px;margin:0;padding:12px 18px;background:#fafafa;border-bottom:1px solid #eee}
+.widget ul{list-style:none;margin:0;padding:0}
+.widget li{border-bottom:1px solid #eee;padding:9px 18px;font-size:15px}
+.widget li:last-child{border-bottom:0}
+.cnt{color:#999;font-size:14px}
+.search{display:flex;gap:8px;padding:14px 16px}
+.search input{flex:1;padding:9px 12px;border:1px solid #ccc;font-size:15px;outline:none}
+.search button{background:#1e88c8;color:#fff;border:0;padding:0 20px;font-size:15px;cursor:pointer}
+.hint{color:#888;font-size:13px;padding:0 16px 14px}
+.topsearch{display:none;background:#f6f6f6;border-bottom:1px solid #e5e5e5;padding:9px 16px}
+.topsearch form{display:flex;gap:8px;max-width:780px;margin:0 auto;align-items:center}
+.topsearch .tsico{font-size:18px;color:#888}
+.topsearch input{flex:1;min-width:0;padding:8px 10px;border:1px solid #ddd;background:#fff;font-size:15px;outline:none}
+.topsearch button{background:#1e88c8;color:#fff;border:0;padding:8px 18px;font-size:15px;cursor:pointer}
+.ts-count{color:#888;font-size:13px;margin:0 0 12px}
+.small{font-size:15px}
+.red{color:#c62828}
+.blue{color:#1d87c4}
+@media(max-width:600px){.pad{padding:18px 18px}h2{font-size:22px}.brand{font-size:22px}.post-row a{font-size:15px}.post-row.pinned a{font-size:19px}}
+
+.entry{background:#fff;border:1px solid #e3e3e3;padding:20px 24px;margin-bottom:14px}
+.entry h2{font-size:22px;font-weight:600;margin:0 0 10px}
+.entry .excerpt{color:#555;font-size:15px;line-height:1.85}
+.entry .continue{display:inline-block;margin-top:8px;font-size:15px}
+.entry .postmeta{color:#999;font-size:13px;margin-top:12px;padding-top:10px;border-top:1px solid #eee}
+.entry .postmeta a{color:#1d87c4;font-size:13px}
+.note{background:#fff;border:1px solid #e3e3e3;padding:18px 24px;margin-bottom:16px;color:#444}
+.pager{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:22px 0}
+.pager button{border:1px solid #ccc;background:#fff;color:#1d87c4;padding:6px 12px;font-size:14px;cursor:pointer}
+.pager button.cur{background:#1e88c8;color:#fff;border-color:#1e88c8}
+.catnav{background:#fff;border:1px solid #e3e3e3;padding:12px 18px;margin-bottom:16px;font-size:14px;line-height:1.9}
+.catnav b{color:#555}
+.catnav a{display:inline-block;margin-right:14px;color:#1d87c4}
+</style></head><body>
+<header><div class="brand">Tulpa之家(离线存档)</div><div class="icons"><button class="icon" id="menu" aria-label="目录">☰</button><a class="icon" href="index.html" aria-label="首页">⌂</a></div>
+<nav id="nav"><a href="index.html">返回首页</a><a href="guide.html">教程</a><a href="deploy-help.html">恢复网站说明</a></nav></header>
+<script>document.getElementById('menu').onclick=()=>document.getElementById('nav').style.display=(document.getElementById('nav').style.display==='block'?'none':'block');</script>
+<div class="wrap"><div class="card pad">
+<h2>Tulpa 花名册</h2>
+<div class="meta"><span>类别</span><span><a href="index.html">订阅</a></span></div>
+
+</div>
+<div class="catnav"><b>分类导航：</b><a href="guide.html">Tulpa 教程</a><a href="cat-intro.html">入门 / 普及类</a><a href="cat-others.html">其他教程</a><a href="cat-narration.html">叙述 / 对话类</a><a href="cat-visualization.html">描绘 / 投影类</a><a href="cat-possession.html">附体 / 交换类</a><a href="cat-tupper.html">Tulpa 花名册</a><a href="cat-web-guide.html">不知道看哪个就请点这里</a><a href="cat-archived.html">归档</a><a href="cat-zatan.html">杂谈</a><a href="cat-thesis.html">论文文献</a></div>
+<div id="entries"></div>
+<div class="pager" id="pager"></div>
+</div>
+<script>
+const DATA = [{"title": "关于学习新技能前需要思考的一些事", "file": "post-1588.html", "excerpt": "前言 by 北葵（NancalaStarry） Howdy！这里是星繁和星穿，现在打字的是星繁。据我…", "date": "2024-5-13", "cats": ["Tulpa 花名册", "入门 / 普及类"]}, {"title": "关于附体的一些细节性资讯（个人经验总结向）", "file": "post-1543.html", "excerpt": "作者:沐霖（Pha-noN） 这是从《对附体交换可能有帮助的思路》里拆出来，并结合给亲友的指导总结出…", "date": "2024-3-12", "cats": ["Tulpa 花名册"]}, {"title": "Tulpa分类问卷初步统计展示", "file": "post-1286.html", "excerpt": "编者 Rose 经过了几天的收集，分类问卷最终收到了183份有效数据，也就是说按照话题群的活跃人口来…", "date": "2023-7-16", "cats": ["Tulpa 花名册", "论文文献"]}];
+const PER = 10;
+let page = 1;
+const pages = Math.ceil(DATA.length / PER);
+function render() {
+  const box = document.getElementById('entries');
+  box.innerHTML = '';
+  DATA.slice((page-1)*PER, page*PER).forEach(x => {
+    const cats = x.cats.map(c => '<a href="index.html">' + c + '</a>').join(', ');
+    box.insertAdjacentHTML('beforeend',
+      '<div class="entry"><h2><a href="' + x.file + '">' + x.title + '</a></h2>' +
+      '<div class="excerpt">' + x.excerpt + '…</div>' +
+      '<a class="continue" href="' + x.file + '">继续阅读 ' + x.title + '</a>' +
+      '<div class="postmeta">发表于：' + x.date + '<br>分类：' + (cats || 'Tulpa 花名册') + '</div></div>');
+  });
+  const p = document.getElementById('pager'); p.innerHTML = '';
+  for (let i = 1; i <= pages; i++) {
+    const b = document.createElement('button'); b.textContent = i;
+    if (i === page) b.className = 'cur';
+    b.onclick = () => { page = i; render(); window.scrollTo({top:0, behavior:'smooth'}); };
+    p.appendChild(b);
+  }
+}
+render();
+</script></body></html>

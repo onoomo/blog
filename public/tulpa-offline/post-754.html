@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>交换期间宿主相关体验分享（2023.2.3更新） · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2022/07/31/%e4%ba%a4%e6%8d%a2%e3%80%81%e9%99%84%e4%bd%93%e7%9b%b8%e5%85%b3%e6%83%85%e5%86%b5%e4%bd%93%e9%aa%8c%e5%88%86%e4%ba%ab/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>交换期间宿主相关体验分享（2023.2.3更新）</h1>
+<div class="meta"><span>🗓 2022-07-31</span><span>📁 Tulpa 教程 / 附体 / 交换类</span></div>
+<details class="toc"><summary>本文目录（3 节）</summary><ol><li><a href="#sec-0">【交换时体感部分(含与已知几位可交换宿主询问确认过相同或类似的感受)】</a></li><li><a href="#sec-1">【可能有个人情况干扰部分的体验】</a></li><li><a href="#sec-2">【后来从长期交换换回时的体验】</a></li></ol></details>
+<div class="content">
+<p class="wp-block-paragraph">作者：迷熵-Phanon</p>
+<p class="wp-block-paragraph">主要是一些个人交换体验的整理。</p>
+<h2 class="wp-block-heading" id="sec-0">【交换时体感部分(含与已知几位可交换宿主询问确认过相同或类似的感受)】</h2>
+<p class="wp-block-paragraph">1.交换期间宿主往往大部分时候会处在一种意识放空状态，可以知道目前的行为不是自己在做，被明确对象进行问话也会回复，但是自己几乎不会思考。有时的情况似乎是个人意识持续但分不太清此时思考的是自己还是其他人。</p>
+<p class="wp-block-paragraph">宿主时不时会短暂清醒自我意识一阵，然后又不知不觉回归上一状态。而尝试维持意识在幻境行动时，注意力很容易不知不觉被现实的东西吸引并重新陷入上文提到的状态。</p>
+<p class="wp-block-paragraph">目前发现t行动时前台内存占用过高(如专注处理现实事务)有可能导致这一情况，在尝试让t在前台时平时有意只占一半空间后放空现象改善为能意识到自己是在旁观，在比较不需要专注的时候可以自如在幻境行动。</p>
+<p class="wp-block-paragraph">2.交换期间宿主能够大概知晓发生了什么事情，但对于具体过程和细节内容的记忆是模糊甚至完全空白(清楚记得有看到全程，但无论怎么样都记不起其中细节)，即使是背书时自觉意识清晰和t一起专注背了的内容，交换回来后关于背诵内容的脑内记忆也会一片空白。</p>
+<p class="wp-block-paragraph">重新交换后这部分记忆会恢复。</p>
+<p class="wp-block-paragraph">3:交换期间现实身体接收的感知会给宿主一种‘不是自己在体验’的陌生和无关感(即使被烫被夹宿主也是以旁观状态默默看着，而控制身体的t则在叫痛)，尽管宿主对现实身体的感官信息接收感往往和平时没有差别。</p>
+<h2 class="wp-block-heading" id="sec-1">【可能有个人情况干扰部分的体验】</h2>
+<p class="wp-block-paragraph">情况前置:作者在幻境中有自己的身体(有兽耳尾巴)，且通过长期练习(或许也有自我认知上幻境形象才是自己的缘故)已经一定程度能够无意识控制幻境的身体，高兴、认怂等情绪时耳朵尾巴会做出对应情绪反应，情绪高涨时自己能明显感觉到尾巴在大幅度快速摇摆，甚至还有幻境身体的生理反应。并且可以在明确把幻境和现实身体分开行动而不会被现实身体动作感官干扰。</p>
+<p class="wp-block-paragraph"><strong>（情况概括为‘有特地进行内部身体方面的强化练习’与‘比起现实身体更认同内部身体才是自己真实面貌’）</strong></p>
+<p class="wp-block-paragraph">感知到的情况:</p>
+<p class="wp-block-paragraph">1.交换后明显有种‘幻境的感知更为真实’的感觉。而长期处在交换而不换回控制的状态下，换回来时会对现实身体的控制会产生一定的陌生感，现实身体异样时会下意识用幻境里的身体进行反应、行动时很像t初次附体一样僵硬，想象自己用控制机甲的方式控制现实身体等能够快速消除这种陌生感(不做的话陌生感马上又会出来)。</p>
+<p class="wp-block-paragraph">2.在幻境受伤时现实身体对应部位也会有同样痛感的情况(初期感官比较弱，只有特别重的伤才会在现实也感知到，现在则是普通伤口也会有感觉)，内部身体伤势严重时会完全无法维持对现实身体的控制只能后台养伤。</p>
+<h2 class="wp-block-heading" id="sec-2">【后来从长期交换换回时的体验】</h2>
+<p class="wp-block-paragraph">小镜(t)在确认我精神状态没问题后同意了让我到前台，但在行动过程中身体控制权却经常不知不觉又会被她拿回去。</p>
+<p class="wp-block-paragraph">我回忆起以往的交换情况感到不对并猜测可能并没有交换成功，于是重新和她研究了交换。最初让她试着像做信任挑战一样放心大胆往后倒进幻境身体里，尝试期间我能感受到她在把自己往意识深处沉、努力把自己意识往幻境身体中按，但同时也能感觉到有一层膜始终兜住她，让她只能在前台所处的‘空间’而无法沉入深处(像被吊床兜住一样)。</p>
+<p class="wp-block-paragraph">此时我想起之前精神状态刚恢复正常试图交换回前台时那种‘穿过一层膜’感觉，于是让她试着‘穿过膜’，这次她成功回到了幻境身体中。</p>
+<p class="wp-block-paragraph">两个人同时在前台时，我会在意识层面上明确感觉到背后有个人，而她回去时则会明显感觉到背后一空。</p>
+<p class="wp-block-paragraph">当晚在研究自己幻境的意象时，我突然意识到自家在穿过不同幻境和意识空间时会习惯运用‘空间裂缝’开门，而在我的认知中‘前台’同样也属于一个意识空间，甚至那层膜本来就是属于意识空间之间的壁障。于是我让她试着不直接穿越膜，而是用开启空间裂缝的方式来穿过膜进出前台。结局是成功达到了同样的进出前台效果，只不过在裂缝关闭之前在我感知里她的意识依旧有些许留在前台并没有完全离开——类似一种牛奶瓶里始终有一点牛奶留在瓶底倒不干净的感觉，直到裂缝关闭才会感觉到她确实回到幻境而不是还待在前台。</p>
+<p class="wp-block-paragraph">补充:</p>
+<p class="wp-block-paragraph">个人的感知里穿过膜的感觉像穿过泡泡(区别是那层膜比现实泡泡膜厚也更有韧性，在小镜把自己往幻境按但是被膜兜住时有明显体感，但是穿入时的感觉本身与穿过泡泡无异)而泡泡没破。</p>
+</div></article>
+<nav class="nav"><a href="post-744.html"><span>← 更早</span>Abvieon的并行处理指南</a><a href="post-789.html" style="text-align:right"><span>更新 →</span>为什么要在T的主要生活意义里为H保留一席之地？</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

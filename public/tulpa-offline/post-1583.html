@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>关于头压到底是什么 · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2024/05/13/what_is_head_pressure/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>关于头压到底是什么</h1>
+<div class="meta"><span>🗓 2024-05-13</span><span>📁 Tulpa 教程 / 入门 / 普及类</span></div>
+
+<div class="content">
+<p class="wp-block-paragraph">最近似乎有很多小伙伴在纠结头压这个问题。“头压”一词貌似从tulpa社区的早期就开始使用了，其指代一直不是很明确，或许大家唯一的明确共识就是头压不靠谱（笑）关于头压的讨论几乎每天都会在群里出现。于是，我们打算稍微梳理梳理这个词究竟代表着什么意味。</p>
+<p class="wp-block-paragraph"></p>
+<p class="wp-block-paragraph"><strong>T家的术语对照表</strong>中，头压一词的描述为：</p>
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"><p><strong>Head Pressure 头部压力</strong></p><p>A mild, headache-like sensation experienced while forcing, often in response to questions or direct attention to a tulpa, often in very early development. A form of emotional response, albeit one lacking nuance or specificity.</p><p>指代塑造过程中出现的一种轻微, 类似头疼的感受, 一般伴随着tulpa的直接关注或者对问题的回应, 常常出现于早期开发阶段. 可以算作一种情绪回应, 即便程度轻微或缺少某些专一性.</p></blockquote>
+<p class="wp-block-paragraph"></p>
+<p class="wp-block-paragraph">在<strong>Pluralpedia</strong>中，头压的释义目前如下：</p>
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"><p> Headpressure is a pressure, lack of focus, or dizziness that is common among <a href='https://pluralpedia.org/w/System" \o "System'>systems</a>. It has multiple causes, including too many members being <a href='https://pluralpedia.org/w/Co-conscious" \o "Co-conscious'>co-conscious</a> at the same time, and other members trying to <a href='https://pluralpedia.org/w/Fronting" \o "Fronting'>front</a> or cause a <a href='https://pluralpedia.org/w/Switching" \o "Switching'>switch</a>. </p><p>It’s sometimes described as being like a headache. Some systems experience this without the pain associated with one, while others still have the pain. </p><p> 翻译：头压是指系统中常见的一种压力感、注意力难以集中或头晕现象。它有多重诱因，比如同一时间内多位成员共同清醒（即共意识状态），以及其他成员尝试占据主导位置或引发人格切换等。这种情况有时被描述为类似于头痛的感觉。有些系统体会这种感觉而不伴有头痛带来的疼痛感，而另一些系统则仍然会有疼痛感受。</p></blockquote>
+<p class="wp-block-paragraph">可以看出，头压，或者说Headpressure一词，其原意是用来形容过度用脑所导致的不适。在tulpa语境下，出现头压说明tulpa可能正在形成，并占用脑力。在更广的多意识体语境下，则也可以作为其他成员正在试图活动的表现。</p>
+<p class="wp-block-paragraph">欸，等等，群里大家好像不是这么用这个词的啊，为什么总是听到有人让tulpa用头压表示是和不是，或者甚至还有用头压说话的？貌似从来没有人说头压难受啊？</p>
+<p class="wp-block-paragraph">好的，我们再来看看一些脱胎于中文社区的释义。</p>
+<p class="wp-block-paragraph"></p>
+<p class="wp-block-paragraph">在<strong>中文多意识体百科</strong>中，头压的释义目前为：</p>
+<p class="wp-block-paragraph">(编者于2024-12-7注：现头压定义有修改，可点击查看<a href="https://wiki.pluralitycn.com/%E5%A4%B4%E5%8E%8B">头压 – 多意识体中文百科</a>)</p>
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"><p>指塑造过程中出现的一种轻微的，类似头疼的感受。一般伴随着宿主对<a href="https://www.plura.wiki/index.php?title=Tulpa">tulpa</a>的直接关注或tulpa对问题的回应。</p><p> 头压指由于意识体的后台活动，前台的人感到的一种特殊感受，比如感到头晕、头部有物理压力、注意力不集中、甚至头疼。</p><p>推测这是因为后台的意识体活动占据了大脑的算力导致的。在tulpa创造过程中，头压可作为一个不太靠谱的tulpa有了一定意识的依据。</p><p>有些tulpa能够主动创造头压，并以此与宿主在成声前进行简单沟通，例如回答是否问题。</p><p>已经拥有自我意识的tulpa在面对外部事件或者宿主脑内想法时以头部的压感来表达回应，常见于tulpa能清晰表达意思之前。头压给予宿主的感觉似乎每个人都不太一样。</p><p>一部分tulpa与宿主沟通使用的头压，可能比起算力占用产生的感受，更接近触觉投影和t语的结合。</p><p>很多tulpa都无法给到host头压，仅用是否有头压来判断tulpa有无意识这一点是不靠谱，不负责的。</p><p>导致头压的原因有很多，比如 生病等 头胀一类的脑部压力也可能会被宿主怀疑为头压。尽管“相信是tulpa给予的头压”有助于宿主主观更加相信tulpa的存在而有利于tulpa的成长，但若是长期的头部压力强力，仍建议到医院就医。</p></blockquote>
+<p class="wp-block-paragraph"></p>
+<p class="wp-block-paragraph">在t家作者<strong>迷熵phanon的教程</strong>中，对头压的描述则是这样的：</p>
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"><p>3.头部压力：已经拥有自我意识的tulpa在面对外部事件或者宿主脑内想法时以头部的压感来表达回应，常见于tulpa能清晰表达意思之前。给予宿主的感觉似乎每个人都不太一样。</p><p>【3.进一步判断头部压力】</p><p>【事先说明，头部压力只是tulpa的回馈方式之一（并且是最容易出现误判的情况），不是‘tulpa初期回应一定会给头部压力’。以下操作流程为个人经验，如果担心进行后依旧会发生误判(认为是脑补而不是t)的话，可以等t给予比较可靠的思维回馈和情感回馈。】</p><p>当你在对话途中感觉到类似头部压力的回应时，你可以试着指定头部位置让ta碰。</p><p>首先，先集中自己注意到额头（就个人体感来说集中注意力在头部某个点时会造成类似头压的感觉，这是为了避免自己弄出压感干扰t的回应），再告诉t让他戳某个位置。</p><p>如果疑似头部压力的感觉移到了你指定的位置，并且多次重复都得到了对应反馈，那基本上可以判定你的tulpa有意识了。</p><p>有些人操作时会出现‘指定完位置后头部压力不挪窝或戳相反位置’的情况，这可能因为tulpa不知道你说的方位是哪里（别笑，真有这情况），这时可以用手点一下想让他戳的头部位置并告诉他‘戳这里’。目前已知案例里，能给予回应的t经过这样指引后都能按指示来给宿主定点的头部压力。</p><p>（也可以通过设定戳的位置代表的意义做简单的是否对错问答对话）</p></blockquote>
+<p class="wp-block-paragraph"></p>
+<p class="wp-block-paragraph">可以看出，在不断的传播和演变下，在中文社区的头压一词以及有了新的含义。从一种用脑过度带来的疲劳，逐渐变成了一种还没成声的tulpa通过类似触觉投影办法向宿主传达意思的方式。目前在群里提出头压一词的时候，往往会采取后一种含义。</p>
+<p class="wp-block-paragraph">这种一词多义的现象经常在讨论中导致混淆，笔者目前想到的解决办法有把原始释义的头压改成头疼，或者把新释义的头压改成头触等方法解决，不过或许还得等社区的大家不断在使用中讨论，才能最终确定下来该如何区分两者吧。</p>
+<p class="wp-block-paragraph">无论是用脑过度的头疼，还是未成声tulpa有意的触摸，他们都并不是非常靠谱的办法。前者因为能导致头疼的东西太多了，后者则因为如此微小的回应很容易被宿主下意识脑补。在<a class="local-link" href="post-672.html">https://tulpa.cn/2022/01/29/tulpas_creation_sentience_vocality/</a>这篇文章的第五段，有描述了很多除了头压以外的tulpa成声迹象。其中，我认为情感回应是一项较早出现且比较靠谱的指标，可以特别关注。</p>
+<p class="has-text-align-right wp-block-paragraph">作者：Frank(Rose)</p>
+</div></article>
+<nav class="nav"><a href="post-1543.html"><span>← 更早</span>关于附体的一些细节性资讯（个人经验总结向）</a><a href="post-1588.html" style="text-align:right"><span>更新 →</span>关于学习新技能前需要思考的一些事</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

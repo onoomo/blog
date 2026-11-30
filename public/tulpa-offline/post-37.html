@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JD的描绘教程 · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2018/04/06/37/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>JD的描绘教程</h1>
+<div class="meta"><span>🗓 2018-04-06</span><span>📁 Tulpa 教程 / 描绘 / 投影类</span><span class="tag">#描绘.教程</span></div>
+
+<div class="content"><p>原文地址：<a href="https://community.tulpa.info/thread-visualization-jd-s-guide-to-visualization">https://community.tulpa.info/thread-visualization-jd-s-guide-to-visualization</a></p>
+<p>译者：goodman3</p>
+<p>译注：许多新人常常误解，他们想在眼皮底下看到Tulpa。但那不属于描绘的内容。描绘所“看”到的景象应该类似一段回忆或是清晰的想象。</p>
+<h1 style="text-align: center;">JD的描绘教程</h1>
+<p>　　每个人在接触tulpa前就已经掌握不同水平的描绘技巧。对于有艺术感、创造感的人来说，他们就能描绘得非常顺利。但是也有人很难描绘，或者根本描绘不出来。本文的目的就是为了让你判断自己描绘的水平，并指导你如何进步。<br/>
+<img alt="" class="alignnone size-medium wp-image-38 aligncenter" decoding="async" height="300" loading="lazy" src="assets/aec6522893457128a4.png" width="248"/></p>
+<p style="text-align: center;"><strong>“我明白自己应该看到什么，但我看不见。”</strong></p>
+<p>　　如果你的描绘处于这个阶段，你有可能打算用肉眼看到tulpa，或者在眼皮上看到她的图像。但是事实并非如此。描绘是在心眼进行的，那里并不是大脑获取视觉的区域。你应该让你的注意力远离肉眼，并转移到心眼。你随时随地都在使用心眼，特别是判断周围幻境的时候。<br/>
+例如，观察这些方块。统计这些方块的数量时，你应该不会只数肉眼看到的方块，还会用心眼把藏着的方块数进去（这里心眼就如同x光一样）。这里有19个可见方块，12个隐藏方块。</p>
+<p style="text-align: center;"><img alt="" class="alignnone size-medium wp-image-40 aligncenter" decoding="async" height="300" loading="lazy" src="assets/5531d88c04ccfddebf.png" width="248"/><br/>
+<strong>“我看得到模糊的影子”</strong></p>
+<p>　　在这个阶段，你正用自己的心眼观察，但还没有实现细节或颜色。超越这个阶段只能靠努力练习。有一种值得尝试的方法是我修改过的Shockk的专注描绘教程。原版是想象出一块画布，让你的tulpa在每块画布上从0画到100.试着在tulpa绘画时保持你的注意力，如果你分心了，从0再来一遍。我建议你的tulpa应该用不同的颜色画出数字，然后你说出tulpa所使用的颜色的名称。如果正确，继续。如果错误，重来。目的是锻炼你正确描绘颜色的能力。</p>
+<p style="text-align: center;"><img alt="" class="alignnone size-medium wp-image-41 aligncenter" decoding="async" height="300" loading="lazy" src="assets/b3c0b330b62f041b8c.png" width="248"/><br/>
+<strong>“我看得到一些模糊的色块”</strong></p>
+<p style="text-align: left;">　　在这个阶段，你已经有了一些进展。但你的描绘水平就如同梦一般朦胧。要克服这个阶段，你需要专注几件事。首先，你得注意小的细节。从头到脚审视你的tulpa，逐渐放大细小的区域，就如同使用百度地图那样。其次，你还应该增强描绘tulpa不同姿势的能力。模糊说明你描绘时意识捉摸不定，如果你意志坚定，模糊感就能减轻。为了练习这个能力，尝试每天花一两个小时玩和形状有关的游戏，比如俄罗斯方块。最终你的头脑会熟悉游戏板的确切形状，同时也能作用于你的tulpa，清除模糊感。</p>
+<p style="text-align: center;"><img alt="" class="alignnone size-medium wp-image-42 aligncenter" decoding="async" height="300" loading="lazy" src="assets/8aa9e2917b0fe3d0dc.png" width="248"/><br/>
+<strong>“我看得见整个身体，但看不出细节”</strong></p>
+<p>　　这个阶段你已经有足够的能力尝试投影。但如果你想要tulpa变得真实，你需要提高你的描绘能力。你可以利用百度地图做一个练习。进入卫星地图，缩小视野直到你看不清任何建筑物。记下这个俯视图。当你可以清楚地在头脑里描绘它的时候，放大视角观察之前看不到的细节。同样地把这些也描绘下来。重复这个动作，直到你的大脑能够清楚地描绘整张地图的任意一处细节。这听上去可能有些令人畏惧，所以你可以从一块小地方练起。熟练之后，你应该可以在大型图片里描绘微小细节了。然后你应该在tulpa身上练习这些细节，就如同地图那样。</p>
+<p><img alt="" class="alignnone size-medium wp-image-43 aligncenter" decoding="async" height="300" loading="lazy" src="assets/54fb9cb9b0c959fde1.png" width="248"/></p>
+<p style="text-align: center;"><strong>“我能看出细节，但难以看见整个图案”</strong></p>
+<p>　　这问题不常见，你可以描绘tulpa的细节，但难以描绘整个形态。表现为看见一堆拼贴出来的细节而不是一个整体。最简单的方法就是从不同的距离描绘你的tulpa。从非常远的地方描绘你的tulpa，直到她看起来像一个整体。请她走近一些，知道你即将无法看清她的全身。这个距离就是你目前描绘全身的门槛。要超越它，你只要练习在那个距离描绘你的tulpa，知道拼贴的效果开始减弱。纯粹的练习就是缓解这个问题的最好方法。</p>
+<p style="text-align: center;"><img alt="" class="alignnone size-medium wp-image-44 aligncenter" decoding="async" height="300" loading="lazy" src="assets/aba050cc5f36265a98.png" width="248"/><br/>
+<strong>“我能看见全身，但图像有点黑/透明”</strong></p>
+<p>　　你几乎是一个描绘专家，最后一步就是撕开导致你视野变黑的心理障碍。克服这个阶段后，你就为投影做好了充分准备。虽然普通的描绘练习行得通，但一些对于视觉本质的冥想也能解决这个问题。你的肉眼将视觉传输到你的大脑，然后你的大脑解释出一张图像。本质上，你是用你的大脑观察一切，而不是你的眼睛。描绘也是一样，被你的大脑所分析。你必须说服自己，描绘和肉眼看到的没有区别，最终都是你大脑构造的结果。你对世界的印象完全来自于你的意识。你能感受到世界里的每一件物体，是因为你的眼睛接收到这些物体发出的光子，然后你的大脑把这些转化为颜色和图案。每一个意识中的物体也是如此，但和平常的感知方式不同。你的大脑同样可以把你的想象转化为颜色和图案。如果你花一些时间冥想这个概念，你也会相信主观世界是多么真实。当你完成后，你的描绘将达到我们追求的水平。</p>
+<p style="text-align: center;"><img alt="" class="alignnone size-medium wp-image-45 aligncenter" decoding="async" height="300" loading="lazy" src="assets/bd6a11579868b14dd5.png" width="248"/><br/>
+<strong>“我能清晰地看到形体”</strong></p>
+<p>　　恭喜。你的描绘水平已经很棒了，而且为投影做了充足的准备。如果你还没有达到这个水准，试着睁开眼睛描绘，并对比闭眼描绘的清晰度。睁眼描绘的方法和闭眼时一样的。</p>
+<p>如果你只能在一瞬间达到某种程度的描绘，然后清晰度就逐渐下降。你应该尝试使用最低的清晰度练习描绘。</p>
+<p> </p>
+<p> </p>
+</div></article>
+<nav class="nav"><a href="post-35.html"><span>← 更早</span>一些叙述教程</a><a href="post-52.html" style="text-align:right"><span>更新 →</span>FAQMAN的创造教程</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

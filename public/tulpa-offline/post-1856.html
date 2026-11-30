@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>面向新人的基础科普（内外投影篇） · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2025/04/29/%e9%9d%a2%e5%90%91%e6%96%b0%e4%ba%ba%e7%9a%84%e5%9f%ba%e7%a1%80%e7%a7%91%e6%99%ae%ef%bc%88%e5%86%85%e5%a4%96%e6%8a%95%e5%bd%b1%e7%af%87%ef%bc%89/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>面向新人的基础科普（内外投影篇）</h1>
+<div class="meta"><span>🗓 2025-04-29</span><span>📁 入门 / 普及类 / 描绘 / 投影类</span></div>
+<details class="toc"><summary>本文目录（9 节）</summary><ol><li><a href="#sec-0">前言：</a></li><li><a href="#sec-1">【投影】</a></li><li><a href="#sec-2">一、定义与类别</a></li><li><a href="#sec-3">二、常见误区</a></li><li><a href="#sec-4">三、与其他技能的关系</a></li><li><a href="#sec-5">【内投影】</a></li><li><a href="#sec-6">一、定义</a></li><li><a href="#sec-7">二、常见误区</a></li><li><a href="#sec-8">三、与其他技能的关系</a></li></ol></details>
+<div class="content">
+<h2 class="wp-block-heading" id="sec-0">前言：    </h2>
+<p class="wp-block-paragraph">
+  这是一篇关于T圈投影技能的科普文章。
+  
+</p>
+<p class="wp-block-paragraph">
+  请注意：一切内容因当时的发展不够深入等不可抗力原因，均具有时效性。
+  
+</p>
+<p class="wp-block-paragraph">
+  注：<strong>所有技能都应该拥有稳定、可控的前提，且能够复现</strong>。若是无法满足前提条件，那就并不算掌握技能。
+  
+</p>
+<p class="wp-block-paragraph">（不过稳定可控也并不意味着它就是绝对安全的，各类技能依然存在相应的风险。    </p>
+<p class="wp-block-paragraph">   因此，本文建议与技能风险篇配合食用。<br/>原文链接：<a class="local-link" href="post-1432.html">Tulpa技能危险性及常见误区及私货 – Tulpa之家</a>）    </p>
+<hr class="wp-block-separator"/>
+<h2 class="wp-block-heading" id="sec-1">【投影】    </h2>
+<h3 class="wp-block-heading" id="sec-2"><strong>一、定义与类别</strong> </h3>
+<h4 class="wp-block-heading"><strong>1.投影的定义</strong></h4>
+<p class="wp-block-paragraph">
+  投影，即“将想象中的感知觉以幻觉的形式投射至现实”的方式。
+  
+</p>
+<p class="wp-block-paragraph">
+  更简单一些，投影可以理解为一种“去病化的幻觉”。
+  
+</p>
+<h4 class="wp-block-heading"><strong>2.投影的类别</strong></h4>
+<p class="wp-block-paragraph">
+  投影一般分为：“视听触嗅味”五感投影，以及存在感投影。
+  
+</p>
+<p class="wp-block-paragraph" id="basic-intro-imposition">   以视觉投影为例。投影模拟出的影像就好像存在于现实空间一样，是能被肉眼真实所见的，而非单纯想象（注：但投影终归只是幻觉，并不能物理化，因此在视觉投影中常有「穿模」现象）。  </p>
+<p class="wp-block-paragraph">   而视觉投影又分为两种类别（见下图）    </p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1858" decoding="async" height="1024" loading="lazy" src="assets/a6d9fcb1bc30f89c2c.jpeg" width="576"/></figure>
+<h3 class="wp-block-heading" id="sec-3">二、常见误区   </h3>
+<h4 class="wp-block-heading"><strong>1.难度</strong></h4>
+<p class="wp-block-paragraph">
+  五感都可以被投影，但是不同的感官投影对于不同人难度也会有所不同。
+  
+</p>
+<p class="wp-block-paragraph">
+  对于大多数人，视觉投影的难度是最大的。但也有部分人能够轻松掌握视觉投影，但对相对难度较小的触觉投影却束手无策。
+  
+</p>
+<h4 class="wp-block-heading"><strong>2.练习时长</strong></h4>
+<p class="wp-block-paragraph">
+  投影的练习时间一般以年为计。若投影非常顺畅，有可能是过去有常年累月无意识练习投影的经验。
+  
+</p>
+<p class="wp-block-paragraph">
+  如果你没有经验，投影依然过于顺利，此时继续练习可能会有较大风险，请谨慎思考。
+  
+</p>
+<h4 class="wp-block-heading"><strong>3.视觉效果</strong></h4>
+<p class="wp-block-paragraph">
+  前文多次强调，投影出的影像一定是能够被真实可见的。而不少人都曾产生过误解的一件事是：现实描绘≠现实可见。
+  
+</p>
+<p class="wp-block-paragraph">
+  以现实为背景，在脑中描绘Tulpa的形象，和投影是不一样的，并不能被你的眼睛所见。而这种在现实中描绘则被称为「叠加」。
+  
+</p>
+<h3 class="wp-block-heading" id="sec-4">三、与其他技能的关系</h3>
+<h4 class="wp-block-heading"><strong>1.投影与描绘</strong></h4>
+<p class="wp-block-paragraph">
+  描绘是投影的基础，对于描绘能力过差的人一般很难进行投影。
+  
+</p>
+<h4 class="wp-block-heading"><strong>2.投影与内投影</strong> </h4>
+<p class="wp-block-paragraph">
+  投影和内投影之间虽然都占一个「投影」，且都属描绘的进阶，但并不是同一类技能。掌握其中一个，也不代表就对另一个技能的学习有帮助。
+  
+</p>
+<p class="wp-block-paragraph">
+  投影与内投影某种含义上是相反的。前者是将虚拟的感知投影至外部空间（即现实）；而后者则是完全浸没于内部空间（即幻境）
+  
+</p>
+<p class="wp-block-paragraph">
+  一个比喻，投影是AR，内投影则是VR。
+  
+</p>
+<h4 class="wp-block-heading"><strong>3.投影与并行</strong></h4>
+<p class="wp-block-paragraph">
+  投影与并行虽然也没有直接联系，但有并行能力且能熟练运用投影的Tulpa可以在你未与ta进行互动的时候，主动以投影的方式吸引你的注意力。
+  
+</p>
+<h4 class="wp-block-heading"><strong>4.投影与Tulpa</strong></h4>
+<p class="wp-block-paragraph">
+  投影与Tulpa没有直接关系，没有Tulpa的人也可以练习这类技能。相反，熟练掌握投影的人也不一定就有Tulpa。
+  
+</p>
+<p class="wp-block-paragraph">
+  我们学习和运用投影只是方便了我们与Tulpa互动，增强体验感、陪伴感，但投影并不是必需品。
+  
+</p>
+<h5 class="wp-block-heading"> <strong>4.1 Tulpa可以投影吗?   </strong> </h5>
+<p class="wp-block-paragraph">
+  在征求宿主同意后的情况下tulpa也可以自主进行由他主导的投影。
+  
+</p>
+<p class="wp-block-paragraph">   （不是要每次投影之前都询问许可的意思，默认同意也是一种同意）    </p>
+<hr class="wp-block-separator"/>
+<h2 class="wp-block-heading" id="sec-5">【内投影】    </h2>
+<h3 class="wp-block-heading" id="sec-6"><strong>一、定义</strong> </h3>
+<p class="wp-block-paragraph">   内投影，即当前处于前台的意识体屏蔽身体的现实感知、完全融入幻境，并模拟出另一套只存在于幻境中的虚拟感知。    </p>
+<p class="wp-block-paragraph">（内投影的重点在于切断外界感知，难点在模拟出类似于现实感知的虚拟感官）    </p>
+<h3 class="wp-block-heading" id="sec-7"><strong>二、常见误区</strong></h3>
+<h4 class="wp-block-heading"><strong>1.Tulpa天生是否掌握内投影</strong>？</h4>
+<p class="wp-block-paragraph">
+  内投影的目的是融入幻境，虽然Tulpa一般本就生活于幻境之中，但这并不代表Tulpa天生掌握内投影这一技能。
+  
+</p>
+<p class="wp-block-paragraph">   因为内投影是由前台意识体使用的技能，融入幻境是其目的而非特性。你可以尝试让你的Tulpa交换至前台，这时你们会发现ta依然无法在未练习掌握的情况下完成内投影。    </p>
+<h4 class="wp-block-heading"><strong>2.内投影会不会醒不过来？</strong></h4>
+<p class="wp-block-paragraph">
+  不会。内投影可以自由稳定的完成和中断。除此之外，在遭受强烈外力的刺激下内投影也是会中断的（如有人推了你一把等）
+  
+</p>
+<p class="wp-block-paragraph">
+  但除去物理因素，有些人也许会主观产生“不愿醒”的想法，具体请看技能风险篇。
+  
+</p>
+<h3 class="wp-block-heading" id="sec-8"><strong>三、与其他技能的关系</strong> </h3>
+<h4 class="wp-block-heading"><strong>1.内投影与描绘</strong> </h4>
+<p class="wp-block-paragraph">
+  内投影属于高阶、特殊的描绘。因为从H的体感来说与投影技能有共通之处，所以得名。
+  
+</p>
+<p class="wp-block-paragraph">
+  因此，描绘也是内投影的基础。
+  
+</p>
+<h4 class="wp-block-heading"><strong>2.内投影与投影</strong></h4>
+<p class="wp-block-paragraph">
+  （见上文投影部分）
+  
+</p>
+<h4 class="wp-block-heading"><strong>3.内投影与交换</strong></h4>
+<p class="wp-block-paragraph">
+  圈内曾认为内投影是交换的前置步骤，但后来我们发现这其实只是交换的其中一种方法，不是必须的。
+  
+</p>
+<p class="wp-block-paragraph">
+  不进行内投影可以完成交换，不交换也能体验内投影。
+  
+</p>
+<h4 class="wp-block-heading"><strong>4.内投影与自动驾驶</strong></h4>
+<p class="wp-block-paragraph">
+  当完成内投影后，身体一般处于静置状态。此时可以进行交换，也可以进行自动驾驶，但是二者都需要另外练习。
+  
+</p>
+<h4 class="wp-block-heading"><strong>5.内投影与清明梦</strong></h4>
+<p class="wp-block-paragraph">
+  内投影与清明梦在体验上十分类似，都是意识清醒且屏蔽外界感知只沉浸于内部空间。
+  
+</p>
+<p class="wp-block-paragraph">
+  但清明梦是在睡着后才能进入的状态，而内投影时身体依然是醒着的。如果是内投影，此时你便可以把身体的控制权交给你的tulpa达成交换，但前者不能。
+  
+</p>
+<p class="wp-block-paragraph">
+  在同等的真实度条件下，内投影相对清明梦更稳定，但所需精力一般比清明梦大。
+  
+</p>
+<p class="wp-block-paragraph">
+  By公孙明.
+</p>
+</div></article>
+<nav class="nav"><a href="post-1854.html"><span>← 更早</span>请不要随意为他人鉴定多意识体</a><a href="post-1864.html" style="text-align:right"><span>更新 →</span>幻想朋友转t的注意事项</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

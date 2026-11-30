@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>幻想伙伴的几种种类和详细特点 · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2020/06/20/%e5%b9%bb%e6%83%b3%e4%bc%99%e4%bc%b4%e7%9a%84%e5%87%a0%e7%a7%8d%e7%a7%8d%e7%b1%bb%e5%92%8c%e8%af%a6%e7%bb%86%e7%89%b9%e7%82%b9by%e6%ad%8c%e8%80%85/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>幻想伙伴的几种种类和详细特点</h1>
+<div class="meta"><span>🗓 2020-06-20</span><span>📁 杂谈</span></div>
+
+<div class="content">
+<p class="wp-block-paragraph">作者：歌者（Cantor）</p>
+<p class="wp-block-paragraph">原帖链接：https://tieba.baidu.com/p/6666709336</p>
+<p class="wp-block-paragraph">中文社区关于幻想伙伴和以及其相关分支还有些争议和或区分模糊，歌者将在此借助外网的信息和群内讨论，进行可能带有主观性的说明与区分。</p>
+<p class="wp-block-paragraph">首先是与我们的tulpa社区常提到的，NPC与傀儡。</p>
+<p class="wp-block-paragraph">我们关于NPC与傀儡的区分必要吗？其实没有必要，傀儡可以作为一个中性的(广义）概念，但有了“谱”且一个成熟的傀儡是能够作为工具的，我将进行细分，我曾听说视觉投影有精神分裂的风险，我最初是认为不可能有这种情况，这篇教程[1-1]让我想到了一种训练方法，借助傀儡来进行训练投影，会不会事半功倍？但傀儡是机械且愚蠢的（你不会把它当做人的）（注：这里关于”机械愚蠢“的傀儡指的是谱赋值低的那一端的所谓“工具傀儡”）它万一由于你的疏忽做出你不想的事，如果没有预留关闭的象征“开关”的话，它所管理的东西或许会一团糟（但值得注意，歌者引用的文章[1-1]和文章里提供的例子[1-2]可能有主观性，包括例子里有“长时间操控”和“tulpa夺舍预想”等违背中文社区共识的说法，当事人原文章[1-3]也被删除。），所以那个投影可能导致精神分裂的依据或来源就是于此？</p>
+<p class="wp-block-paragraph">歌者在主群发起了一场投票[2]其中对于傀儡究竟是什么进行询问，但当时歌者还只是暴力的将“即时脑内人物”和“稳定脑内人物”分别区分为NPC和傀儡，并认为两者并没有大联系。但投票的结果却是两者几乎持平，有些人还投了两票。所以歌者才明白自己用个人的评判无意识的影响到了很多人，并带了一波节奏。这里就用更客观更详细更包容的方法来一次道歉吧。依旧是“谱端区分法”（名字就这么定下来了）谱的两端是稳定的程度，“即时脑内人物”这一端可以只算是一个形象（这里的“只”不是形容它的形象是否丰满），所以过去的一个观点傀儡是tulpa养成的一个阶段也可以被接受了。受《天使的心跳》的影响，歌者才称其为NPC，NPC不稳定，可以作为幻境的某次仔细看背景的装饰人，也可以是作为一个常常互动（幻境游戏、跑剧本颁给你任务什么的）的固定角色。这个固定角色或者形象在自导自演久后，说不定就会变为一个自律人，这一端则是狭义的傀儡，你们可以称呼为仆人来防止狭义与广义的冲突。</p>
+<p class="wp-block-paragraph">在外网，NPC找不到相关词条以及其他有说服力的解释，虽然出现的较早（歌者所见的讨论出现于2013），但却非常的少且集中于2013-2015。所以此词有可能只是随口一提的概念，这个概念可能和“傀儡”是重叠的，相较于中文社区的NPC，倒有可能是国内自己发展起来（即便依旧没有清晰的区分），另一种可能就是为了避“傀儡”的嫌，后来却被用于脑内临时人物，因为这些人物的互动并不主要，甚至只是一个装饰而已。</p>
+<p class="wp-block-paragraph">而傀儡（Servitor）在官网的术语中解释为类tulpa的无自主意识的个体，仅仅只是宿主的精神仆从，看似有自主意识罢了。这里的“类tulpa”是只要于一个tulpa相同都成立，区分非常的模糊。而在外网，傀儡含义并不像中文社区这样侧重于NPC与傀儡，而在于tulpa和傀儡。他们（出自[1-1]）用一个谱（spectrum）的两端来划分，谱的两端是意识的有无，但值得注意的是，造t的过程并不是谱中由傀儡端逐渐向tulpa端偏移的过程。这个谱的概念其实还可以用到很多地方，歌者发现了外网一个找傀儡的长篇教程[1-1]里，宿主对傀儡的一种“人”的赋值相当的少，“他们”更像是一些工具。所以谱还可以衡量宿主给予的赋值，从而区分出自律人（不能说自律傀儡也是为了避嫌吧）和工具傀儡。这种赋值似乎可以影响到傀儡变成tulpa的可能，是的，有人声称这种可能的存在，但取决于宿主的期望，这里用了谱来衡量这种期望。</p>
+<p class="wp-block-paragraph">[1-1]中教程的谱，仅仅是指第一个所谓意识有无的两端，后面的“人”的赋值和稳定性这两种“谱”的两端皆是歌者自己提出的，并将这种分析方式命名为“谱端区分法”。</p>
+<p class="wp-block-paragraph">以及是社区少见的，但也可能有关的两类：Egregores与系魂（soulbound）。歌者所接触的资料和解释甚少，尤其是系魂已经逐渐淡出了互联网，所以有很大部分会是自己从论坛讨论中的猜测和推理。请注意区分歌者的自说自话和相关资料的主观性。</p>
+<p class="wp-block-paragraph">Egregores在维基百科上指的是“an occult concept representing a thoughtform or collective group mind, an autonomous psychic entity made up of, and influencing, the thoughts of a group of people. ”在幻想伙伴中我将它称为集体意识，实际上这个可能不是单独的一种幻想伙伴甚至不是幻想伙伴，它的原本的意思更像一种现象，模因。而这个词于tulpa社区的出现（目前在幻想伙伴方面的egregores似乎总是和tulpa有联系）颇有些神秘学的感觉，也没有详细的定论，歌者推测也许是那个傀儡教程[1-1]中的所谓“多个傀儡集合而成的意识”（作者提到是“完全无感知”，应该是工具傀儡吧）而衍生的词汇。原文关于此种概念也表示“悬而未决”（an open question），这种概念或许只是概念，从没有被实现过。歌者尚未找到关于egregores脱离傀儡的说法后的可靠资料，所以就直接将“傀儡集合意识”和幻想伙伴中的egregores联系起来。</p>
+<p class="wp-block-paragraph">关于系魂/灵魂绑定据称是2000年就已经出现了的，而和其他幻想伙伴（尤其是tulpa）的划定，国外似乎是有过些争议或是不同看法的，歌者也将在下面列出各种说法并给出自己的解读，其中主观的想法还请自行分辨，同时如果对接触外网系魂圈有冒犯的话，在这里先说声抱歉。</p>
+<p class="wp-block-paragraph">相比较tulpa之类的其它幻想伙伴的，系魂不仅仅侧重于人物，他们对于人物的世界也是相当注意的，系魂圈的人一般取自文学作品中，也常常伴随着世界的故事的发展，直接用tulpa社区的话来说就是他们的跑剧本占据了很主要且重要的部分，(所以歌者推测这个圈子可能由跑团，文学创作和同人二创起源或发展起来。)。那些不同的说法，就出现在于人物和脑海世界两者的本质。</p>
+<p class="wp-block-paragraph">系魂圈的人将对象一般会取自文学作品中，这里的“文学作品”包括但不限于文学著作、同人二创和原创作品。他们一部分认为脑海世界的故事中的人和事都是存在的，理论依据一般是多宇宙理论或者其他智慧生命的存在，所以人类的创意可能是一部分或全部（这是其实是悖论）从别处的世界得到的。他们可能比较排斥其它幻想伙伴对于系魂的评价中有“虚构”和“创造”。坚定的相信连接某种羁绊是得到灵魂绑定的方法，所以也否认其他幻想伙伴与系魂之间的重叠。</p>
+<p class="wp-block-paragraph">另一部分就是认为脑内世界是虚构的，但虚构的意思是“在这个宇宙中被广泛认为是虚构的世界”，有一点小机灵的感觉。据说这也是最初系魂圈的说法他们肯定接受系魂是其他（尤其是tulpa）幻想伙伴的另一面，只不过因为文学创作的和社区共识的影响，他们对于自己伙伴的价值观不大一样。</p>
+<p class="wp-block-paragraph">歌者不肯定其中否认人类的创造力的行为，当然就于系魂，我认为它已经只能是一种态度、一种信仰了，网络上没有找到关于创造系魂的方法，所以歌者就以声称有系魂的人关于与tulpa之间的差别的争论中[3]以及其他的一些零碎的讨论中，而自作主张的推断系魂与主人建立遥远羁绊后是以自律人和tulpa等方法将“信息”留在脑海中的。因为在过去系魂似乎是建立与互动之上的，且认为关于自己的想法（主要是系魂的行动想法）是来着另外的世界的，所以这种双方的互动是满足傀儡的制造的，而且关于人的赋值也是不少，所以这种系魂会属于自律人。随着tulpa社区的慢慢壮大，部分使用了造t的方法的人又接触了系魂圈，式微的系魂圈又涌入新血液，但他们的系魂可能就不仅仅像前者一样角色与世界分开了，也默认的将脑内的世界观和得到的伙伴一起并入系魂之中。</p>
+<p class="wp-block-paragraph">另，一些其他东西的机翻（翻自[1-1]）</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-508" decoding="async" loading="lazy" src="assets/6b77fc5bb4869fea76.png"/><figcaption><br/>工具傀儡可能的用途</figcaption></figure>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-510" decoding="async" loading="lazy" src="assets/2578f40fa9c86c387a.png"/><figcaption><br/>所谓“傀儡集合意识”中的部分</figcaption></figure>
+<p class="wp-block-paragraph">脚注</p>
+<p class="wp-block-paragraph">[1-1]https://tulpa.io/servitor-creation-guide</p>
+<p class="wp-block-paragraph">[1-2]https://community.tulpa.info/topic/8191-goodbye-koomer-and-oguigi</p>
+<p class="wp-block-paragraph">[1-3]http://ponystasha.tumblr.com/post/96995636164/day-745-the-end </p>
+<p class="wp-block-paragraph">[2]</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-511" decoding="async" loading="lazy" src="assets/4e3e7c66acb8382965.png"/></figure>
+<p class="wp-block-paragraph">[3]www.reddit.com/r/Tulpas/comments/a9ig0l/what_are_soulbonds_an_explanation/</p>
+</div></article>
+<nav class="nav"><a href="post-491.html"><span>← 更早</span>Tulpa术语对照表(2022.1.23更新)</a><a href="post-517.html" style="text-align:right"><span>更新 →</span>针对国内Tulpa社区实际宿主人数的统计调查</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

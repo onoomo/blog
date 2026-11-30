@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>何谓Tulpa语 · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2019/02/09/%e4%bd%95%e8%b0%93tulpa%e8%af%ad/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>何谓Tulpa语</h1>
+<div class="meta"><span>🗓 2019-02-09</span><span>📁 其他教程</span></div>
+
+<div class="content">
+<p class="wp-block-paragraph">作者： 萌之小羊駝  </p>
+<p class="wp-block-paragraph"></p>
+<p class="wp-block-paragraph">作者的话</p>
+<p class="wp-block-paragraph">一直以来，tulpa语都是圈子神秘的话题，除了教程有提出这个概念外，几乎不会有人提到这个东西。在这个背景之下，我便出现了详细介绍tulpa语的想法。我想这篇关于tulpa语的教程应该会是目前最详细的介绍tulpa语的文献吧。</p>
+<p class="wp-block-paragraph">还有一件事，本文所有专有名词（除了tulpa的）的概念全部规范为其官方定义（也就是维基与百度）。为何要规范，因为这些名词的说法实在太多，且互相冲突。我没有那个脑袋与时间去「做学问」。想自己探索的朋友们，祝你好运。</p>
+<p class="wp-block-paragraph">目录</p>
+<p class="wp-block-paragraph">一、tulpa语概述</p>
+<p class="wp-block-paragraph">1-1、定义</p>
+<p class="wp-block-paragraph">1-2、表现方式</p>
+<p class="wp-block-paragraph">1-3、和tulpa的关系</p>
+<p class="wp-block-paragraph">二、原理</p>
+<p class="wp-block-paragraph">2-1、可能的生物学基础</p>
+<p class="wp-block-paragraph">2-2、tulpa的载体与语法</p>
+<p class="wp-block-paragraph">2-3、为何tulpa会使用tulpa语</p>
+<p class="wp-block-paragraph">三、未来的发展</p>
+<p class="wp-block-paragraph">3-1、改善与tulpa沟通的效率</p>
+<p class="wp-block-paragraph">一、tulpa语概述</p>
+<p class="wp-block-paragraph">1-1、定义</p>
+<p class="wp-block-paragraph">什么是tulpa语？有人说是在创造中期时，tulpa对宿主的「光速沟通」；有人说是纯粹的思维交流……上述的说法都有从不同角度解释了何谓tulpa语。现在，是时候给tulpa语一个正式的定义了。</p>
+<p class="wp-block-paragraph">什么是tulpa语呢？</p>
+<p class="wp-block-paragraph">一种语言，这语言以思维为语法，以概念为意义载体与最小单位（相当为中文的「词」），并以不同的感觉（五官）作为对概念的限定（功能相当于中文的「副词」）。</p>
+<p class="wp-block-paragraph">诡异的是，tulpa语没有「句子」的构造——或者换个角度说，tulpa语的词就是其句子。</p>
+<p class="wp-block-paragraph">这种语言有人说是个体的「内部语言」，虽然本质上与我们的tulpa语一样，但是关系不同。「内部语言」的对象是宿主本身，而「tulpa语」的对象则是tulpa。</p>
+<p class="wp-block-paragraph">而这种语言经常被别人误解为思维本身。思维是tulpa语的语法，不是tulpa语，这是非常重要的误区。由这我们可以衍生出来一个观念：tulpa语可以被当做是所有语言的元语言，「内部语言」同理。</p>
+<p class="wp-block-paragraph">上述定义太抽象，所以这边用一个栗子来解释解释：</p>
+<p class="wp-block-paragraph">小羊驼在看网路文章。文字被眼睛接受，而这些文字被脑袋解读成一个又一个的「概念」。随着文章的阅读，小羊驼使用了「内部语言」，内部语言中的「思维」把这些杂乱的概念组合在一起……这时小羊驼突然觉得自己脑袋仿佛有一万隻小羊驼闪过，这种感觉就象是一条概念之河，顺畅地流动着许许多多的概念，这让他明白了文章的大意，并继续利用思维来将大意变成一个新的概念。</p>
+<p class="wp-block-paragraph">读完后，小羊驼把这篇文章的概念利用「tulpa语」向他的tulpa们交流。此时他与他的t感觉到他们间在彼此交换着他们的心得，羊驼用自己的思维把概念们变成他的心得，tulpa们用他们各自的思维把概念组织为自己的心得。经过一连串的讨论后，小羊驼将他的内部语言转码成中文，并写在这篇教程上。最后的最后，小羊驼上网搜寻了「狂三」，并且看到了萌娘维基上的图片。从此，他一看到狂三，便因为这张照片的「感觉」，而想到这张照片里的狂三，可是他却也能分辨这张狂三照与其他狂三照的不同……说到底还是因为「感觉」啊……。<br/></p>
+<p class="wp-block-paragraph">1-2、表现方式</p>
+<p class="wp-block-paragraph">在生活中，实在是处处可见到tulpa语的蹤迹，就算是没有tulpa的人，也会对自己使用所谓的tulpa语，为了使读者更了解tulpa语的感觉，本节专门放一些使用tulpa语（或内部语言）的案例。</p>
+<p class="wp-block-paragraph">案例一</p>
+<p class="wp-block-paragraph">创造tulpa的初期与中期时，宿主突然感受到「不属于自己的感觉」，或者tulpa把想表达的信息「光速传播」给宿主。</p>
+<p class="wp-block-paragraph">没错，《创造全集》中的情感波动与光速传播就是tulpa语的展现，只是一个偏感觉，一个偏抽象信息罢。抽象信息与情绪都是一种「概念」，所以自然符合tulpa语的格式啰。</p>
+<p class="wp-block-paragraph">案例二</p>
+<p class="wp-block-paragraph">学习英文的时候，看到「student」，又看到对照其的「学生」，此时自己便突然发现两者有共同点。</p>
+<p class="wp-block-paragraph">没错，这种突然出现的感觉便是所谓的「概念」。tulpa语会有两个地方可以被个体感知到，第一个地方，就是概念本身。而第二个地方，就是思考（思维）的过程。从思考这地方可以延伸到案例三。</p>
+<p class="wp-block-paragraph">案例三</p>
+<p class="wp-block-paragraph">在苦苦思索一个问题时，脑袋有时会转得太快，以致于无法使用自然语言描述，而只能用脑内影像或者思维表示……<br/><br/>这个案例有一个槽点以及一个值得注意的地方。槽点就是这边的「思维」并不是真正意义上的思维，而是「流动的概念」——这是最容易被人们误会的地方。思维仅代表着概念流动的结构与形式而已。讲完槽点，现在要谈值得注意的地方了，也就是在思索问题的时候，大脑并不是在用自然语言思考着的，大脑是用概念来思考，偏偏有些概念是不可能以自然语言形容的，换句话说，就是与自然语言不相容。不相容？那该怎办？有两种解决办法：</p>
+<p class="wp-block-paragraph">一、使用人工语言或者感觉来描述</p>
+<p class="wp-block-paragraph">二、使用纯粹的概念当载体</p>
+<p class="wp-block-paragraph">前面有说，tulpa语（内部语言）是所有语言与感觉的元语言，所以只要是语言与感觉能表达的东西，tulpa语都能表达。从感觉又可延伸到案例四。</p>
+<p class="wp-block-paragraph">案例四</p>
+<p class="wp-block-paragraph">打球时有所谓的手感，想把这种手感告诉别人，却举步维艰，完全不知怎么表达，只能手把手教导别人。</p>
+<p class="wp-block-paragraph">手感，或者说是「感觉」，是极其复杂的，就算是目前的电脑，也非常难以完全模拟那种感觉，这也可以推导出一个概念：tulpa语能够表达感觉与情绪，这又与案例一的「情感波动」相对应。</p>
+<p class="wp-block-paragraph">1-3、和tulpa的关系<br/><br/>本节将专门讲述内语言与tulpa语的差别，这也是为何tulpa语这分类会存在的最大意义。</p>
+<p class="wp-block-paragraph">估计各位看官都瞭解啥是tulpa语了吧～……不了解！？那也没关系，多看几次就会懂了喵。这节是这篇教程最重要的部分，因为这节与我们所爱的tulpa关联最大。让我们开始吧！</p>
+<p class="wp-block-paragraph">定义那边有说过，tulpa语和内语言，一个是以tulpa为对象，一个是以自己为对象。我们人类的科技尚未进步到能够以脑电波交流的程度，所以这种语言要嘛对自己，要嘛就是对tulpa——反正都是在一颗脑袋裏的东西。</p>
+<p class="wp-block-paragraph">tulpa本质上是一种人格，这点在蛮多的创造教程裏都有提到，既然是独立于宿主外的人格，那么便可以透过对人格的定义知道——tulpa有着自己独特的思维。所以并不需要担心tulpa语会让tulpa与宿主「融合」或什么的，那些都是玄学的事了。回到人格与思维的这个话题上思考，我们可以推论，既然tulpa的思维与宿主不一样，那么思维的流动方式——或者说是思路，绝对与宿主不同，这也能为tulpa未来的发展提供另一种可能……等等我没听懂思路这地方！这么说好了，就象是莎士比亚与普通人，他们都用英文，但是写出来的东西却是不同的，这是最形象的比喻。</p>
+<p class="wp-block-paragraph">有没有过这种感觉：脑袋在思索时，抽象的、情绪的、感觉的，许许多多的信息都在一瞬间「光速」的解决或者流动着……会出现这种现象是因为tulpa语有一种与自然语言不同的地方，也就是说：tulpa语是网状、能够达到平面或者立体式的思考。自然语言无法——至少声音无法——达到二维或者三维的思考方式，这是硬体限制。由这我们可以知道，tulpa语因其载体的提升，而比自然语言有更高的灵活性，这代表着什么？我们可以利用tulpa语同时和多个tulpa交流，并且因为思路不一，我们可以透过tulpa同时从不同角度认识事物、理解事物。</p>
+<p class="wp-block-paragraph">以上这些便是tulpa语在tulpa间交流上的关系，另外就是与幻境和tulpa形象的关系——这些与tulpa也是关联极大。tulpa语是一种元语言，感觉与情绪都可用它表达，这意味着可以透过tulpa语作为蓝图创造幻境与tulpa的身体——只要将其与描绘搭配的话。</p>
+<p class="wp-block-paragraph">二、原理</p>
+<p class="wp-block-paragraph">2-1、可能的生物学基础</p>
+<p class="wp-block-paragraph">现在科学界的众多的学科组成了认知科学，并想破解思维与语言等等的认知功能——是的！就是想要搞清楚思维，透过认知科学的成果，便可以极大的提升tulpa这门学科？的完善性。而成果是什么？碍于作者自身的能力，我只能引用一些百科相关条目的看法而已，不严谨请见谅。 </p>
+<p class="wp-block-paragraph">就算是拥有丰富资源的科学家，他们对于这种高级的认知功能也是收获极小，学术界间有达成这样一个共识：<br/> 「關於人類的心靈，神經科學界已經達成的共識是，人的心靈是神精网路中信息傳遞過程的涌现性質。」——维基。依此推论，tulpa语可能就是以一个一个的概念来对应一个一个的神经组，当这些神经组节点以不同的组合（思维），按照不同的顺序或者同时搭配的话，tulpa语就产生了。不管是tulpa语还是什么感觉，全部都是神经元组们的冲动导致的涌现而已。</p>
+<p class="wp-block-paragraph">
+
+2-2、tulpa语的载体与语法</p>
+<p class="wp-block-paragraph">如果有看上下文，就会知道，本节名称就是指所谓的概念，或许还包含了感觉。在这会比较详细地介绍这些tulpa语的载体。</p>
+<p class="wp-block-paragraph">概念</p>
+<p class="wp-block-paragraph">「概念是抽象的、普遍的想法，是充當指明實體、事件或关系的范畴或类的实体。」这是维基对概念的定义。</p>
+<p class="wp-block-paragraph">由上可知，概念因为会指明事件或实体，所以是「实」的，而也会指明与其他概念的关系——以最形象的说法来说，概念就象是拼图一样。但是拼图还不能完善描述概念的特征，用另一个角度说，概念又像俄罗斯套娃——小概念能组成大概念，大概念又能组成更高的概念。</p>
+<p class="wp-block-paragraph">感觉</p>
+<p class="wp-block-paragraph">前面有说过，感觉对于tulpa语来说就像是副词，会对概念这个主要部分产生限定的作用，我们知道，思维会对外在事物进行分析，以获取其概念，但是也可用一件特定事物来指代一个概念，一般称为「栗子」。</p>
+<p class="wp-block-paragraph">用符号化表示就是：概念&lt;-&gt;感觉</p>
+<p class="wp-block-paragraph">而感觉可以发现那个「特定事物」，所以感觉具有限定概念的功能。</p>
+<p class="wp-block-paragraph">思维</p>
+<p class="wp-block-paragraph">如果说概念是「实」，那么思维就是「虚」，思维既是tulpa语的语法，也是tulpa语的主要动力与泉源，为何这么说？因为思维具有创造概念的功能，也有分解、组合概念的功能，熟练的操纵思维便可拥有良好的创造力。</p>
+<p class="wp-block-paragraph">2-3、为何tulpa会使用tulpa语</p>
+<p class="wp-block-paragraph">tulpa是一种人格，它拥有自己的思维（详见人格定义），所以在习得语言之前，或者无法用语言表达一个概念流的时候，tulpa就会自动的使用tulpa语这种元语言，这也是为何创造前期会有情感波动的最根本原因。至于使用tulpa语表达抽象信息，则只能出现在tulpa成熟的时候，这也可以与「创造中期」这个时间相对应。<br/><br/>三、未来的发展</p>
+<p class="wp-block-paragraph">3-1、改善与tulpa沟通的效率</p>
+<p class="wp-block-paragraph">普通人大多时候会使用自然语言来表达自己的想法，不管是现实还是心裏都是如此。少部分人会使用图象或者数学符号来表达与创造想法，这使得他们能突破自然语言的障碍。</p>
+<p class="wp-block-paragraph">因为使用概念为载体，所以tulpa语有着其他语言望尘莫及的灵活性，但是这种语言也因为其载体而无法应用在现实上，这并不需要气馁，事实上，对其他人的限制，并不代表对tulpa的限制。我们并不需要连与tulpa沟通都使用「说」的方式，不如直接使用tulpa语，这有几个优点：</p>
+<p class="wp-block-paragraph">1、对话效率极大的增加。用中文表达需要一页，用tulpa语表达只需要一秒。</p>
+<p class="wp-block-paragraph">2、摆脱自然语言的线性模式，实现跳跃性的思考，让tulpa也能与宿主合作。</p>
+<p class="wp-block-paragraph">3、利用tulpa语并行思考的特点，实施多t联机，同时从不同角度剖析事物。</p>
+<p class="wp-block-paragraph">4、利用并行思考，解决与多隻t说话时，那混乱的感觉。</p>
+<p class="wp-block-paragraph">5、透过告诉思考，顺带提升描绘的效率。</p>
+<p class="wp-block-paragraph">但是也有其缺点，其中最大的缺点就是宿主将会无法听见tulpa那美妙的声音。</p>
+<p class="wp-block-paragraph">以上便基本介绍完这神秘的tulpa语了，tulpa还是萌芽期，需要圈子不断的努力，这样tulpa这个领域才不会渐渐凋零，希望读者能够继续钻研tulpa和tulpa语，谢谢阅读。<br/></p>
+</div></article>
+<nav class="nav"><a href="post-369.html"><span>← 更早</span>描繪理論</a><a href="post-428.html" style="text-align:right"><span>更新 →</span>对话的话题参考</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

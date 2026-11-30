@@ -1,0 +1,192 @@
+<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>搜索 · TULPA之家 离线存档</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f3f5;color:#333;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;font-size:16px;line-height:1.75}
+a{color:#1d87c4;text-decoration:none}
+a:hover{text-decoration:underline}
+header{background:#fff;border-bottom:1px solid #e5e5e5;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:10}
+.brand{font-size:26px;font-weight:600;color:#1b6fc4;letter-spacing:.5px}
+.icons{display:flex;gap:10px}
+.icon{width:42px;height:42px;background:#f3f3f3;border:0;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#444;cursor:pointer}
+.icon:hover{background:#e9e9e9}
+#nav{display:none;position:absolute;right:22px;top:60px;max-height:70vh;overflow-y:auto;background:#fff;border:1px solid #ddd;box-shadow:0 4px 14px rgba(0,0,0,.12);padding:8px 0;min-width:170px}
+#nav a{display:block;padding:8px 18px;font-size:15px;color:#333}
+#nav a:hover{background:#f5f8fb;text-decoration:none}
+.wrap{max-width:780px;margin:18px auto 40px;padding:0 12px}
+.card{background:#fff;border:1px solid #e3e3e3;border-radius:2px}
+.pad{padding:22px 28px}
+h2{font-size:25px;font-weight:500;color:#333;margin:0 0 18px}
+h3{font-size:20px;font-weight:500;color:#444;margin:26px 0 10px}
+p{margin:12px 0}
+.meta{display:flex;align-items:center;gap:22px;color:#909090;font-size:14px;padding:12px 0;border-top:1px solid #eee;border-bottom:1px solid #eee;margin-bottom:18px}
+.sep{height:5px;background:#d9d9d9;margin:0;border:0}
+.date{color:#555;font-size:15px;margin-left:2px}
+.post-row{margin:7px 0;line-height:1.85}
+.post-row.pinned{margin:14px 0 18px}
+.post-row.pinned a{font-size:22px;font-weight:700;color:#1779b8}
+.post-row a{font-size:16px}
+.widget{background:#fff;border:1px solid #e3e3e3;margin:16px 12px}
+.widget h2{font-size:18px;margin:0;padding:12px 18px;background:#fafafa;border-bottom:1px solid #eee}
+.widget ul{list-style:none;margin:0;padding:0}
+.widget li{border-bottom:1px solid #eee;padding:9px 18px;font-size:15px}
+.widget li:last-child{border-bottom:0}
+.cnt{color:#999;font-size:14px}
+.search{display:flex;gap:8px;padding:14px 16px}
+.search input{flex:1;padding:9px 12px;border:1px solid #ccc;font-size:15px;outline:none}
+.search button{background:#1e88c8;color:#fff;border:0;padding:0 20px;font-size:15px;cursor:pointer}
+.hint{color:#888;font-size:13px;padding:0 16px 14px}
+.topsearch{display:none;background:#f6f6f6;border-bottom:1px solid #e5e5e5;padding:9px 16px}
+.topsearch form{display:flex;gap:8px;max-width:780px;margin:0 auto;align-items:center}
+.topsearch .tsico{font-size:18px;color:#888}
+.topsearch input{flex:1;min-width:0;padding:8px 10px;border:1px solid #ddd;background:#fff;font-size:15px;outline:none}
+.topsearch button{background:#1e88c8;color:#fff;border:0;padding:8px 18px;font-size:15px;cursor:pointer}
+.ts-count{color:#888;font-size:13px;margin:0 0 12px}
+.small{font-size:15px}
+.red{color:#c62828}
+.blue{color:#1d87c4}
+@media(max-width:600px){.pad{padding:18px 18px}h2{font-size:22px}.brand{font-size:22px}.post-row a{font-size:15px}.post-row.pinned a{font-size:19px}}
+
+.searchbox{background:#fff;border:1px solid #e3e3e3;padding:14px 18px;display:flex;gap:8px;margin-bottom:12px}
+.searchbox .tsico{font-size:20px;color:#888;align-self:center}
+.searchbox input{flex:1;min-width:0;padding:9px 12px;border:1px solid #ccc;font-size:16px;outline:none}
+.searchbox button{background:#1e88c8;color:#fff;border:0;padding:0 22px;font-size:15px;cursor:pointer}
+.searchtitle{font-size:26px;font-weight:500;color:#222;margin:0 0 4px}
+.searchtip{color:#888;font-size:13px;margin:0 0 4px}
+.result-entry{background:#fff;border:1px solid #e3e3e3;padding:20px 24px;margin-bottom:14px}
+.result-entry h2{font-size:22px;font-weight:500;margin:0 0 8px}
+.result-entry .score{color:#999;font-size:12px;font-weight:normal;margin-left:8px}
+.snippet{color:#555;font-size:15px;line-height:1.9;margin:6px 0}
+.snippet mark{background:#fff2a8;color:#b26a00;padding:0 2px}
+.result-entry .continue{display:inline-block;margin-top:6px;font-size:15px}
+.result-entry .toggle{display:inline-block;margin-top:6px;margin-left:14px;font-size:14px;color:#1d87c4;cursor:pointer}
+.fulltext{display:none;margin-top:12px;padding:14px 16px;background:#fafafa;border:1px solid #eee;font-size:15px;line-height:1.95;white-space:pre-wrap;max-height:520px;overflow:auto}
+.fulltext.on{display:block}
+.result-entry .postmeta{color:#999;font-size:13px;margin-top:12px;padding-top:10px;border-top:1px solid #eee;line-height:2}
+.result-entry .postmeta a{color:#1d87c4;font-size:13px}
+.noresult{background:#fff;border:1px solid #e3e3e3;padding:24px;color:#777}
+.loading{color:#888;padding:16px}
+@media(max-width:600px){.searchtitle{font-size:21px}.result-entry h2{font-size:19px}.result-entry{padding:16px}}
+</style></head><body>
+<header><div class="brand">Tulpa之家(离线存档)</div><div class="icons"><button class="icon" id="menu" aria-label="目录">☰</button><button class="icon" id="searchIcon" aria-label="搜索">🔍</button></div>
+<nav id="nav"><a href="index.html">返回首页</a><a href="guide.html">教程</a><a href="deploy-help.html">恢复网站说明</a></nav></header>
+<div id="topsearch" class="topsearch"><form id="topform"><span class="tsico">🔍</span><input id="tsq" type="search" placeholder="搜索正文任意内容…" autocomplete="off"><button type="submit">搜索</button></form></div>
+<script>
+document.getElementById('menu').onclick=(e)=>{e.stopPropagation();const n=document.getElementById('nav');n.style.display=(n.style.display==='block'?'none':'block');document.getElementById('topsearch').style.display='none';};
+document.getElementById('searchIcon').onclick=(e)=>{e.stopPropagation();const t=document.getElementById('topsearch');t.style.display=t.style.display==='block'?'none':'block';document.getElementById('nav').style.display='none';if(t.style.display==='block')document.getElementById('tsq').focus();};
+document.getElementById('topform').onsubmit=(e)=>{e.preventDefault();const v=document.getElementById('tsq').value.trim();if(v)location.href='search.html?q='+encodeURIComponent(v);};
+</script>
+<div class="wrap">
+<div class="card pad" style="padding-bottom:10px"><h2 class="searchtitle" id="stitle">搜索</h2><p class="searchtip">可输入标题或正文中的任意一段话，全文检索 96 篇文章</p></div>
+<div class="searchbox"><span class="tsico">🔍</span><input id="q2" type="search" placeholder="输入一段话或关键词…" autocomplete="off"><button id="go2">搜索</button></div>
+<div id="results"><div class="loading">正在加载全文索引…</div></div>
+<div class="widget" id="cats"><h2>分类</h2><ul><li><a href="guide.html">Tulpa 教程</a> <span class="cnt">(42)</span></li><li><a href="cat-intro.html">入门 / 普及类</a> <span class="cnt">(31)</span></li><li><a href="cat-others.html">其他教程</a> <span class="cnt">(11)</span></li><li><a href="cat-narration.html">叙述 / 对话类</a> <span class="cnt">(9)</span></li><li><a href="cat-visualization.html">描绘 / 投影类</a> <span class="cnt">(9)</span></li><li><a href="cat-possession.html">附体 / 交换类</a> <span class="cnt">(12)</span></li><li><a href="cat-tupper.html">Tulpa 花名册</a> <span class="cnt">(3)</span></li><li><a href="cat-web-guide.html">不知道看哪个就请点这里</a> <span class="cnt">(3)</span></li><li><a href="cat-archived.html">归档</a> <span class="cnt">(1)</span></li><li><a href="cat-zatan.html">杂谈</a> <span class="cnt">(23)</span></li><li><a href="cat-thesis.html">论文文献</a> <span class="cnt">(3)</span></li></ul></div>
+</div>
+<script src="search-data.js"></script>
+<script>
+const CATS = {"Tulpa 教程": "guide.html", "入门 / 普及类": "cat-intro.html", "其他教程": "cat-others.html", "叙述 / 对话类": "cat-narration.html", "描绘 / 投影类": "cat-visualization.html", "附体 / 交换类": "cat-possession.html", "Tulpa 花名册": "cat-tupper.html", "不知道看哪个就请点这里": "cat-web-guide.html", "归档": "cat-archived.html", "杂谈": "cat-zatan.html", "论文文献": "cat-thesis.html"};
+function params(){const o={};location.search.slice(1).split('&').forEach(kv=>{if(!kv)return;const [k,v]=kv.split('=');o[k]=decodeURIComponent((v||'').replace(/\+/g,' '));});return o;}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function tokens(kw){
+  const raw=kw.toLowerCase().replace(/[，。！？、；：（）【】\[\]《》“”‘’…—\-—\s]+/g,' ').trim();
+  const out=new Set();
+  raw.split(/\s+/).filter(Boolean).forEach(t=>{
+    out.add(t);
+    if(t.length>3){for(let n=2;n<=4;n++){for(let i=0;i+n<=t.length;i++)out.add(t.slice(i,i+n));}}
+    else if(t.length===3){out.add(t.slice(0,2));out.add(t.slice(1,2));}
+  });
+  return Array.from(out).filter(t=>t.length>=1);
+}
+function cleanLines(text){
+  const out=[];
+  (text||'').split('\n').forEach(s=>{
+    s=s.trim();
+    if(s.length<2)return;
+    if(/^[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(s))return; // emoji 元信息行
+    if(/^本文目录/.test(s))return;                                  // 目录标题
+    if(/^By[^\s]{2,}/.test(s)&&s.length<40)return;                  // 作者行
+    if(/^\d{4}-\d{1,2}-\d{1,2}$/.test(s))return;                    // 纯日期行
+    out.push(s);
+  });
+  return out;
+}
+function markHTML(frag, uniq){
+  let safe=esc(frag);
+  for(const t of uniq){
+    if(!t||t.length<2)continue;
+    const re=new RegExp(esc(t).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g');
+    safe=safe.replace(re,m=>'<mark>'+m+'</mark>');
+  }
+  safe=safe.replace(/<mark>(<mark>[^<]*<\/mark>)+<\/mark>/g,m=>m.replace(/<\/?mark>/g,''));
+  return safe;
+}
+function snippet(text, toks){
+  const lines=cleanLines(text);
+  if(!lines.length)return '';
+  const uniq=toks.slice().sort((a,b)=>b.length-a.length).slice(0,40);
+  // 选命中最密集、信息量最大的行作为摘要主体
+  let best=0,bestScore=-1;
+  lines.forEach((ln,i)=>{
+    const low=ln.toLowerCase();let sc=0;
+    for(const t of uniq){if(!t||t.length<2)continue;
+      let pos=0;while((pos=low.indexOf(t,pos))>=0){sc+=t.length;pos+=t.length;}}
+    sc=sc*(1+Math.min(ln.length,120)/120); // 长段落加权，目录式短行自然降权
+    if(sc>bestScore){bestScore=sc;best=i;}
+  });
+  let frag=lines[best];
+  if(frag.length<60&&lines[best+1])frag+=' '+lines[best+1];
+  if(frag.length<80&&lines[best+2])frag+=' '+lines[best+2];
+  if(frag.length>240)frag=frag.slice(0,240)+'…';
+  return markHTML(frag,uniq);
+}
+function cleanFull(text){return cleanLines(text).join('\n');}
+function run(){
+  const kw=(document.getElementById('q2').value||'').trim();
+  document.getElementById('stitle').textContent='搜索：'+kw;
+  document.title='搜索：'+kw+' · TULPA之家';
+  const box=document.getElementById('results');
+  if(!kw){box.innerHTML='<div class="noresult">请输入要搜索的内容（标题或正文中的一段话）。</div>';return;}
+  const DATA=window.SEARCH_DATA||[];
+  if(!DATA.length){box.innerHTML='<div class="noresult">全文索引未加载，请确认 search-data.js 与本页面在同一目录。</div>';return;}
+  const toks=tokens(kw);
+  // 长片段（>=4字）作为强信号：整段话里这类片段最多
+  const strong=toks.filter(w=>w.length>=4);
+  const scored=DATA.map(x=>{
+    const t=(x.title||'').toLowerCase(), txt=(x.text||'').toLowerCase(), cats=(x.cats||[]).join(' ').toLowerCase();
+    let score=0, hit=0, strongHit=0;
+    for(const w of toks){
+      const inT=t.indexOf(w)>=0, inC=cats.indexOf(w)>=0, inX=txt.indexOf(w)>=0;
+      if(!(inT||inC||inX))continue;
+      const weight=w.length>=4?6:(w.length===3?3:1);
+      if(inT){score+=weight*4;hit++;if(w.length>=4)strongHit++;}
+      else if(inC){score+=weight*2;hit++;}
+      else {score+=weight;hit++;if(w.length>=4)strongHit++;}
+    }
+    // 整段话连续出现在正文里，额外加分
+    const fullKw=kw.replace(/[，。！？、；：（）【】\[\]《》“”‘’…—\-\s]+/g,'').toLowerCase();
+    if(fullKw.length>=6 && txt.indexOf(fullKw)>=0)score+=500;
+    return {x,score,hit,strongHit};
+  }).filter(o=>o.hit>0 && (strong.length===0||o.strongHit>=Math.min(2,strong.length))).sort((a,b)=>b.score-a.score);
+  if(!scored.length){box.innerHTML='<div class="noresult">没有找到匹配的文章，换个说法或关键词试试。</div>';return;}
+  box.innerHTML='<div class="searchtip" style="margin-bottom:10px">找到 '+scored.length+' 篇相关文章（按相关度排序）</div>'+scored.map((o,idx)=>{
+    const x=o.x;
+    const cats=(x.cats||[]).map(c=>'<a href="'+(CATS[c]||'index.html')+'">'+esc(c)+'</a>').join(', ');
+    const rel=o.score>=30?'高度相关':(o.score>=10?'相关':'弱相关');
+    return '<div class="result-entry"><h2><a href="'+x.file+'">'+esc(x.title)+'</a><span class="score">'+rel+'</span></h2>'+
+      '<div class="snippet">'+snippet(x.text,toks)+'</div>'+
+      '<a class="continue" href="'+x.file+'">阅读完整文章 →</a>'+
+      '<span class="toggle" data-i="'+idx+'">展开全文</span>'+
+      '<div class="fulltext" id="ft'+idx+'">'+esc(cleanFull(x.text))+'</div>'+
+      '<div class="postmeta">发表于：'+x.date+'　作者：　分类：'+(cats||'未分类')+'</div></div>';
+  }).join('');
+  box.querySelectorAll('.toggle').forEach(b=>b.onclick=()=>{
+    const el=document.getElementById('ft'+b.dataset.i);
+    const on=el.classList.toggle('on');
+    b.textContent=on?'收起全文':'展开全文';
+  });
+}
+const kw0=(params().q||'').trim();
+document.getElementById('q2').value=kw0;
+if(window.SEARCH_DATA){run();}else{window.addEventListener('load',run);}
+document.getElementById('go2').onclick=run;
+document.getElementById('q2').addEventListener('keydown',e=>{if(e.key==='Enter')run();});
+</script></body></html>

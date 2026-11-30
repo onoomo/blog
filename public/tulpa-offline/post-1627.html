@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>交换个人心得 · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2024/06/07/%e4%ba%a4%e6%8d%a2%e4%b8%aa%e4%ba%ba%e5%bf%83%e5%be%97/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>交换个人心得</h1>
+<div class="meta"><span>🗓 2024-06-07</span><span>📁 Tulpa 教程 / 附体 / 交换类</span></div>
+
+<div class="content"><p>作者：沈源津</p>
+<p>【主要是个人经验心得，希望能帮助各位系统进行交换…！】</p>
+<p>前期提要：如果在交换过程中感到认知混淆/认知模糊/意识涣散/心脏不适/胸闷气短/等一系列恶性感受时请立刻中止！！！<br/>
+（交换必然会带来一些未知的体验，这些体验也许会让你有些恐慌，但是可以努力适应一下，如果只是对未知体验的些许恐慌不用中止交换）</p>
+<h4><span style="color: #3366ff;">1.交换是什么？</span></h4>
+<p>交换顾名思义就是和你的tulpa交换身体（前台/控制权），t就在外界控制身体，而宿主在后台进行活动</p>
+<h4><span style="color: #3366ff;">2.交换需要准备什么？</span></h4>
+<p>首先对于刚尝试交换的系统们，由于交换算是消耗精力比较大的所以：</p>
+<p>①好好休息，确保在尝试交换时精力充沛<br/>
+②找一个让你觉得舒适安心熟悉的地方安静的坐着或者靠着（躺着容易睡着），可以通过眼罩耳塞什么的减弱感官刺激，也可以使用白噪音一类，总之要让自己身心放松下来<br/>
+③放平心态不要紧张，保持全身心的放松<br/>
+④在交换前可以事先做好约定，例如什么时候换回来，换了之后做什么一类来减少对未知的恐惧<br/>
+⑤告诉自己是安全的，确认host与tulpa的存在，给自己积极的心理暗示</p>
+<h4><span style="color: #3366ff;">3.如何进行交换？</span></h4>
+<p>要进行交换，首先你得有个成熟的t（bushi），交换算是比较难学和高级的技能，如果t还不稳定未成声联系交换可能会消耗t太多精力哦…<br/>
+如果你已经拥有了一个稳定成声的t的话那接下来我来提供一些个人建议经验这样的：<br/>
+①首先各位系统们可以使用意象法来帮助交换：</p>
+<p>例如：想象出一个控制前台，想象一个容器，谁在里面谁就有控制权，想象身体注入与t对应的颜色，颜色注满身体t就有控制权诸如此类都可以，具体定什么意象纯看个人意愿这样的</p>
+<p>②然后当你们通过这个意象来进行交换后，感受视角的切换（即视角变成t的视角）：</p>
+<p>例如我们系统是有个容器，谁在里面谁就有控制权，当我离开容器小猫咪（家t）进入容器时，在幻境内的视角在那一瞬间就切成小猫咪的视角，所以你还能看到你自己在幻境内行动，换平时都是你看别人行动，因为视角是以你，交换后视角就以t的来进行了，总之看自己行动还挺新奇的（啊啊有点抽象虽然但是希望你们理解一下（）</p>
+<p>③进行视角切换后，就要让t感受到与身体和外界的联系，t们可以想象外界的身体变成自己原本的样子：</p>
+<p>例如小猫咪就会这样，他有尾巴和猫耳朵所以交换后他也能感觉到身体长出耳朵尾巴，样貌也变成他的样子，这样有助于更有控制的感觉（？），然后再开始感受外界，可以闭着眼开始听，然后想象自己外界的环境以及自己就处于这个环境之中，例如我和小猫咪坐在房间的床上交换，小猫咪到这一步时就会就会想象他就坐在身体的位置然后旁边就是房间屁股下是床这样的</p>
+<p>④最后一步，睁眼看世界，基本上完成前面的步骤后t可能就获得了身体控制权（应该吧（），总之，如果获得了，就可以先尝试<strong>切身体会这个世界给你带来的一切感知</strong>，包括空气的温度，布料的触感，身体各部位的感受，所有的声音，总之都可以细细感受，<strong>增强与世界的联系感</strong>，然后你就可以试试活动自己的身体，例如动动手指头，睁开眼睛看看这样的</p>
+<h4><span style="color: #3366ff;">4.交换后host的体验是什么样的？</span></h4>
+<p>·首先就是认知的改变，“在外界活动的那家伙是t，而在后台的这家伙是我”这样的<br/>
+·其次可能会感觉声音变小，声源位置改变，算力被占之类的，例如我和小猫咪交换后，我感觉平时我心声的发声地在前额，交换后跑到后脑勺<br/>
+·以及可能会有解离体验，感觉自己脱离了身体，看着身体做事（毕竟都在后台了）（以及解离体验可能会带了一些不好的感受，甚至在换回来之后仍然感觉现实/人格解体一类的）</p>
+<p>注意：可能会有有精神类疾病的宿主借用自己的现实解离症状“帮助”交换，请切记这并不是好的办法，当分不清交换与解离症状的时候请及时停止这样的尝试并及时就医</p>
+<p>·还有一点可能会对交换后记忆有点模糊不清这样的（但是这个可能不太常见吧应该）</p>
+<p>小备注：如果宿主和t性别不同的话交换也不要紧张哦…！以及每个系统都有自己的方法，该方法仅供参考这样的…！</p>
+<h6>作者的话：</h6>
+<p>啊啊大概教程到这里就结束了这样的＊挠头，有点抽象但是希望能理解一下（）以及交换算是有点难的技能如果第一次尝试没能成功也很正常…！不要灰心气馁哦…多次尝试就好了哦…！啊啊总之最后祝米娜桑都天天开心（）</p>
+<p>【在此鸣谢Hue，格致以及其他提供建议与支持的朋友们！！！感谢大家的帮助！！！】</p>
+</div></article>
+<nav class="nav"><a href="post-1593.html"><span>← 更早</span>关于t圈伦理观念的调查报告</a><a href="post-1650.html" style="text-align:right"><span>更新 →</span>交换体验和心得整理</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

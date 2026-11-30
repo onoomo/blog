@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>叙述 / 对话类 · TULPA之家 离线存档</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f3f5;color:#333;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;font-size:16px;line-height:1.75}
+a{color:#1d87c4;text-decoration:none}
+a:hover{text-decoration:underline}
+header{background:#fff;border-bottom:1px solid #e5e5e5;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:10}
+.brand{font-size:26px;font-weight:600;color:#1b6fc4;letter-spacing:.5px}
+.icons{display:flex;gap:10px}
+.icon{width:42px;height:42px;background:#f3f3f3;border:0;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#444;cursor:pointer}
+.icon:hover{background:#e9e9e9}
+#nav{display:none;position:absolute;right:22px;top:60px;max-height:70vh;overflow-y:auto;background:#fff;border:1px solid #ddd;box-shadow:0 4px 14px rgba(0,0,0,.12);padding:8px 0;min-width:170px}
+#nav a{display:block;padding:8px 18px;font-size:15px;color:#333}
+#nav a:hover{background:#f5f8fb;text-decoration:none}
+.wrap{max-width:780px;margin:18px auto 40px;padding:0 12px}
+.card{background:#fff;border:1px solid #e3e3e3;border-radius:2px}
+.pad{padding:22px 28px}
+h2{font-size:25px;font-weight:500;color:#333;margin:0 0 18px}
+h3{font-size:20px;font-weight:500;color:#444;margin:26px 0 10px}
+p{margin:12px 0}
+.meta{display:flex;align-items:center;gap:22px;color:#909090;font-size:14px;padding:12px 0;border-top:1px solid #eee;border-bottom:1px solid #eee;margin-bottom:18px}
+.sep{height:5px;background:#d9d9d9;margin:0;border:0}
+.date{color:#555;font-size:15px;margin-left:2px}
+.post-row{margin:7px 0;line-height:1.85}
+.post-row.pinned{margin:14px 0 18px}
+.post-row.pinned a{font-size:22px;font-weight:700;color:#1779b8}
+.post-row a{font-size:16px}
+.widget{background:#fff;border:1px solid #e3e3e3;margin:16px 12px}
+.widget h2{font-size:18px;margin:0;padding:12px 18px;background:#fafafa;border-bottom:1px solid #eee}
+.widget ul{list-style:none;margin:0;padding:0}
+.widget li{border-bottom:1px solid #eee;padding:9px 18px;font-size:15px}
+.widget li:last-child{border-bottom:0}
+.cnt{color:#999;font-size:14px}
+.search{display:flex;gap:8px;padding:14px 16px}
+.search input{flex:1;padding:9px 12px;border:1px solid #ccc;font-size:15px;outline:none}
+.search button{background:#1e88c8;color:#fff;border:0;padding:0 20px;font-size:15px;cursor:pointer}
+.hint{color:#888;font-size:13px;padding:0 16px 14px}
+.topsearch{display:none;background:#f6f6f6;border-bottom:1px solid #e5e5e5;padding:9px 16px}
+.topsearch form{display:flex;gap:8px;max-width:780px;margin:0 auto;align-items:center}
+.topsearch .tsico{font-size:18px;color:#888}
+.topsearch input{flex:1;min-width:0;padding:8px 10px;border:1px solid #ddd;background:#fff;font-size:15px;outline:none}
+.topsearch button{background:#1e88c8;color:#fff;border:0;padding:8px 18px;font-size:15px;cursor:pointer}
+.ts-count{color:#888;font-size:13px;margin:0 0 12px}
+.small{font-size:15px}
+.red{color:#c62828}
+.blue{color:#1d87c4}
+@media(max-width:600px){.pad{padding:18px 18px}h2{font-size:22px}.brand{font-size:22px}.post-row a{font-size:15px}.post-row.pinned a{font-size:19px}}
+
+.entry{background:#fff;border:1px solid #e3e3e3;padding:20px 24px;margin-bottom:14px}
+.entry h2{font-size:22px;font-weight:600;margin:0 0 10px}
+.entry .excerpt{color:#555;font-size:15px;line-height:1.85}
+.entry .continue{display:inline-block;margin-top:8px;font-size:15px}
+.entry .postmeta{color:#999;font-size:13px;margin-top:12px;padding-top:10px;border-top:1px solid #eee}
+.entry .postmeta a{color:#1d87c4;font-size:13px}
+.note{background:#fff;border:1px solid #e3e3e3;padding:18px 24px;margin-bottom:16px;color:#444}
+.pager{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:22px 0}
+.pager button{border:1px solid #ccc;background:#fff;color:#1d87c4;padding:6px 12px;font-size:14px;cursor:pointer}
+.pager button.cur{background:#1e88c8;color:#fff;border-color:#1e88c8}
+.catnav{background:#fff;border:1px solid #e3e3e3;padding:12px 18px;margin-bottom:16px;font-size:14px;line-height:1.9}
+.catnav b{color:#555}
+.catnav a{display:inline-block;margin-right:14px;color:#1d87c4}
+</style></head><body>
+<header><div class="brand">Tulpa之家(离线存档)</div><div class="icons"><button class="icon" id="menu" aria-label="目录">☰</button><a class="icon" href="index.html" aria-label="首页">⌂</a></div>
+<nav id="nav"><a href="index.html">返回首页</a><a href="guide.html">教程</a><a href="deploy-help.html">恢复网站说明</a></nav></header>
+<script>document.getElementById('menu').onclick=()=>document.getElementById('nav').style.display=(document.getElementById('nav').style.display==='block'?'none':'block');</script>
+<div class="wrap"><div class="card pad">
+<h2>叙述 / 对话类</h2>
+<div class="meta"><span>类别</span><span><a href="index.html">订阅</a></span></div>
+
+</div>
+<div class="catnav"><b>分类导航：</b><a href="guide.html">Tulpa 教程</a><a href="cat-intro.html">入门 / 普及类</a><a href="cat-others.html">其他教程</a><a href="cat-narration.html">叙述 / 对话类</a><a href="cat-visualization.html">描绘 / 投影类</a><a href="cat-possession.html">附体 / 交换类</a><a href="cat-tupper.html">Tulpa 花名册</a><a href="cat-web-guide.html">不知道看哪个就请点这里</a><a href="cat-archived.html">归档</a><a href="cat-zatan.html">杂谈</a><a href="cat-thesis.html">论文文献</a></div>
+<div id="entries"></div>
+<div class="pager" id="pager"></div>
+</div>
+<script>
+const DATA = [{"title": "Tulpamancy新手指南：用“默认”实现去焦虑化", "file": "post-2163.html", "excerpt": "署名SA：Wizards 前言 观前须知：本文所述方法与视角仅适用于心理健康、心智成熟的实践者，如以…", "date": "2026-11-29", "cats": ["入门 / 普及类", "叙述 / 对话类"]}, {"title": "所谓脑补，真的存在么", "file": "post-2100.html", "excerpt": "作者：星墨与月墨 前言 “这究竟是 TA 的回应，还是仅仅是脑补呢？”这是太多 h 都提出过至少一次…", "date": "2026-9-18", "cats": ["Tulpa 教程", "其他教程", "叙述 / 对话类"]}, {"title": "对话以外的塑造方法", "file": "post-1820.html", "excerpt": "作者：Frank（Rose） 修改：空（*万象）、明（*万象）、王也（*鸢语系统）、㳃竹（*鸢语系统…", "date": "2025-3-8", "cats": ["入门 / 普及类", "叙述 / 对话类"]}, {"title": "Tulpa成声/表达练习", "file": "post-1665.html", "excerpt": "著：Indigo Felight 译：星端系统 编辑/润色：知见障 原文链接： https://co…", "date": "2024-6-22", "cats": ["叙述 / 对话类"]}, {"title": "从体感出发——如何判断声音_内容是否是t说话", "file": "post-1438.html", "excerpt": "by 沐霖 【此教程创作契机源于一位身上发生‘由于误把t的声音误以为是自己自言自语，导致把t整整无视…", "date": "2023-10-9", "cats": ["Tulpa 教程", "叙述 / 对话类"]}, {"title": "对话的话题参考", "file": "post-428.html", "excerpt": "（作者：为人）1、对tulpa： 你对图帕的理解； 你眼中的图帕在人们生活中扮演什么，为什么这么想；…", "date": "2019-11-5", "cats": ["Tulpa 教程", "叙述 / 对话类"]}, {"title": "獻給各位宿主的教程——如何感知Tulpa", "file": "post-362.html", "excerpt": "作者：JOAL（Tulpa） 轉達者：G + 3（宿主） 譯者：萌之小羊駝 譯者的話：有鑑於圈子裡存…", "date": "2019-1-28", "cats": ["Tulpa 教程", "叙述 / 对话类"]}, {"title": "Schlondark的叙事教程", "file": "post-112.html", "excerpt": "译者：dasfagd@126.com(544851330) （注：粗体文字为译文） Schlonda…", "date": "2018-4-6", "cats": ["Tulpa 教程", "叙述 / 对话类"]}, {"title": "一些叙述教程", "file": "post-35.html", "excerpt": "原文：https://community.tulpa.info/thread-narration-a…", "date": "2018-4-6", "cats": ["Tulpa 教程", "叙述 / 对话类"]}];
+const PER = 10;
+let page = 1;
+const pages = Math.ceil(DATA.length / PER);
+function render() {
+  const box = document.getElementById('entries');
+  box.innerHTML = '';
+  DATA.slice((page-1)*PER, page*PER).forEach(x => {
+    const cats = x.cats.map(c => '<a href="index.html">' + c + '</a>').join(', ');
+    box.insertAdjacentHTML('beforeend',
+      '<div class="entry"><h2><a href="' + x.file + '">' + x.title + '</a></h2>' +
+      '<div class="excerpt">' + x.excerpt + '…</div>' +
+      '<a class="continue" href="' + x.file + '">继续阅读 ' + x.title + '</a>' +
+      '<div class="postmeta">发表于：' + x.date + '<br>分类：' + (cats || '叙述 / 对话类') + '</div></div>');
+  });
+  const p = document.getElementById('pager'); p.innerHTML = '';
+  for (let i = 1; i <= pages; i++) {
+    const b = document.createElement('button'); b.textContent = i;
+    if (i === page) b.className = 'cur';
+    b.onclick = () => { page = i; render(); window.scrollTo({top:0, behavior:'smooth'}); };
+    p.appendChild(b);
+  }
+}
+render();
+</script></body></html>

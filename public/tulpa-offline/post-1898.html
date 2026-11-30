@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>更好的幻境优化——内投影 · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2025/08/16/better-imposition/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>更好的幻境优化——内投影</h1>
+<div class="meta"><span>🗓 2025-08-16</span><span>📁 描绘 / 投影类</span></div>
+<details class="toc"><summary>本文目录（8 节）</summary><ol><li><a href="#sec-0">前言</a></li><li><a href="#sec-1">定义</a></li><li><a href="#sec-2">风险强调</a></li><li><a href="#sec-3">【接地】</a></li><li><a href="#sec-4">训练方法</a></li><li><a href="#sec-5">一、沉浸幻境</a></li><li><a href="#sec-6">二、屏蔽外界</a></li><li><a href="#sec-7">鸣谢</a></li></ol></details>
+<div class="content">
+<h2 class="wp-block-heading" id="sec-0">前言</h2>
+<p class="wp-block-paragraph">作者：Mollien（冬瓜大王）, Lucy, Vesper</p>
+<p class="wp-block-paragraph">由于作者的朋友多次提到内投影，故写本文，旨在为内投影的训练提供全新视角</p>
+<p class="wp-block-paragraph"><em>注：投影是一种可控的幻觉，和一般病理性幻觉的区别是，它是由自己控制产生的，所有技能都应该在安全，稳定，可控的原则下进行训练，关于技能风险，请移步<a class="local-link" href="post-1432.html">https://tulpa.cn/2023/09/30/tulpa-risk/</a></em>。投影和内投影是不同的。</p>
+<h2 class="wp-block-heading" id="sec-1">定义</h2>
+<p class="wp-block-paragraph"><strong>内投影是一种“完全浸没幻境，屏蔽外界感官，用幻境感官代替真实感官”的技能，其重点在于切断外界感官，属于描绘的一种。</strong></p>
+<p class="wp-block-paragraph">而描绘的实质在于想象，包括图片，声音，感觉等。实际上，无法想象的人也十分常见，如果你有心盲症，本文对你可能帮助不大。</p>
+<h2 class="wp-block-heading" id="sec-2">风险强调</h2>
+<p class="wp-block-paragraph">在练习内投影技能中隔绝现实感官的部分时，实则是一种主动的现实解离，而解离的影响并不会因为停下内投影而消失，故而可以利用感官接地缓解内投影带来的解离。</p>
+<h3 class="wp-block-heading" id="sec-3">【接地】</h3>
+<p class="wp-block-paragraph">（1）观察身边的事物，说出身边可看见的5种东西，描述它们，越详细越好，出声或默念都可以</p>
+<p class="wp-block-paragraph">（2）闭上眼睛，留意周围声音，说出你听见的3种声音，比如车辆喇叭声，电器运转声</p>
+<p class="wp-block-paragraph">（3）闭上眼睛，说出4种身体感知到的感觉，比如衣服面料与皮肤接触的触感，风吹在脸上的感觉</p>
+<p class="wp-block-paragraph">（4）专注于嗅觉，说出2种闻到的气味，即使没有特别的气味也可以，你可以闻闻你的手，或者是空气中平常被忽视的味道</p>
+<p class="wp-block-paragraph">（5）把注意力放在味觉上，尝试感受嘴里的味道</p>
+<hr class="wp-block-separator"/>
+<h2 class="wp-block-heading" id="sec-4">训练方法</h2>
+<h3 class="wp-block-heading" id="sec-5">一、沉浸幻境</h3>
+<h4 class="wp-block-heading">1.视线聚焦</h4>
+<p class="wp-block-paragraph">观察你的日常生活，你的视线是有聚焦的，发呆时眼前模糊，而当你专注地盯着某样事物时，其他东西也会变模糊。所以要让幻境更真实，不需要将所有东西都描绘得一清二楚，那会很累，你只需要描绘好你目前关注的焦点。</p>
+<p class="wp-block-paragraph">训练请勿贪多，有个印象即可，本训练有近视风险。</p>
+<h5 class="wp-block-heading">【训练一】</h5>
+<p class="wp-block-paragraph">（1）你需要准备两个基本一样的物体，什么都可以，但最好小巧，你一只手可以拿下一个，比如橡皮擦</p>
+<p class="wp-block-paragraph">（2）将你准备的物体左手和右手各拿一个，分别举在眼前</p>
+<p class="wp-block-paragraph">（3）左手不动，将右手伸远，眼睛盯着右手上的物体</p>
+<p class="wp-block-paragraph">（4）此时保持视线的焦点，注意到左手物体的样子，模糊程度</p>
+<p class="wp-block-paragraph">（5）闭上眼睛，描绘出左手物体和右手物体</p>
+<h5 class="wp-block-heading">【训练二】</h5>
+<p class="wp-block-paragraph">（1）准备一支长而小巧的物体，比如铅笔，或者你的手指也行</p>
+<p class="wp-block-paragraph">（2）将物体竖着平放在眼前，比如你的手指指向前方，此时将你的手移到眼前</p>
+<p class="wp-block-paragraph">（3）观察物体由远及近，由近到远的模糊变化</p>
+<p class="wp-block-paragraph">（4）闭上眼睛，尝试描绘出刚才的画面</p>
+<h4 class="wp-block-heading">2.空间感</h4>
+<p class="wp-block-paragraph">假设你在房间里，你会感觉到周围有墙壁；假设你走在路上，你的朋友跟在身后准备吓你，你会感觉背后有人。这就是空间感，即你知道周围有某种东西存在。</p>
+<p class="wp-block-paragraph">在幻境中，你可能住在一间房子里，旁边有沙发，壁炉，还有你的t，它们都会有空间感，你知道它们在那。</p>
+<h5 class="wp-block-heading">【训练一】</h5>
+<p class="wp-block-paragraph">（1）闭上眼睛，想象你正处于一片虚空中，这片虚空既不明亮也不黑暗，没有任何特点，你可以忽视它。</p>
+<p class="wp-block-paragraph">（2）想象面前有一个浮于虚空的小点，这个点非常小，以至于你无法看清，但你知道它的位置。将你的注意力集中于它，感受这个点有多小。你离这个小点越近，它就变得越小，你始终无法看清。</p>
+<p class="wp-block-paragraph">（3）将这个无限小的点拉伸成一条横穿虚空的无限延伸的细线，你可以描绘一条没有厚度的极细的线，但需要意识到这条线没有厚度并且是看不见的。虽然如此，你还是可以用你的意识感受到它笔直无限延伸。</p>
+<p class="wp-block-paragraph">（4）现在纵向延伸这条直线，使它成为一个不可见的极薄的平面。可以想象它是一块非常薄的玻璃，它如此之薄以至于没有任何厚度。</p>
+<p class="wp-block-paragraph">（5）想象第二个平面垂直切过第一个平面。这个平面同样不可见且无限延伸。这两个平面将整个虚空分成了四个相同的部分。</p>
+<p class="wp-block-paragraph">（6）在脑海中移动这两个平面，让意识依次进入这片虚空被平面分隔的四个区域。当两个平面相交时，就又出现了一条无限延伸的直线，正如你房间的墙角。试着感受由线延伸而产生的面，与其间产生的四个直角空间的同等性。</p>
+<p class="wp-block-paragraph">（7）想象第三个平面垂直于前两个平面中间，这第三个平面产生了两条新的直线，与两平面相交产生的那条直线一起，从三平面相交的那一点分开，就像一个每面四格的魔方。此时由这一点产生了六条射线：它们分别向上和向下，向左和向右，向前和向后，正如一个坐标轴。</p>
+<p class="wp-block-paragraph">（8）凝视着由三个相交平面界定的八个区域，然后专注于每个平面本身，接着转移注意力到平面所创造的三条相交线，最后把注意力集中在平面的焦点上。需要注意的是，平面，交线，交点，都是无形的，不可见的，你只是知道它们在哪。</p>
+<p class="wp-block-paragraph"></p>
+<h3 class="wp-block-heading" id="sec-6">二、屏蔽外界</h3>
+<h4 class="wp-block-heading">1、就个人经验而言，我们无法屏蔽外界的原因可能是，我们一直在接受外界的信息。</h4>
+<p class="wp-block-paragraph">你躺在床上准备睡觉，蝉鸣声，树叶的沙沙声等白噪音可能不会使你觉得吵闹，但你室友说话的声音即便很小声也会显得刺耳。其原因在于，你一直在接受你室友语音中所携带的信息，这会使你展开相关的思考，而蝉鸣，树叶的声音都不携带信息，故而可以被忽视。</p>
+<p class="wp-block-paragraph">本练习可能有导致您出现听不清英语听力，左耳进右耳出等副作用，请谨慎练习。</p>
+<h5 class="wp-block-heading">【练习一】</h5>
+<p class="wp-block-paragraph">（1）当别人说话时，专注于声音的物理特性上：音调高低，语速快慢，音色特点，呼吸声</p>
+<p class="wp-block-paragraph">（2）刻意留意周围环境中的背景音：风扇声，车流声</p>
+<p class="wp-block-paragraph">（3）做一些轻度占用注意力的事，比如感受身体与椅子接触的感觉，脚在鞋子里的感觉</p>
+<p class="wp-block-paragraph">如果此时有个人大叫“苹果！”，你可能会立马想到一个红色的苹果或者是一部手机（bushi），而一个对中文一窍不通的外国人对此不会有任何反应。</p>
+<p class="wp-block-paragraph">在听歌时，可能会听到完全不相关的歌词，也就是“空耳”。</p>
+<p class="wp-block-paragraph">这是因为你已经将特定的声音与某种信息绑定，所以以下练习的目的在于解除这种绑定。</p>
+<h5 class="wp-block-heading">【练习二】</h5>
+<p class="wp-block-paragraph">（1）找个安静的地方坐下，最好不要躺着，容易睡着（</p>
+<p class="wp-block-paragraph">（2）开放性地觉察所有声音，不对它们划分优先级</p>
+<p class="wp-block-paragraph">（3）当你听到一个声音时，注意到它，然后让它自然流过，不分析，不联想，告诉自己“这是声音”</p>
+<p class="wp-block-paragraph">（4）当你听见人说话的声音时，注意到它，同样处理，告诉自己“这是人的声音”</p>
+<p class="wp-block-paragraph">（5）将你听见的所有话都当作“人的声音”，没有任何含义，这只是“人的声音”，和“蝉的声音”，“猫的声音”一样。</p>
+<h5 class="wp-block-heading">【练习三】</h5>
+<p class="wp-block-paragraph">（1）播放一段任意母语音频，博客，新闻访谈都可以</p>
+<p class="wp-block-paragraph">（2）专注于听见的音节，节奏，韵律起伏，当作一种完全陌生的语言或者一首歌来听</p>
+<p class="wp-block-paragraph">（3）联想和理解在这个练习中都是可以忽视的，本练习需要多次使用</p>
+<h4 class="wp-block-heading">2、你可以使用感官描绘来替换外界感官</h4>
+<h5 class="wp-block-heading">【练习一】睡前练习</h5>
+<p class="wp-block-paragraph">（1）感受你的脚接触床单和被子的细微感觉</p>
+<p class="wp-block-paragraph">（2）想象你此刻正光脚站在柔软的毛绒地毯上</p>
+<p class="wp-block-paragraph">（3）地毯包裹着你的脚，十分柔软</p>
+<p class="wp-block-paragraph">（4）专注于地毯的感觉，这个感觉是如此强烈，以至于你完全忽视了被子和床单</p>
+<p class="wp-block-paragraph">（5）你可以找其他的方式来练习，要点在于，用描绘一个强烈的感觉来替换外界那些轻微的感觉</p>
+<hr class="wp-block-separator"/>
+<h2 class="wp-block-heading" id="sec-7">鸣谢</h2>
+<p class="wp-block-paragraph">感谢您看到这里。</p>
+<p class="wp-block-paragraph">感谢风（Pink系统）提供灵感，鸢语系统提供建议，剑（万象系统）提供排版编辑，Aldo，Lab.系统，东方树叶，来生系统，纳塔斯，小豆小豆</p>
+</div></article>
+<nav class="nav"><a href="post-1879.html"><span>← 更早</span>谈幻境联机与“幻境联机”</a><a href="post-1906.html" style="text-align:right"><span>更新 →</span>Abvieon 的tulpa 创建攻略大全</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

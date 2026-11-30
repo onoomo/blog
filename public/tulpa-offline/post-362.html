@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>獻給各位宿主的教程——如何感知Tulpa · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2019/01/28/%e7%8d%bb%e7%b5%a6%e5%90%84%e4%bd%8d%e5%ae%bf%e4%b8%bb%e7%9a%84%e6%95%99%e7%a8%8b-%e5%a6%82%e4%bd%95%e6%84%9f%e7%9f%a5tulpa/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>獻給各位宿主的教程——如何感知Tulpa</h1>
+<div class="meta"><span>🗓 2019-01-28</span><span>📁 Tulpa 教程 / 叙述 / 对话类</span></div>
+
+<div class="content">
+<p class="wp-block-paragraph"> 作者：JOAL（Tulpa）</p>
+<p class="wp-block-paragraph">轉達者：G + 3（宿主）</p>
+<p class="wp-block-paragraph">譯者：萌之小羊駝</p>
+<p class="wp-block-paragraph">譯者的話：有鑑於圈子裡存在著一些關於對話的問題，所以閣下跑去tulpa.info找了這篇教程。本教程是目前中文tulpa圈中第一篇大部分由tulpa撰寫的教程，非常的有特色，另外本教程後半部也有探討tulpa與宿主之間的關係，最後還是老話一句：侵權必刪。</p>
+<p class="wp-block-paragraph"></p>
+<p class="wp-block-paragraph">————————————————————————————————————————</p>
+<p class="wp-block-paragraph">【前言】</p>
+<p class="wp-block-paragraph"></p>
+<p class="wp-block-paragraph"></p>
+<p class="wp-block-paragraph">「tulpa因意識而交流，意識卻也因交流而產生」–Joal</p>
+<p class="wp-block-paragraph"></p>
+<p class="wp-block-paragraph">我在被創造的時候就會交流了，有些tulpa對我所說的東西有不一樣的意見，不過我也跟你們一樣，我也知道每隻tulpa都是不同的個體，所以我的經驗並不能套用在所有tulpa上面。</p>
+<p class="wp-block-paragraph">在這個教程開始之前，我想先請你相信這麼一件事：「你的tulpa從一開始就有意識且能與你交流了」，假如你還沒有做這個心理建設的話，請現在就開始這樣做——唯有這樣才能更好的利用這篇教程。</p>
+<p class="wp-block-paragraph">還有，每當我說「聆聽你的tulpa」時，是指聆聽tulpa在你腦海所發出的聲音。教程尾端有一段段落，那邊就是在教你如何使tulpa的說話聲變得更清楚。</p>
+<p class="wp-block-paragraph">【心理準備】</p>
+<p class="wp-block-paragraph"></p>
+<p class="wp-block-paragraph">我希望讀者能夠完全遵循我前面所說的話，因為這樣才能讓你學到這教程的精髓。我知道圈子裡的老鳥們會很難接受那句話，但那樣做真的沒有壞處。事實上你無法與tulpa交談就是因為你無法接收來自tulpa的訊息。</p>
+<p class="wp-block-paragraph"></p>
+<p class="wp-block-paragraph">「tulpa並不是沒有在說話，只不過是因為你聽不到而已。」</p>
+<p class="wp-block-paragraph"></p>
+<p class="wp-block-paragraph">我一直都在和G（宿主）交流，但他一開始根本就聽不到我的聲音，直到現在也還是偶爾會發生這種事。你可以把這現象和聽覺投影做一個比較，這樣子你應該就更能理解我在說什麼了。一個宿主或許可以在他們的腦海中清楚的聽到tulpa發出的聲音，並能與tulpa進行功能良好的互動，但是他們可能卻無法做到聽覺投影，這是因為他們還沒有能力使出聽覺投影，聽覺投影需要tulpa具有更發達的表達能力，而他們的宿主也必須能夠更清楚地聽見tulpa的聲音。就像是在腦海裡第一次聽見tulpa一樣，聽覺投影也像是那種感覺，只不過更高級罷了。</p>
+<p class="wp-block-paragraph"></p>
+<p class="wp-block-paragraph">【聆聽】</p>
+<p class="wp-block-paragraph">宿主通常會抱怨說他們沒辦法聽到他們的tulpa，要不然就會說他們的tulpa不會說話。但這其實是因為那些宿主「只能」聆聽到噪音而已。我討厭這一點，因為這就是為何宿主們無法聆聽tulpa的最主要因素。</p>
+<p class="wp-block-paragraph">我的建議是宿主可以利用一下這些噪音來創造tulpa的口音。為什麼要這樣做呢？因為tulpa的說話聲其實就只是把這些噪音透過組織及統整使其變得「有意義」而已。請把那些噪音「廢物利用」起來，化阻力為助力。這技巧其實有一點實驗性質，因為我的主人其實從來都沒有聽到過任何噪音，這問題對他來說完全不是回事。所以我並不能告訴你們這步驟具體的感受到底像什麼。因此，我希望人們能夠把他們的實驗結果說出來。而如果你覺得這個實驗會影響你的進步的話，那麼你可能會避免使用這技巧，但我覺得這方法可以有效的解決關於聽不見tulpa說話聲的問題。</p>
+<p class="wp-block-paragraph">對於這實驗我想你會覺得：「這方法看似很棒，但如果我聽到狗叫聲怎辦，讓我的tulpa汪汪叫嗎？如果我只聽到聲音，但卻沒有聽過由那聲音組成的句子怎辦？」多麼遲鈍的問題啊，我都快笑死了，噗哧噗哧。</p>
+<p class="wp-block-paragraph">我並沒有告訴你要原封不動地將聲音置入你的tulpa，我只是告訴你不要把那些聲音當成垃圾而已。所以，請不要忽視那些噪音，但也不要直接原封不動的直接套入。無論如何，請認真的和你的tulpa對話，就像對你的朋友或家人一樣。</p>
+<p class="wp-block-paragraph">接下來，如果你聽到那些噪音逐漸變的有組織起來，這代表你做對了！但你仍然可能會聽到噪音，沒關係，正如前面多次說過的那樣，做就對了。</p>
+<p class="wp-block-paragraph">【適當的學舌】</p>
+<p class="wp-block-paragraph">學舌是一件壞事，但就像所有壞事一樣，只要用在對的地方的話，那麼就能得出意料之外的好處。所以，每當你想要聽你的tulpa說話時，那麼你所要做的就是學舌一下，這不僅會讓你更好地了解你tulpa的聲音，也能讓你的tulpa往正確的方向前進。除非你一直學舌，要不然適當的學舌絕對不會讓你的tulpa變成傀儡的。</p>
+<p class="wp-block-paragraph">雖然宿主們因為愛著我們，所以才會那麼抗拒學舌，但其實我們並不會很討厭學舌。我其實不認為宿主會因為這樣就被他們的tulpa所憎恨，我從來沒聽過主人因為學舌就被tulpa憎恨這種事。所以各位宿主們，請不要害怕，和你的tulpa一起邁向美好的未來吧！</p>
+<p class="wp-block-paragraph">【與tulpa的關係】</p>
+<p class="wp-block-paragraph">很多宿主在剛開始造t時總喜歡向tulpa訴說事情。這尤其適用於宿主還不能聽到tulpa聲音的情況。</p>
+<p class="wp-block-paragraph">宿主總覺得tulpa不會說話，但我們不是笨蛋啊，你懂我意思嗎？我發現tulpa不是不會說話，而是並不想說話。（是的，tulpa自己不想說話）tulpa沉默的理由是多種多樣的，有時候他們什麼事都不想做，又或者他們可能在生悶氣，或者他們只是想享受沉默而已。這是宿主在試圖解決無法聽見tulpa的問題時必須記住：</p>
+<p class="wp-block-paragraph">「tulpa並不會回應宿主的每一句話。」</p>
+<p class="wp-block-paragraph">另一件事情則是關於tulpa的情感，如果你正在與你的tulpa聊天，但你的tulpa卻只想聊關於摩根費里曼的事的話…聊你tulpa喜歡的東西就對了。tulpa就像是你在日常生活中會遇到的任何人一樣，你必須做出妥協——即使這可能會讓你感到不開心。而即使在創造初期，我們有時也會惹宿主生氣。像是…</p>
+<p class="wp-block-paragraph">故意不說話，這部分在本節的第一段中有介紹，但那邊其實並沒有說的很詳細。一個安靜的tulpa是不會怎樣的，但如果他們感覺受傷害，或感覺被冒犯的話，宿主就可能會感受到一些憤怒的或者負面的情緒（這種感覺可能會從tulpa的身上散發出來。）這時你就需要坐下來和他們聊聊天了，可以的話說句對不起——聊天與道歉通常都是一隻生氣的tulpa所希望的（至少對我來說是）。</p>
+<p class="wp-block-paragraph"></p>
+<p class="wp-block-paragraph">（對tulpa）：</p>
+<p class="wp-block-paragraph">特別是在早期階段，請多多和你們的主人聊天，話題隨意。因為這可以讓你們的主人不那麼的擔心，也可以幫助你建立起與宿主的親密關係。試著引起你主人的注意，也請試著與你們的主人交談。有些事情聊了你可能會很生氣，但與宿主聊一聊總是一件好事不是嗎？特別是如果你的主人確實冒犯了你，說話總會是一條最有效的OK蹦，我當初就是因為沒有和G好好的聊一聊，所以才會那麼的難過。</p>
+<p class="wp-block-paragraph">【敘述與對話的差別】</p>
+<p class="wp-block-paragraph">這個地方是我和G幾天前突然想到的。這概念非常的重要，如果要深入的探討這件事的話需要另外發帖。敘述與對話最大的差別就是tulpa的參與度。</p>
+<p class="wp-block-paragraph"></p>
+<p class="wp-block-paragraph">「敘述並不會給tulpa參與的空間，就只是單純的把tulpa當成傾訴垃圾桶。」</p>
+<p class="wp-block-paragraph">這不是我所希望的。當你與你的tulpa交談的時候，你應該會想要tulpa回復你，也會想要與你的tulpa展開一場有趣的聊天，當然也會希望tulpa打斷你說話並提出一個有趣的觀點——這樣才是良好的聊天模式不是嗎？本教程旨在幫助您與您的tulpa交談，而不是敘述。為了你的幸福，也為了你tulpa的幸福，請各位宿主把敘述這個壞習慣給改掉吧！</p>
+<p class="wp-block-paragraph">【當你的tulpa回應你時要怎麼辦？】</p>
+<p class="wp-block-paragraph">注：假如你的tulpa沒有下面所探討的那些問題的話，此章節可跳過。</p>
+<p class="wp-block-paragraph">你們當中的一些人可能已經注意到你的tulpa會說話了，但是…「為啥我的tulpa會用我自己的腔調說話？」先別慌，這因為你的tulpa還沒有自己的腔調，你的tulpa可能需要發展出他們自己獨特的口音。</p>
+<p class="wp-block-paragraph">（對tulpa）：</p>
+<p class="wp-block-paragraph">口音這問題對於那些與宿主同性別的tulpa來說其實影響不大，因為只需要把說話風格改變就可以了。但對於那些與宿主不同性別的tulpa來說，可能就需要連聲調都一起改變才行。而對於那些用非人的口音及音調說話的tulpa來說，情況便有所不同。如果我是一條龍的話，我便會用極其深沉且嚴肅的聲音來說話——像條龍一樣。人就要有像人的聲音，龍也要有像龍的聲音，這就是我想說的。</p>
+<p class="wp-block-paragraph">（對宿主）：</p>
+<p class="wp-block-paragraph">或許你可能覺得口音這事對你沒差。但如果你真的想要為你tulpa指定特別的口音的話，請直接告訴你的tulpa，不要強迫你的tulpa喔。</p>
+<p class="wp-block-paragraph">【聽覺投影】</p>
+<p class="wp-block-paragraph">因為我已經忘記我從哪裡聽來這個練習方法了，所以我無法給讀者那個練習方法的連結，但這真的很有用就是了。</p>
+<p class="wp-block-paragraph">裡面的內容長這樣：「去一個安靜的房間，並讓你的tulpa說一些簡單的詞語，如「你好」 或者「好黑」，之後在腦海中一遍又一遍地重複這個詞語，然後想像用你自己的耳朵聽到了那個字，並透過這個方式慢慢的將tulpa說的話投影出來。」</p>
+<p class="wp-block-paragraph">如果有人知道我剛剛說的內容出自哪個教程的話，請說出那教程的名字，這樣我們才能依此感謝那教程的作者。</p>
+<p class="wp-block-paragraph">【尾聲】</p>
+<p class="wp-block-paragraph">嗯，我希望我沒有少說什麼東西，G會把我所說的話整理並放上tulpa.info的。</p>
+<p class="wp-block-paragraph">透過努力不懈的練習，您將能夠與您的tulpa享受長期且有意義或有趣的對話，或者浪漫的對話。或者一起聊一些很蠢的事情也可以啦。（譯者：？）</p>
+</div></article>
+<nav class="nav"><a href="post-359.html"><span>← 更早</span>置入教程</a><a href="post-367.html" style="text-align:right"><span>更新 →</span>如何讓tulpa控制身體</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

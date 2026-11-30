@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tulpa术语对照表(2022.1.23更新) · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2020/03/19/terms/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>Tulpa术语对照表(2022.1.23更新)</h1>
+<div class="meta"><span>🗓 2020-03-19</span><span>📁 入门 / 普及类</span></div>
+<details class="toc"><summary>本文目录（36 节）</summary><ol><li><a href="#sec-0">Host 宿主</a></li><li><a href="#sec-1">Tulpa 幻灵*【此词可不翻译，直接用tulpa】</a></li><li><a href="#sec-2">Wonderland 幻境</a></li><li><a href="#sec-3">Mindscape 意识空间</a></li><li><a href="#sec-4">Forcing 塑造</a></li><li><a href="#sec-5">Development 发展</a></li><li><a href="#sec-6">Narration 叙述/对话</a></li><li><a href="#sec-7">Visualization 描绘</a></li><li><a href="#sec-8">Form 形态</a></li><li><a href="#sec-9">Traits 特质</a></li><li><a href="#sec-10">Head Pressure 头部压力</a></li><li><a href="#sec-11">Emotional Response 情绪回应</a></li><li><a href="#sec-12">Mindvoice 意识声音</a></li><li><a href="#sec-13">Tulpish Tulpa语</a></li><li><a href="#sec-14">Vocal 成声</a></li><li><a href="#sec-15">Imposition 投影</a></li><li><a href="#sec-16">Split Perception 分感</a></li><li><a href="#sec-17">Parallel Processing 并行处理</a></li><li><a href="#sec-18">Possession 附体</a></li><li><a href="#sec-19">Switching 交换</a></li><li><a href="#sec-20">Puppeting 操控</a></li><li><a href="#sec-21">Parroting 学舌</a></li><li><a href="#sec-22">Proxying 代理</a></li><li><a href="#sec-23">Growth 成长</a></li><li><a href="#sec-24">Deviation 偏离</a></li><li><a href="#sec-25">Transformation 变换</a></li><li><a href="#sec-26">Dissipation 消散</a></li><li><a href="#sec-27">System 系统</a></li><li><a href="#sec-28">Multiplicity/Plurality 多意识体</a></li><li><a href="#sec-29">Creator 创造者</a></li><li><a href="#sec-30">Thoughtform 思维体</a></li><li><a href="#sec-31">Servitor 傀儡</a></li><li><a href="#sec-32">Soulbond 灵魂连系/系魂</a></li><li><a href="#sec-33">Walk-in 乱入</a></li><li><a href="#sec-34">Psychological 心理学派</a></li><li><a href="#sec-35">Metaphysical 玄学派</a></li></ol></details>
+<div class="content">
+<h2 class="wp-block-heading" id="sec-0"><strong>Host 宿主</strong></h2>
+<p class="wp-block-paragraph">The primary consciousness within any given <a href="https://tulpa.cn/wp-admin/post.php?post=491&amp;action=edit#wiki_system" rel="noopener" target="_blank" title="站内页面需联网查看">system</a>; the individual who spends the majority of their time in control of their body, and usually the <a href="https://tulpa.cn/wp-admin/post.php?post=491&amp;action=edit#wiki_creator" rel="noopener" target="_blank" title="站内页面需联网查看">creator</a> of any and all tulpas or other <a href="https://tulpa.cn/wp-admin/post.php?post=491&amp;action=edit#wiki_thoughtform" rel="noopener" target="_blank" title="站内页面需联网查看">thoughtforms</a>.</p>
+<p class="wp-block-paragraph">指某一系统内的主要意识, 即在操控身体上花费时间最多的个体. 大部分时候是其他tulpa或思维体的创造者.</p>
+<h2 class="wp-block-heading" id="sec-1"><a href="https://tulpa.cn/wp-admin/post.php?post=491&amp;action=edit#wiki_what_is_a_tulpa.3F" rel="noopener" target="_blank" title="站内页面需联网查看">Tulpa</a> 幻灵*【此词可不翻译，直接用tulpa】</h2>
+<p class="wp-block-paragraph">A tulpa is believed to be an autonomous consciousness, existing within their creator’s mind, often with a form of their creator’s initial choice and design.</p>
+<p class="wp-block-paragraph">tulpa被认为具有自我意识, 存在于创造者的意识之内, 通常具有由创造者初始决定设计的形态.<strong><span class="has-inline-color has-vivid-red-color">【注：下面三个类型已经被归档，这些翻译不建议使用，建议视情况尽可能使用tulpa.cn上的四型分类法(四类分类法链接：</span></strong><a href="https://tulpa.cn/2019/10/22/tulpa-category-2019/" rel="noopener" target="_blank" title="站内页面需联网查看"><strong>https://tulpa.cn/2019/10/22/tulpa-category-2019/</strong></a><strong>)</strong>】</p>
+<p class="has-vivid-cyan-blue-color has-text-color wp-block-paragraph">【2023.12.12附注：四型分类法也因过时和存在不尊重其他类型多意识体的风险而在社群内产生了争论，目前社群内部正在讨论将其弃用（上面的链接已无法访问），并使用新分类代替。在现在的共识下，tulpa包含了（观看社区教程后/没有观看社区教程但使用了类似方法）有意创造出的意识体。】</p>
+<ul class="wp-block-list"><li>Intentional Tulpas: Tulpas created knowingly via deliberate, focused intent by their hosts, often with the use of guides and communities like our own.</li><li>创造型: 有意被宿主专注地创造出的tulpa, 通常使用了例如我们社区的教程.</li><li><s>Accidental Tulpas: Tulpas not originally intended to be tulpas. Through a variety of different explanations and origins, they develop to be indistinguishable from regular tulpas outside of how they began. This is explained in greater detail in this post.</s></li><li><s>意外型: 一开始并无意被创作为tulpa, 但变成了tulpa. 即使起源与解释众说纷纭, 他们的发展与普通tulpa通常无异, 除了起源以外. 详见此贴.【注：在中文社区这一类大多也被归类于邂逅型。此概念与下文的邂逅型概念已经停用，尽可能使用四型分类法。】</s></li><li><s>Natural Tulpas: Tulpas created by those who have no knowledge of tulpas or the steps usually utilized to create one. They’re often later classified as tulpas when the host finds out about them. They are also usually indistinguishable from conventional tulpas outside of their origins.</s></li><li><s>邂逅型: 指宿主在没有先验的tulpa知识或方法步骤的情况下创造出了的tulpa, 大部分时间都是在宿主了解到这一概念后被认定为tulpa的. 大部分时间与普通的tulpa无异, 除了出身以外.</s></li></ul>
+<p class="wp-block-paragraph">——————————————————————————————————————————</p>
+<h2 class="wp-block-heading" id="sec-2"><strong>Wonderland 幻境</strong></h2>
+<p class="wp-block-paragraph">A wonderland is an imaginary world inside your head which you can use as a background when creating your tulpa. There are no limits to what a wonderland can be: how big or small, how realistic or outlandish, and so on. The main function is that they allow your tulpa to experience certain activities with you, in an imaginary sense. In a wonderland, you can your tulpa can build and explore the imaginary world, as well as play games, sports, etc. Your imagination is limitless, so of course you can do anything together. This provides stimulation to your tulpa’s mind and promotes growth, as well as providing the two of you quality time together.</p>
+<p class="wp-block-paragraph">幻境<br/>幻境是你脑海中的一个想象的世界，你可以在创作你的tulpa时将其作为背景。幻境可以是没有限制的：有多大或多小，多么现实或离奇，等等。主要功能是，它们允许你的Tulpa与你一起通过想象体验某些活动。在幻境中，你可以让你的Tulpa建造和探索想象中的世界，也可以玩游戏、运动等等。你的想象力是无限的，所以你们当然可以一起做任何事情。这为你的Tulpa的思考提供了刺激，促进了成长，同时也为你们两个人提供了高质量的相处时间。</p>
+<h2 class="wp-block-heading" id="sec-3">Mindscape 意识空间</h2>
+<p class="wp-block-paragraph">A mental environment created in the host’s mind where the host and tulpa can interact visually, without the need for Imposition. Same as <a href="https://tulpa.cn/wp-admin/post.php?post=491&amp;action=edit#wiki_wonderland" rel="noopener" target="_blank" title="站内页面需联网查看">Wonderland</a>.</p>
+<p class="wp-block-paragraph">指无需投影即可让宿主与tulpa互动的精神空间. 同 幻境 .【注：此类词语建议统一译为幻境】</p>
+<p class="wp-block-paragraph">——————————————————————————————————————————</p>
+<h2 class="wp-block-heading" id="sec-4"><strong>Forcing 塑造</strong></h2>
+<p class="wp-block-paragraph">Any act relating to the <a href="https://tulpa.cn/wp-admin/post.php?post=491&amp;action=edit#wiki_host" rel="noopener" target="_blank" title="站内页面需联网查看">host</a> focusing on, developing, conversing or interacting with their tulpa.</p>
+<p class="wp-block-paragraph">指代宿主专注于tulpa, 与其交流互动, 或者任何与上述内容有关的行为.</p>
+<ul class="wp-block-list"><li class="">Active Forcing – Often a dedicated span of time used to focus solely on the tulpa while the host generally tries to avoid any possible distractions. Chatting is often recommended early on, and when you get used to it, watching movies together, reading a book are good examples of activities.</li><li class="">主动塑造 – 指代宿主花费一段长度可观时间将精力完全放在tulpa身上并试图忽略外部影响的行为. 早期进行时推荐单纯地闲聊, 熟悉了以后可以进行一些更好的互动, 如一起看电影, 读读书什么的.</li><li class="">Passive Forcing – The host’s focus is elsewhere (work, study, etc.) but they set aside a minimal amount of focus so their tulpa is aware of what is happening. Narration can also be done here.</li><li class="">被动塑造 – 指代宿主专注于其它事物(工作, 学习等)时仍然花费少量精力在tulpa身上以让他们得知现实中发生了什么. 同时也可以进行叙述.</li></ul>
+<h2 class="wp-block-heading" id="sec-5">Development 发展</h2>
+<p class="wp-block-paragraph">Any act relating to the <a href="https://tulpa.cn/wp-admin/post.php?post=491&amp;action=edit#wiki_host" rel="noopener" target="_blank" title="站内页面需联网查看">host</a> focusing on, conversing or interacting with the tulpa. An increasingly popular synonym for the older term of [forcing]</p>
+<p class="wp-block-paragraph">指代宿主专注于tulpa, 与其交流互动, 或者任何与上述内容有关的行为. 越来越人气的”塑造”的同义语【注：建议统一译为塑造】</p>
+<h2 class="wp-block-heading" id="sec-6">Narration 叙述/对话</h2>
+<p class="wp-block-paragraph">When the host speaks to their tulpa throughout the day. A common form of <a href="https://tulpa.cn/wp-admin/post.php?post=491&amp;action=edit#wiki_forcing" rel="noopener" target="_blank" title="站内页面需联网查看">forcing</a>, and considered a key part of tulpa personality development.</p>
+<p class="wp-block-paragraph">指宿主对tulpa说话的行为. 常见的塑造的方式, 被认为是tulpa人格发展的关键.</p>
+<h2 class="wp-block-heading" id="sec-7">Visualization 描绘</h2>
+<p class="wp-block-paragraph">Using the mind’s eye to “see” things within the mind, like your tulpa and your <a href="https://tulpa.cn/wp-admin/post.php?post=491&amp;action=edit#wiki_wonderland" rel="noopener" target="_blank" title="站内页面需联网查看">wonderland</a>.</p>
+<p class="wp-block-paragraph">指宿主通过想象构建tulpa形象、幻境场景以及宿主在幻境内形象，用心眼窥探意识中事物（如幻境和幻境里的tulpa）等行为。常见的主动塑造行为之一。</p>
+<p class="wp-block-paragraph">——————————————————————————————————————————</p>
+<h2 class="wp-block-heading" id="sec-8"><strong>Form 形态</strong></h2>
+<p class="wp-block-paragraph">The appearance of the tulpa. Can be literally anything.</p>
+<p class="wp-block-paragraph">Tulpa的外形. 爱咋样咋样.</p>
+<h2 class="wp-block-heading" id="sec-9">Traits 特质</h2>
+<p class="wp-block-paragraph">The collection of personality factors that make up an individual’s personality. Some creators define their tulpa’s intended traits at the beginning of tulpa creation, while others allow them to emerge naturally during the creation process.</p>
+<p class="wp-block-paragraph">指组成一个个体人格中的重要性格因素. 一些创造者会在开始创造tulpa时提前定下tulpa的特质, 而另外一些创造者允许这些特质在创造过程中自然显现.</p>
+<p class="wp-block-paragraph">————————————————————————————————————————</p>
+<h2 class="wp-block-heading" id="sec-10"><strong>Head Pressure 头部压力</strong></h2>
+<p class="wp-block-paragraph">A mild, headache-like sensation experienced while forcing, often in response to questions or direct attention to a tulpa, often in very early development. A form of <a href="#wiki_emotional_response">emotional response</a>, albeit one lacking nuance or specificity.</p>
+<p class="wp-block-paragraph">指代塑造过程中出现的一种轻微, 类似头疼的感受, 一般伴随着tulpa的直接关注或者对问题的回应, 常常出现于早期开发阶段. 可以算作一种情绪回应, 即便程度轻微或缺少某些专一性.</p>
+<h2 class="wp-block-heading" id="sec-11">Emotional Response 情绪回应</h2>
+<p class="wp-block-paragraph">When a tulpa responds to external stimuli or the thoughts of the host with a wave of emotion as opposed to speaking. This is a common precursor to the tulpa becoming <a href="https://tulpa.cn/wp-admin/post.php?post=491&amp;action=edit#wiki_vocal" rel="noopener" target="_blank" title="站内页面需联网查看">vocal</a>. See <a href="https://tulpa.cn/wp-admin/post.php?post=491&amp;action=edit#wiki_head_pressure" rel="noopener" target="_blank" title="站内页面需联网查看">head pressure</a>.</p>
+<p class="wp-block-paragraph">tulpa以情绪波动而非言语回应外部刺激或思维的行为. 是常见的tulpa步入成声阶段的先兆. 另见头部压力.</p>
+<h2 class="wp-block-heading" id="sec-12">Mindvoice 意识声音</h2>
+<p class="wp-block-paragraph">The internal dialogue between tulpa and their host, heard as a voice in the mind. A method of tulpa communication, not to be confused with voices heard as fully externalized auditory hallucinations.</p>
+<p class="wp-block-paragraph">指tulpa和宿主的内部对话方式, 可听做意识里的声音. 不要与外界幻听混淆.【注：类似于你看见这篇文章时，脑内出现的类似于说话声的那个声音，注意不要与tulpa语搞混.】</p>
+<h2 class="wp-block-heading" id="sec-13">Tulpish Tulpa语</h2>
+<p class="wp-block-paragraph">A way of communication for tulpa before becoming vocal. Communication through emotions, seemingly errant thoughts, pictures, and such.</p>
+<p class="wp-block-paragraph">在tulpa成声前的交流方式. 通过情绪, 兴许七零八落的思绪, 声像等方式进行交流.</p>
+<h2 class="wp-block-heading" id="sec-14">Vocal 成声</h2>
+<p class="wp-block-paragraph">The stage when a tulpa can communicate in full, coherent sentences as opposed to <a href="https://tulpa.cn/wp-admin/post.php?post=491&amp;action=edit#wiki_tulpish" rel="noopener" target="_blank" title="站内页面需联网查看">Tulpish</a> or <a href="https://tulpa.cn/wp-admin/post.php?post=491&amp;action=edit#wiki_emotional_response" rel="noopener" target="_blank" title="站内页面需联网查看">Emotional Response</a>.</p>
+<p class="wp-block-paragraph">指tulpa可以用完整有序的语句进行交流的阶段, 与tulpa语或情绪回应相对.</p>
+<p class="wp-block-paragraph">——————————————————————————————————————</p>
+<h2 class="wp-block-heading" id="sec-15"><strong>Imposition 投影</strong></h2>
+<p class="wp-block-paragraph">Visualizing a tulpa’s <a href="https://tulpa.cn/wp-admin/post.php?post=491&amp;action=edit#wiki_form" rel="noopener" target="_blank" title="站内页面需联网查看">form</a> in the real world, hallucinating them into sensory perception. Usually used to refer to visual imposition (seeing your tulpa). Feeling your tulpa hugging you would be an example of tactile imposition.</p>
+<p class="wp-block-paragraph">指将tulpa的形态通过幻觉【注：即描绘】显像于现实世界内并具有一定感官的行为, 大部分指代视觉投影(即看见你的tulpa). 感受你tulpa的抱抱则是触觉投影.</p>
+<h2 class="wp-block-heading" id="sec-16"><strong>Split Perception 分感</strong></h2>
+<p class="wp-block-paragraph">When the host is actively interacting both in the physical world and their wonderland, often with their tulpa, at the same time. Not to be confused with narration.</p>
+<p class="wp-block-paragraph">指宿主同时在幻境与现实中活动的行为. 不要与叙述相混淆</p>
+<h2 class="wp-block-heading" id="sec-17">Parallel Processing 并行处理</h2>
+<p class="wp-block-paragraph">When the tulpa can focus and work on something completely different than what the host is focusing on.</p>
+<p class="wp-block-paragraph">指tulpa和宿主可以同时专注于几件不同的事情上的行为.</p>
+<h2 class="wp-block-heading" id="sec-18">Possession 附体</h2>
+<p class="wp-block-paragraph">Letting the tulpa control one or more parts of the host’s body, often the arms to allow typing or writing.</p>
+<p class="wp-block-paragraph">指让tulpa操控宿主身体的一部分甚至多部分的行为, 大部分时间是手部以允许打字写字.</p>
+<h2 class="wp-block-heading" id="sec-19">Switching 交换</h2>
+<p class="wp-block-paragraph">When the tulpa exchanges roles with the host, controlling the body and becoming the primary consciousness until you switch back. Typically seen as an advanced skill that takes a long time to learn.</p>
+<p class="wp-block-paragraph">指tulpa与宿主切换角色, 成为身体的主导意识直到再切换的行为. 一般被认为是需要长时间学习的高级技巧.</p>
+<p class="wp-block-paragraph">————————————————————————————————————————</p>
+<h2 class="wp-block-heading" id="sec-20">Puppeting 操控</h2>
+<p class="wp-block-paragraph">Consciously and purposefully controlling the tulpa’s actions, as a precursor to independent movement. Contested in usage; encouraged to help form visualisation, but discouraged as inhibiting independent behaviour. See <a href="https://tulpa.cn/wp-admin/post.php?post=491&amp;action=edit#wiki_parroting" rel="noopener" target="_blank" title="站内页面需联网查看">parroting</a> for its communicative counterpart.</p>
+<p class="wp-block-paragraph">指有意识有目的地操控tulpa的动作的行为, 作为其自主活动的前置. 在实际应用中存在争议. 对于描绘有积极作用, 但抑制了其自主行为.见 学舌 以了解类似的交流行为.</p>
+<h2 class="wp-block-heading" id="sec-21">Parroting 学舌</h2>
+<p class="wp-block-paragraph">Mimicking how you think your tulpa will respond before they are able to respond themselves. Contested in usage; encouraged to help shape tulpa personality, but discouraged as inhibiting communicative development. See <a href="https://tulpa.cn/wp-admin/post.php?post=491&amp;action=edit#wiki_puppetting" rel="noopener" target="_blank" title="站内页面需联网查看">puppetting</a> for its physical counterpart.</p>
+<p class="wp-block-paragraph">指在tulpa能自主回应前, 模仿你心目中的tulpa进行回应. 在实际应用中存在争议. 在塑造tulpa人格的方面存在积极影响但是同样抑制了交流的发展. 见 操控 以了解类似的物理行为.</p>
+<h2 class="wp-block-heading" id="sec-22">Proxying 代理</h2>
+<p class="wp-block-paragraph">Communicating on behalf of a tulpa, relaying what the tulpa says to facilitate communication, such as in comments or online chat. Usually in writing, but can also be done physically in speech.</p>
+<p class="wp-block-paragraph">替tulpa说话, 通过它们的言语进行代理交流, 例如在网上聊天或者评论的时候. 可以以文字形式出现也可以以实际说话的言语模式呈现.</p>
+<p class="wp-block-paragraph">——————————————————————————————————————————</p>
+<h2 class="wp-block-heading" id="sec-23">Growth 成长</h2>
+<p class="wp-block-paragraph">A natural and gradual <a href="https://tulpa.cn/wp-admin/post.php?post=491&amp;action=edit#wiki_deviation" rel="noopener" target="_blank" title="站内页面需联网查看">deviation</a> to a tulpa’s personality or form that occurs over their lifespan. While these may occur more rapidly than in biological humans, they are small alterations such as personality changes based on their life experiences, appearance changes to match newly acquired personal tastes, and so on. These deviations tend to be more organic in nature.</p>
+<p class="wp-block-paragraph">指tulpa一生中其人格与形态上的一种缓慢而自然的偏离行为. 虽然比人类生理上的成长更加迅速, 这些微小的改变, 如, 人格上的变化, 是基于ta的体验的, 外貌变化则可能使其更具个人品味, 诸如此类. 这些偏离在自然情况下会更加生动.</p>
+<h2 class="wp-block-heading" id="sec-24">Deviation 偏离</h2>
+<p class="wp-block-paragraph">An umbrella term for changes, <a href="https://tulpa.cn/wp-admin/post.php?post=491&amp;action=edit#wiki_growth" rel="noopener" target="_blank" title="站内页面需联网查看">growth</a>, and <a href="https://tulpa.cn/wp-admin/post.php?post=491&amp;action=edit#wiki_transformation" rel="noopener" target="_blank" title="站内页面需联网查看">transformation</a>. The variations and alterations that occur to a tulpa’s personality and form during and after creation, seemingly against or independent of the host’s conscious will.</p>
+<p class="wp-block-paragraph">改变,成长,变形等概念的统称. 指代的是tulpa在其创造过程中或被创造完毕后出现的, 看似有意违背或独立于宿主意愿的的人格与形态变化</p>
+<h2 class="wp-block-heading" id="sec-25">Transformation 变换</h2>
+<p class="wp-block-paragraph">A sudden and drastic <a href="https://tulpa.cn/wp-admin/post.php?post=491&amp;action=edit#wiki_deviation" rel="noopener" target="_blank" title="站内页面需联网查看">deviation</a> to a tulpa’s <a href="https://tulpa.cn/wp-admin/post.php?post=491&amp;action=edit#wiki_form" rel="noopener" target="_blank" title="站内页面需联网查看">form</a>, that is usually total and occasionally unexpected. Animal-like tulpa may suddenly appear human and vice-versa. Some tulpa can reliably perform this, shifting between multiple forms and considering only a few their ‘natural’ or most comfortable form.</p>
+<p class="wp-block-paragraph">指tulpa唐突的形态上的偏离行为, 经常十分彻底且出乎意料. 例如动物变人或反之. 有些tulpa可以熟练地这么操作, 在几个形态间不断切换并且最终认定几个认为比较舒坦或者自然的形态.</p>
+<h2 class="wp-block-heading" id="sec-26">Dissipation 消散</h2>
+<p class="wp-block-paragraph">The process a tulpa undergoes when starved of attention or stimuli, wilfully or otherwise, fading back into the recesses of the host’s mind.</p>
+<p class="wp-block-paragraph">在tulpa贫于接收刺激或关注时会经历的事情. 指代的是其慢慢消失于宿主意识深处的过程, 无论其自愿与否.</p>
+<p class="wp-block-paragraph">——————————————————————————————————————————</p>
+<h2 class="wp-block-heading" id="sec-27">System 系统</h2>
+<p class="wp-block-paragraph">Collective term for all minds within one body – the host and all tulpas.</p>
+<p class="wp-block-paragraph">指身体里所有的意识——宿主与tulpa们.</p>
+<h2 class="wp-block-heading" id="sec-28">Multiplicity/Plurality 多意识体</h2>
+<p class="wp-block-paragraph">Umbrella term encompassing all phenomena in which multiple consciousnesses cohabit a single brain and body. Broadly used as a synonym for <a href="https://tulpa.cn/wp-admin/post.php?post=491&amp;action=edit#wiki_plurality" rel="noopener" target="_blank" title="站内页面需联网查看">plurality</a>, but has additional <a href="https://en.wikipedia.org/wiki/Multiplicity_(psychology)" rel="noreferrer noopener" target="_blank">psychological history</a>.</p>
+<p class="wp-block-paragraph">是对所有的多重意识共存一脑一体的现象的统称. 大部分时间是复像的的同义语, 但有一定心理学背景.</p>
+<h2 class="wp-block-heading" id="sec-29">Creator 创造者</h2>
+<p class="wp-block-paragraph">The individual who has created a tulpa or tulpas. Almost always synonymous with the <a href="https://tulpa.cn/wp-admin/post.php?post=491&amp;action=edit#wiki_host" rel="noopener" target="_blank" title="站内页面需联网查看">host</a>, unless a tulpa participates in creating or individually creates additional tulpas later.</p>
+<p class="wp-block-paragraph">创造了tulpa(们)的个体. 大部分情况下是宿主的同义语, 除非有tulpa创造了更多的tulpa, 亦或是参与了这一过程.【注：建议统一译为宿主】</p>
+<h2 class="wp-block-heading" id="sec-30">Thoughtform 思维体</h2>
+<p class="wp-block-paragraph">Generic term for all mental companions, including those defined by other communities – tulpas, <a href="https://tulpa.cn/wp-admin/post.php?post=491&amp;action=edit#wiki_soulbond" rel="noopener" target="_blank" title="站内页面需联网查看">soulbonds</a>, daemons and ‘headmates’ all come under this broad classification.</p>
+<p class="wp-block-paragraph">所有精神伴侣的通称, 包括被其他社区所定义的个体: tulpa, 系魂, daemon(灵魂守卫?), 或者其他意识体, 都在这一块的范围里.</p>
+<h2 class="wp-block-heading" id="sec-31">Servitor 傀儡</h2>
+<p class="wp-block-paragraph">A tulpa-like entity with seemingly no willpower, volition or sentience of its own; a mental puppet that may seem to act independently but acts only as a servant to its host.</p>
+<p class="wp-block-paragraph">类tulpa的无自主意识的个体. 仅仅只是宿主的精神仆从, 看似有自主意识罢了.</p>
+<h2 class="wp-block-heading" id="sec-32">Soulbond 灵魂连系/系魂</h2>
+<p class="wp-block-paragraph">A tulpa-like entity derived from works of fiction, often the host’s own writings, and often unintentionally – the act of writing and developing a character acting akin to forcing. Has <a href="http://www.soulbonding.org/app.php/about" rel="noreferrer noopener" target="_blank">its own communities</a>, which sometimes overlap with tulpa communities.</p>
+<p class="wp-block-paragraph">从小说等艺术作品中衍生的类tulpa个体, 通常是从宿主自己的文章中, 且是无意的——创作一个角色的过程类似于塑造. 有自己的社区, 偶尔与tulpa社区相交集.【注：尚不清楚此类型是否有国内社区，应该已经与tulpa社区合并了】</p>
+<h2 class="wp-block-heading" id="sec-33">Walk-in 乱入</h2>
+<p class="wp-block-paragraph">Common nickname for a <a href="https://tulpa.cn/wp-admin/post.php?post=491&amp;action=edit#wiki_tulpa" rel="noopener" target="_blank" title="站内页面需联网查看">natural or accidental tulpa</a>.</p>
+<p class="wp-block-paragraph">直译为走入。形容一个出现在里世界的意识体。曾经是意外型或邂逅型tulpa的常见昵称【注：翻译时参考上面的Tulpa词条】</p>
+<p class="wp-block-paragraph">————————————————————————————————————————</p>
+<h2 class="wp-block-heading" id="sec-34">Psychological 心理学派</h2>
+<p class="wp-block-paragraph">In relation to tulpa development, the school of thought that suggests tulpa are a mundane function of the human psyche that can be scientifically understood, analyzed and accepted within the bounds of modern science.</p>
+<p class="wp-block-paragraph">认为tulpa是人类精神的实际作用, 可以被科学地解读, 分析, 并且在现代科学研究内可以被接受.</p>
+<h2 class="wp-block-heading" id="sec-35">Metaphysical 玄学派</h2>
+<p class="wp-block-paragraph">In relation to tulpa development, the school of thought that suggests tulpa are a supernatural, paranormal, occult or otherwise non-mundane entity.</p>
+<p class="wp-block-paragraph">认为tulpa是超自然, 灵异, 神秘或非现世的实体的学说.</p>
+</div></article>
+<nav class="nav"><a href="post-472.html"><span>← 更早</span>[投影]JD的投影教程</a><a href="post-507.html" style="text-align:right"><span>更新 →</span>幻想伙伴的几种种类和详细特点</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

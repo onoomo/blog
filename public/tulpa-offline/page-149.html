@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>常见问答 · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/faq/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>常见问答</h1>
+<div class="meta"><span>🗓 2018-04-07</span><span>📁 站点页面</span></div>
+
+<div class="content"><p>以下是有国内特色的Tulpa问题</p>
+<p>本页面大部分提问由奇诺(姗铃) 1572816822收集<br/>
+问：Tulpa能物化吗？<br/>
+不能，下一个</p>
+<p>问：描绘是什么意思？<br/>
+在脑海里画出Tulpa的样子。</p>
+<p>问：创造Tulpa该怎么开始？<br/>
+设定人物，对话，坚持半年到一年左右直到他/她出现。</p>
+<p>问：每次与t对话，总有一个意识可以迅速回复我，我怀疑这是我的自言自语！<br/>
+怀疑是很正常的，放空自己的心思，问它有没有自我意识。然后选择相信它的回答。</p>
+<p>问：Tulpa有了意识后是否会和主意识争夺身体？<br/>
+不会，当人可是比当Tulpa累的。</p>
+<p>问：后期tulpa的意识壮大起来后，会不会与主意识产生较大的争执<br/>
+争执可能有，但基本上都是为了你好</p>
+<p>问：如果不是经常关注t，她会不会消失？<br/>
+会。</p>
+<p>问：我每次和tulpa在幻境里都没什么说的怎么办<br/>
+你可以看看这个教程</p>
+<p>问：练习XX一般要几天？<br/>
+因人而异</p>
+<p>问：生活中的常识，她自己懂吗，还需要我在教她吗？<br/>
+默认都懂，然而你想设定她不懂也是可以的。但不排除她自己学会。</p>
+<p>问：幻想伙伴和Tulpa有什么区别？<br/>
+有些幻想伙伴设定是没有意识的。幻想伙伴一般带有强烈的奇幻设定，例如，和宿主共用大脑这种认知是不会出现在幻想伙伴里的。而Tulpa们一般很清楚自己存在的本质。</p>
+<p>问：要是多年后我的T问我创造她是不是为了代替初音，我怎么回答？<br/>
+为了避免这种情况，建议你一开始就告诉她。对一般人而言这并不是什么难以接受的事情。</p>
+<p>问：我的t好像和刚创造时性格不同了，怎么办？<br/>
+人都会成长的，T也是如此。</p>
+<p>问：现在t不会说话、应该自己控制她假想回答、还是我单方面倾述好？<br/>
+一般都是后者。</p>
+<p>问：有抑郁的人会比较容易有T吗？<br/>
+聊天时间和动力都比一般人多的样子，但也仅此而已了。</p>
+<p>问：我发现她说话的时候，只要是逻辑思维复杂的，我就发现是我帮忙思考然后带上去的。<br/>
+Tulpa成熟后大脑就不再是只属于“你”的东西。大脑能力有限，调用到共同的模块是不可避免的。</p>
+<p>问：小时候做梦总是梦见同一个东西，不知道是不是t<br/>
+不是。</p>
+<p>问：Tulpa的出现很难吗…快一周了，我现在还没有自己的tulpa。<br/>
+大多数人练习时间是半年到一年。</p>
+<p>问：在创造阶段，tulpa的声音是从意识阶层传来的还是自己感官上听到的？<br/>
+意识，就好像思考一样，只不过思考的人不是你。发生的时候你马上就会察觉的。</p>
+<p>问：共用一个大脑，隐私记忆该怎么办啊？<br/>
+如果你实在不想让Tulpa窥探你的记忆，你可以在设定初期就加上这个设定。创造后有意制止他/她读取你的记忆。</p>
+<p>问：怎么处理Tulpa和现实的关系，我是指在有Tulpa的情况下专注于干现实世界的某一件事<br/>
+你们一起做，或者她来做，或者你做她在旁边看，或者你做她去睡觉。</p>
+<p>问：怎样t才算成熟呢？<br/>
+学会说话。</p>
+<p>问：Tulpa的名字可以由她自己来决定吗？但是这样是不是在创造的时候比较困难？<br/>
+可以但不建议这么做，叙述时没有目标可能拖延进度。</p>
+<p>问：其实不太明白幻境到底要怎么造，只是去想象就可以了么？<br/>
+在脑海里能看到就足够了。</p>
+<p>问：叙述用得着想象出tulpa的样子吗？<br/>
+如果你很忙的话可以不用。</p>
+<p>问：她会说话了，但我还是怀疑她是我脑补出来的。<br/>
+你们需要一个契机，当她作出让你意料之外的事情后，你就会打消疑虑了。</p>
+<p>问：自己布置的幻境是可以随意切换吗？<br/>
+当然可以，幻境只是和Tulpa互动的背景。</p>
+<p>问：在幻境里手动摆弄t的姿势算不算操控t？<br/>
+不算。</p>
+<p>问：(我们自己有没有可以锻炼的方式，让自己更容易投影啥的？)<br/>
+当Tulpa成熟后，对身体的控制权也越来越多。所以你可以把自己当作宿主那样练习某些步骤。</p>
+<p>问：一般一天都用多少时间练习。<br/>
+建议2~3小时。可以在垃圾时间不连贯地做。</p>
+<p>问：我刚刚开始构造tulpa的外形，但是每次闭眼刻画的时候都是一片黑，什么都没有，请问闭上眼看到什么样才算是构造成功嘞QWQ<br/>
+不要用眼皮去看，要用“心眼”。就是你回忆时看到的那个画面。</p>
+<p>问：我日常总是忘了练习T，怎么办？<br/>
+你可以用一些东西提醒自己，比如在手上粘透明胶。</p>
+<p>问：睁着眼也可以描绘吗？<br/>
+可以，描绘和眼睛没有关系。</p>
+</div></article>
+<nav class="nav"><span></span><span></span></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

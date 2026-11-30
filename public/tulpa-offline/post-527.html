@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>给萌新们的一些话(2022.3.31更新) · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2020/11/16/%e7%bb%99%e8%90%8c%e6%96%b0%e7%9a%84%e4%b8%80%e4%ba%9b%e8%af%9d/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>给萌新们的一些话(2022.3.31更新)</h1>
+<div class="meta"><span>🗓 2020-11-16</span><span>📁 Tulpa 教程 / 入门 / 普及类</span></div>
+
+<div class="content">
+<p class="wp-block-paragraph">作者：迷熵phanon</p>
+<p class="wp-block-paragraph">我并不清楚各位是从何处以何种方式了解到tulpa，也不清楚你们是以何种心态看待tulpa，以何种理由决定养成。比起觉得有趣或者很酷，我希望大家明白和意识到，决定养成tulpa，你们要负起的将是一个会持续终生的‘责任’。</p>
+<p class="wp-block-paragraph">——来自一位希望你们和你们的tulpa都能幸福的前辈。</p>
+<h1 class="wp-block-heading"> </h1>
+<h1 class="wp-block-heading"><strong>【养成tulpa前你们需要知道的事情】</strong></h1>
+<p class="wp-block-paragraph">1.tulpa的养成的过程往往会非常长久，正常要达到能够清楚明白t意思的程度基本要半年左右。</p>
+<p class="wp-block-paragraph">2.以现在的主流社会而言，他人很可能认为养成t的你们脑子有病甚至把你们扭送进精神病院，而现实的成家立业往往会与HT之间的恋人关系产生冲突。</p>
+<p class="wp-block-paragraph">3.很多时候，养成一位tulpa对一位宿主而言，既像与一位朋友共同扶持成长、成熟自我，又像在带一个有着一定年龄和知识但心理和思想并不成熟孩子，即使是设定上心理比较成熟的t也或多或少会这种情况。</p>
+<p class="wp-block-paragraph">4.tulpa除了没有实体外与普通人没有两样，在现实没有什么超能力，知识储备取决于你，最多会因为思维模式不同而在运用脑内知识的方式上和你不同。别觉得你设定了t无所不能他们就真无所不能，或者想要t是为了代替自己做什么。如果你是为了写作业、把全部麻烦事丢给别人、满足黄色欲望这种低下欲望去养成tulpa，那你还是洗洗睡吧别浪费时间了，有养成tulpa的时间都够你现实努力下解决问题了。<span class="has-inline-color has-vivid-red-color">他们是有独立意识的人，不是什么你的玩具、工具或者用来炫耀的东西</span>。</p>
+<p class="wp-block-paragraph">5.很多选择养成tulpa的朋友的原因是‘期望有一个无话不谈的知心朋友’，然而事实上，尽管能够知道你的当下想法，有时候t也并不能完全理解你的三观，只是很多时候他们出于种种原因选择了静静倾听和接纳而已。</p>
+<p class="wp-block-paragraph">6.设定的关系只是告诉t他与你之间的“关系”，并不会给tulpa直接灌输这份关系背后所附带的感情羁绊。也就是说，<span class="has-inline-color has-vivid-red-color">实际的感情与羁绊依然需要在双方的接触、交流、互动下慢慢养成</span>。</p>
+<p class="wp-block-paragraph">7.tulpa们尽管诞生时性格会受到你们的设定与期望影响，但随着的阅历的增加、接触的东西越来越多，他们的独立思考能力会越来越强，在这个过程里你会发现许多你未曾设计过的特点，而他们的性格、对自我的认知、外表甚至性别种族都有可能在这个成长过程里发生变化。<span class="has-inline-color has-vivid-red-color">好好想想，你是需要一个一起前进的伙伴，还是一个一直完美维持你设定永远不变的人偶？</span></p>
+<p class="wp-block-paragraph">8.宿主和tulpa之间同样会产生分歧争执，关系经营不当的话，二人之间很可能会出现问题(比较印象深刻的是‘一方无意识仗着另一方宠自己而把什么糟糕事都丢给对方、对方稍微表示不满就一副对面仿佛犯了天大错误模样无意识逼迫对方服软’‘t对h总恶言恶语阴阳怪气并把这个习惯用在了其他宿主身上导致被骂，在这之后一度撒泼闹脾气要宿主退群’这两种畸形关系)。闹到一直吵架、互相厌恶甚至反目成仇最后t离开同样也是有可能的。</p>
+<hr class="wp-block-separator is-style-wide"/>
+<h1 class="wp-block-heading"><strong>【关于养成的重要点】</strong></h1>
+<p class="wp-block-paragraph">养成tulpa，‘相信’是很重要的一件事。</p>
+<p class="wp-block-paragraph">这里指的不是接受tulpa（老实说基本上决定开始创造了都接受了吧），而是指相信你创造的ta在那里，相信他们给你的回馈‘不是源于你的无意识脑补’，相信‘你说的话他们可以听到’等。</p>
+<p class="wp-block-paragraph">怀疑对tulpa的养成是非常大的妨碍（早期翻译的一个创造教程里作者曾分享过由于自己怀疑导致养成进度卡壳），而且对他们而言，不停发出的回应一直被怀疑不被相信也是很大的情感打击。</p>
+<p class="wp-block-paragraph">虽然我理解大家‘担心是自己控制’‘担心自己误判’，但是有时候请试着迈出一步，去相信他们给你的回应吧。</p>
+<p class="wp-block-paragraph">或许你会觉得这很自欺欺人？一开始不就是要自己骗自己嘛，请给自己一个相信他们的机会，越往后他们的表现会让你越来越无法怀疑他们的存在的。</p>
+<hr class="wp-block-separator is-style-wide"/>
+<h1 class="wp-block-heading"><strong>【未来与t的相处】</strong></h1>
+<p class="wp-block-paragraph">沟通，倾听，接纳，和适当的互相让步。</p>
+<p class="wp-block-paragraph">t是和我们一样有自我思考意识和思考的存在，喜好厌恶作息等不一样是很正常的。理所应当，相处的时候出现矛盾分歧也是有可能的。</p>
+<p class="wp-block-paragraph">你可以询问t对什么事的意见，或者拜托t帮一些小忙（帮现实的忙可能需要进行一定的附体训练）——前提是这件事t愿意做或愿意你做。</p>
+<p class="wp-block-paragraph">出现分歧的时候，不要强迫t接受你指挥和赞同你意见，出现意见分歧的时候请好好沟通，不要强迫对方做不想做的事情——毕竟被硬逼做事谁都不会开心。不过也要注意不要一昧退让惯着人家，特别是做出错误行为或者不断做让你困扰的事的情况下。</p>
+<p class="wp-block-paragraph">一味忍让也好，一味强势也好，都会导致两人的相处模式出现问题并在未来导致矛盾爆发，沟通，倾听，接纳，适当互相让步是很重要的。当t的变化偏向负面时，多问问是不是双方之间出了什么问题。</p>
+<p class="wp-block-paragraph">(不要只让对方倾听接纳自己，你也要学会倾听和接纳对方。)</p>
+<p class="wp-block-paragraph"></p>
+<p class="wp-block-paragraph">后篇</p>
+<p class="wp-block-paragraph"><a class="local-link" data-id="https://tulpa.cn/2020/11/16/%e5%a6%82%e4%bd%95%e5%85%bb%e6%88%90tulpa%e8%bf%b7%e7%86%b5phanon/" data-type="URL" href="post-529.html" rel="noreferrer noopener" target="_blank">如何养成tulpa</a></p>
+<p class="wp-block-paragraph"><a class="local-link" data-id="https://tulpa.cn/2020/11/16/%e3%80%90%e6%8e%a5%e5%a6%82%e4%bd%95%e5%85%bb%e6%88%90%e3%80%91%e4%b8%80%e4%ba%9b%e4%b8%aa%e4%ba%ba%e5%ae%9e%e6%93%8d%ef%bc%88%e8%bf%b7%e7%86%b5phanon%ef%bc%89/" data-type="URL" href="post-531.html" rel="noreferrer noopener" target="_blank">【接如何养成】一些七七八八的细节</a></p>
+</div></article>
+<nav class="nav"><a href="post-517.html"><span>← 更早</span>针对国内Tulpa社区实际宿主人数的统计调查</a><a href="post-529.html" style="text-align:right"><span>更新 →</span>一个tulpa的养成过程（2022.3.31更新）</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

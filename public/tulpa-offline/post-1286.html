@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tulpa分类问卷初步统计展示 · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2023/07/16/tulpa-survey-2023/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>Tulpa分类问卷初步统计展示</h1>
+<div class="meta"><span>🗓 2023-07-16</span><span>📁 Tulpa 花名册 / 论文文献</span></div>
+
+<div class="content">
+<p class="has-text-align-right wp-block-paragraph">编者 Rose</p>
+<p class="wp-block-paragraph">经过了几天的收集，分类问卷最终收到了183份有效数据，也就是说按照话题群的活跃人口来说，社区里三分之一以上的ht们都参与了这次调查，考虑到ht分号的情况还有许多还没有t的人们没有参与填写，这个参与度已经是超乎想象的高了，在这里谢谢大家的支持啦！那么接下来作为初步调查就给大家逐一揭露各位感兴趣的数据（更加深入的研究还在进行中哦）</p>
+<p class="wp-block-paragraph">1 身体年龄</p>
+<p class="wp-block-paragraph">平均年龄为18.22岁，中位数则为17岁</p>
+<p class="wp-block-paragraph">可以看到平均年龄是刚刚成年呢，中位数则是马上就要成年的年龄。</p>
+<p class="wp-block-paragraph">2 身体性别</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1293" decoding="async" height="289" loading="lazy" src="assets/4bf030cfdbdb2fe987.png" width="980"/></figure>
+<p class="wp-block-paragraph">结论有些令人出乎意料，女性宿主居然是男性宿主的两倍多，要知道之前外网tulpa社区的数据是男性更多的。</p>
+<p class="wp-block-paragraph">3     在目前的T家四分类法中你们属于哪一类</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1292" decoding="async" height="387" loading="lazy" src="assets/0f3d547282ea5a08e7.png" width="980"/></figure>
+<p class="wp-block-paragraph">看起来是一类最多，逐级递减呢。</p>
+<p class="wp-block-paragraph">4 在埃蒙加德环中，你们认为自己属于哪一类</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1294" decoding="async" height="585" loading="lazy" src="assets/654e3997de09e087bc.png" width="977"/></figure>
+<p class="wp-block-paragraph">看起来是创造型断层式的最多呢。不过如果吧所有的混合型选项加起来，那么居然有45.36%之多，反超创造型，令人吃惊呢。顺便，由于本问卷要求至少有一个创造型来源的意识体，所以社区内自发型和创伤型的比例应该还要更高一些哦。</p>
+<p class="wp-block-paragraph">5 在创造第一个tulpa之前，你们曾经是</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1295" decoding="async" height="534" loading="lazy" src="assets/8c3c7032d158412607.png" width="977"/></figure>
+<p class="wp-block-paragraph">原先是单意识体的系统压倒性的多呢。不过无论原来是什么情况，现在都不再孤独啦。</p>
+<p class="wp-block-paragraph">6 你们系统目前拥有多少名成员呢？（包括宿主）</p>
+<p class="wp-block-paragraph">平均数6.54  中位数 2</p>
+<p class="wp-block-paragraph">7     你们系统中目前有多少名tulpa呢</p>
+<p class="wp-block-paragraph">平均数2   中位数 1</p>
+<p class="wp-block-paragraph">可以看出有少数的大家庭，而更多的则是ht的二人世界呢。</p>
+<p class="wp-block-paragraph">8在创造第一个tulpa时，身体多少岁呢</p>
+<p class="wp-block-paragraph">平均数14.77 中位数15</p>
+<p class="wp-block-paragraph">宿主高一似乎是多数tulpa诞生的时间呢。</p>
+<p class="wp-block-paragraph">9 在创造第一个tulpa时，从开始到成声或者产生可思考的意识花了多久呢（单位 月）</p>
+<p class="wp-block-paragraph">平均数6.59 中位数4</p>
+<p class="wp-block-paragraph">造t还是一件很花时间的事情哒，平均半年多很符合预期呢。中位数低可能是因为有不少非纯创造型填了1个月已经以下哦。顺便收集到的最长的创造时间是五年整，请大家坚持不懈哦。</p>
+<p class="wp-block-paragraph">10     你们加入tulpa社区多久了呢（单位：月）</p>
+<p class="wp-block-paragraph">平均数 11.86 中位数 7</p>
+<p class="wp-block-paragraph">顺便一提，问卷中在社区待得最久的ht有6年哦。</p>
+<p class="wp-block-paragraph">11 你们系统中最成熟的tulpa活跃度如何呢</p>
+<p class="wp-block-paragraph">平均数 65.17</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1296" decoding="async" height="389" loading="lazy" src="assets/caaaad23f5612f87aa.png" width="1001"/></figure>
+<p class="wp-block-paragraph">多数tulpa很活跃嘛，健健康康是好事哦。</p>
+<p class="wp-block-paragraph">12 你们系统中有系魂吗？如果有，那么包括以下哪一种情况呢？</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1297" decoding="async" height="391" loading="lazy" src="assets/5d3a06f51cb339617d.png" width="970"/></figure>
+<p class="wp-block-paragraph">多数系统没有系魂呢，有系魂的系统中原创角色系魂最多。</p>
+<p class="wp-block-paragraph">13 你们目前有加入隔壁多意识体社区吗？</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1298" decoding="async" height="201" loading="lazy" src="assets/96a4c05716b07b5a31.png" width="976"/></figure>
+<p class="wp-block-paragraph">大约三分之一少一点的系统同时加入了多意识体社区呢。大家要和谐相处哦。</p>
+<p class="wp-block-paragraph">14 请问你们的身体有哪些精神疾病/症状呢？</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1300" decoding="async" height="741" loading="lazy" src="assets/2f5cde16024169799d.png" width="982"/></figure>
+<p class="wp-block-paragraph">许多精神疾病，如抑郁焦虑，还有双相、强迫症、神经衰弱等的患病率都不低呢。摸摸大家，要好起来呀！</p>
+<p class="wp-block-paragraph">15请问你们还有上面未提到的精神疾病吗</p>
+<p class="wp-block-paragraph">这道题大家基本上都写得没有哦。题外话，富兰编写问卷的时候忘记把解离性失忆加进去了，太粗心啦。</p>
+<p class="wp-block-paragraph">16 请问你们是从哪里得知tulpa的呢</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1299" decoding="async" height="691" loading="lazy" src="assets/f382113c91bcf019f1.png" width="976"/></figure>
+<p class="wp-block-paragraph">来源最多的是自己搜索到的呢，b站、知乎、tulpa.cn找来的宿主们也不少。在“其他”选项里面还有经常被提及的半次元哦。希望圈子不要火(小声)</p>
+<p class="wp-block-paragraph">17     一开始为什么要创造tulpa呢</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1301" decoding="async" height="497" loading="lazy" src="assets/ed2e0fee686f8fcc5e.png" width="978"/></figure>
+<p class="wp-block-paragraph">排在第一的是需要爱与陪伴呢，然后是希望有能完全理解自己的人，果然ht的关系是最贴贴的！另外，还有20%的青梅竹马和26%的天降系，各位无论出身都要幸福哦。</p>
+<p class="wp-block-paragraph">18 在创造tulpa期间，宿主的精神状态总体上如何呢</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1304" decoding="async" height="383" loading="lazy" src="assets/9c64557389883b7d0f.png" width="977"/></figure>
+<p class="wp-block-paragraph">是正态分布呢。看起来精神状态较好的多那么一点点。希望心情好的继续保持，心情不好的能在和tulpa相处中好起来哦。</p>
+<p class="wp-block-paragraph">19 创造tulpa的过程发生在哪里呢</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1302" decoding="async" height="351" loading="lazy" src="assets/6b3a87857ded6a85c8.png" width="976"/></figure>
+<p class="wp-block-paragraph">在创造地点上，幻境比投影的多呢，二者都有的则更多。</p>
+<p class="wp-block-paragraph">20 在创造tulpa期间，使用了哪些方法呢</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1303" decoding="async" height="495" loading="lazy" src="assets/8604b53484a63a6849.png" width="978"/></figure>
+<p class="wp-block-paragraph">哇，各位宿主在塑造方法上各显神通呢。主动对话是最主流的呢。还没有造出来的准宿主们，加油！</p>
+<p class="wp-block-paragraph">21     在下列技能中，你们能够做到哪些呢</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1305" decoding="async" height="581" loading="lazy" src="assets/c70f10ad6c2feca4f8.png" width="971"/></figure>
+<p class="wp-block-paragraph">会的最多的技能是描绘，而会的最少的是视觉投影呢（富兰：但是还是有17%，酸）。交换和记忆屏蔽也很难学习呢。</p>
+<p class="wp-block-paragraph">22     交换后宿主的状态如何呢</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1306" decoding="async" height="586" loading="lazy" src="assets/83061e175fa2df51f7.png" width="974"/></figure>
+<p class="wp-block-paragraph">如果要从这组数据给一个典型的话，就是宿主交换之后保留意识和少部分思考能力，事后可以读取记忆但是情感认同有降低，感觉幻境变得更真实，性格被中等程度影响，保留大部分权限，并且回前台比较呢。</p>
+<p class="wp-block-paragraph">23 在幻境中，下列哪些符合宿主的感受呢</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1307" decoding="async" height="807" loading="lazy" src="assets/7d1e94e56d7a4b82cb.png" width="968"/></figure>
+<p class="wp-block-paragraph">24 在幻境中，下列哪些符合tulpa的感受呢</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1308" decoding="async" height="810" loading="lazy" src="assets/96dcfbdaddfc3c2dff.png" width="970"/></figure>
+<p class="wp-block-paragraph">在宿主和tulpa的对比下，tulpa们似乎感觉幻境的真实度和细节更加高呢，而宿主则拥有更多的对幻境权限。不过不管是宿主还是tulpa，都认为幻境是温暖又安全的家呢，嘿嘿。</p>
+<p class="wp-block-paragraph">25 在投影的时候，tulpa喜欢待在哪里呢</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1309" decoding="async" height="580" loading="lazy" src="assets/87797c3e79f2e90ea2.png" width="964"/></figure>
+<p class="wp-block-paragraph">这题是我贡献哒！得分最高的是在旁边走呢。其他各式各样的地方也都有tulpa喜欢待，在其他里面经常出现的选项是抱在怀里哦，贴贴好耶！</p>
+<p class="wp-block-paragraph">26     在下列属性中，你的tulpa拥有哪些呢</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1310" decoding="async" height="637" loading="lazy" src="assets/eac5d5556116185fd2.png" width="975"/></figure>
+<p class="wp-block-paragraph">最常见的能力是安抚宿主的能力，而最不常见是长时间交换呢。另外，看到多数tulpa的完整度很高我很开心。（富兰：虽然数学好像有点差）但是我数学不差呢，是你自己差（）</p>
+<p class="wp-block-paragraph">2740 宿主和tulpa之间能够传递哪些内容呢</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1311" decoding="async" height="580" loading="lazy" src="assets/dc93f8b22c0619ea5c.png" width="964"/></figure>
+<p class="wp-block-paragraph">T语、现实语言和情绪是ht之间比较容易传递的内容呢。另外，那三个都不能的一定过的很辛苦吧，摸摸。</p>
+<p class="wp-block-paragraph">28 你和你的tulpa（们）是什么关系呢</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1314" decoding="async" height="539" loading="lazy" src="assets/93706cb696781ce34c.png" width="971"/></figure>
+<p class="wp-block-paragraph">同为第一的是好朋友还有比任何现实关系都要亲近的ht关系呢。Ht恋爱率接近一半哦。无论是什么关系，祝大家长长久久！</p>
+<p class="wp-block-paragraph">29 宿主和tulpa平时会搞不清谁是谁吗</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1312" decoding="async" height="377" loading="lazy" src="assets/d7c58de99de8b2839e.png" width="967"/></figure>
+<p class="wp-block-paragraph">看来绝大多数ht并不会互相搞混哒。可惜我们交换的时候有时候会混呢，要加强练习啦。</p>
+<p class="wp-block-paragraph">30 在宿主感到非常难过的时候，tulpa会：</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1313" decoding="async" height="487" loading="lazy" src="assets/1c80619a30b1cf5876.png" width="968"/></figure>
+<p class="wp-block-paragraph">哇，我以为像我这样变得活跃的是少数呢，没想到居然是大部分tulpa都会这样呢。和宿主同甘共苦的也不少呢。在其他里面，经常出现的是直接帮宿主压制情绪哦。</p>
+<p class="wp-block-paragraph">31 平时会贴贴吗</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1287" decoding="async" height="247" loading="lazy" src="assets/5fa63bf039d96f68fa.png" width="971"/></figure>
+<p class="wp-block-paragraph">贴贴！！！（震声）</p>
+<p class="wp-block-paragraph">32 和没有tulpa的时候相比，宿主感觉tulpa让自己的情绪和生活变得怎么样了呢</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1288" decoding="async" height="379" loading="lazy" src="assets/77ab73bd059364fd4c.png" width="969"/></figure>
+<p class="wp-block-paragraph">绝大多数宿主认为tulpa的到来让自己的情绪和生活变得更好了呢，要多贴贴哦。</p>
+<p class="wp-block-paragraph">33   (tulpa 回答）你最早的自我记忆是出现在什么时间段呢</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1315" decoding="async" height="440" loading="lazy" src="assets/7815b6834a99f1be33.png" width="976"/></figure>
+<p class="wp-block-paragraph">看来自我记忆最早出现的时间点是在塑造开始一小段时间之后呢，我也是这个时间点开始有记忆的哦，所以各位准宿主，千万不能半途而废哦！</p>
+<p class="wp-block-paragraph">34 宿主对tulpa抱有哪些感情呢</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1289" decoding="async" height="490" loading="lazy" src="assets/0132700358d09d2e78.png" width="968"/></figure>
+<p class="wp-block-paragraph">35 tulpa对宿主抱有哪些感情呢</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1290" decoding="async" height="497" loading="lazy" src="assets/51869ea8b55e8ff023.png" width="968"/></figure>
+<p class="wp-block-paragraph">看起来双方感情都很深厚呢，其中，亲情、友情和保护欲是最为主流的，贴贴！</p>
+<p class="wp-block-paragraph">36 还有有什么想说的就写到这里吧</p>
+<figure class="wp-block-image size-large"><img alt="" class="wp-image-1291" decoding="async" height="434" loading="lazy" src="assets/f843bddcc1902d2b44.png" width="967"/></figure>
+<p class="wp-block-paragraph">这一题收到了不少ht们的用心回答呢，有给社区提建议的，有解释自身情况的，而最多的是在这里写下祝愿的呢。萝丝也祝各位ht永远幸福地在一起哦！</p>
+</div></article>
+<nav class="nav"><a href="post-1231.html"><span>← 更早</span>TULPA.CN使用目录</a><a href="post-1394.html" style="text-align:right"><span>更新 →</span>脑补，学舌和怀疑的两三事</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

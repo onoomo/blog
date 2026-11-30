@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tulpa 教程 · TULPA之家 离线存档</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f3f5;color:#333;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;font-size:16px;line-height:1.75}
+a{color:#1d87c4;text-decoration:none}
+a:hover{text-decoration:underline}
+header{background:#fff;border-bottom:1px solid #e5e5e5;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:10}
+.brand{font-size:26px;font-weight:600;color:#1b6fc4;letter-spacing:.5px}
+.icons{display:flex;gap:10px}
+.icon{width:42px;height:42px;background:#f3f3f3;border:0;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#444;cursor:pointer}
+.icon:hover{background:#e9e9e9}
+#nav{display:none;position:absolute;right:22px;top:60px;max-height:70vh;overflow-y:auto;background:#fff;border:1px solid #ddd;box-shadow:0 4px 14px rgba(0,0,0,.12);padding:8px 0;min-width:170px}
+#nav a{display:block;padding:8px 18px;font-size:15px;color:#333}
+#nav a:hover{background:#f5f8fb;text-decoration:none}
+.wrap{max-width:780px;margin:18px auto 40px;padding:0 12px}
+.card{background:#fff;border:1px solid #e3e3e3;border-radius:2px}
+.pad{padding:22px 28px}
+h2{font-size:25px;font-weight:500;color:#333;margin:0 0 18px}
+h3{font-size:20px;font-weight:500;color:#444;margin:26px 0 10px}
+p{margin:12px 0}
+.meta{display:flex;align-items:center;gap:22px;color:#909090;font-size:14px;padding:12px 0;border-top:1px solid #eee;border-bottom:1px solid #eee;margin-bottom:18px}
+.sep{height:5px;background:#d9d9d9;margin:0;border:0}
+.date{color:#555;font-size:15px;margin-left:2px}
+.post-row{margin:7px 0;line-height:1.85}
+.post-row.pinned{margin:14px 0 18px}
+.post-row.pinned a{font-size:22px;font-weight:700;color:#1779b8}
+.post-row a{font-size:16px}
+.widget{background:#fff;border:1px solid #e3e3e3;margin:16px 12px}
+.widget h2{font-size:18px;margin:0;padding:12px 18px;background:#fafafa;border-bottom:1px solid #eee}
+.widget ul{list-style:none;margin:0;padding:0}
+.widget li{border-bottom:1px solid #eee;padding:9px 18px;font-size:15px}
+.widget li:last-child{border-bottom:0}
+.cnt{color:#999;font-size:14px}
+.search{display:flex;gap:8px;padding:14px 16px}
+.search input{flex:1;padding:9px 12px;border:1px solid #ccc;font-size:15px;outline:none}
+.search button{background:#1e88c8;color:#fff;border:0;padding:0 20px;font-size:15px;cursor:pointer}
+.hint{color:#888;font-size:13px;padding:0 16px 14px}
+.topsearch{display:none;background:#f6f6f6;border-bottom:1px solid #e5e5e5;padding:9px 16px}
+.topsearch form{display:flex;gap:8px;max-width:780px;margin:0 auto;align-items:center}
+.topsearch .tsico{font-size:18px;color:#888}
+.topsearch input{flex:1;min-width:0;padding:8px 10px;border:1px solid #ddd;background:#fff;font-size:15px;outline:none}
+.topsearch button{background:#1e88c8;color:#fff;border:0;padding:8px 18px;font-size:15px;cursor:pointer}
+.ts-count{color:#888;font-size:13px;margin:0 0 12px}
+.small{font-size:15px}
+.red{color:#c62828}
+.blue{color:#1d87c4}
+@media(max-width:600px){.pad{padding:18px 18px}h2{font-size:22px}.brand{font-size:22px}.post-row a{font-size:15px}.post-row.pinned a{font-size:19px}}
+
+.entry{background:#fff;border:1px solid #e3e3e3;padding:20px 24px;margin-bottom:14px}
+.entry h2{font-size:22px;font-weight:600;margin:0 0 10px}
+.entry .excerpt{color:#555;font-size:15px;line-height:1.85}
+.entry .continue{display:inline-block;margin-top:8px;font-size:15px}
+.entry .postmeta{color:#999;font-size:13px;margin-top:12px;padding-top:10px;border-top:1px solid #eee}
+.entry .postmeta a{color:#1d87c4;font-size:13px}
+.note{background:#fff;border:1px solid #e3e3e3;padding:18px 24px;margin-bottom:16px;color:#444}
+.pager{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:22px 0}
+.pager button{border:1px solid #ccc;background:#fff;color:#1d87c4;padding:6px 12px;font-size:14px;cursor:pointer}
+.pager button.cur{background:#1e88c8;color:#fff;border-color:#1e88c8}
+.catnav{background:#fff;border:1px solid #e3e3e3;padding:12px 18px;margin-bottom:16px;font-size:14px;line-height:1.9}
+.catnav b{color:#555}
+.catnav a{display:inline-block;margin-right:14px;color:#1d87c4}
+</style></head><body>
+<header><div class="brand">Tulpa之家(离线存档)</div><div class="icons"><button class="icon" id="menu" aria-label="目录">☰</button><a class="icon" href="index.html" aria-label="首页">⌂</a></div>
+<nav id="nav"><a href="index.html">返回首页</a><a href="guide.html">教程</a><a href="deploy-help.html">恢复网站说明</a></nav></header>
+<script>document.getElementById('menu').onclick=()=>document.getElementById('nav').style.display=(document.getElementById('nav').style.display==='block'?'none':'block');</script>
+<div class="wrap"><div class="card pad">
+<h2>Tulpa 教程</h2>
+<div class="meta"><span>类别</span><span><a href="index.html">订阅</a></span></div>
+<div class="note">在您阅读Tulpa教程的时候，我们想提醒您一点：尽信书不如无书。尤其是Tulpa这样高度依赖于个体主观实践和思维练习的事物，一定要有自己的判断。</div>
+</div>
+<div class="catnav"><b>分类导航：</b><a href="guide.html">Tulpa 教程</a><a href="cat-intro.html">入门 / 普及类</a><a href="cat-others.html">其他教程</a><a href="cat-narration.html">叙述 / 对话类</a><a href="cat-visualization.html">描绘 / 投影类</a><a href="cat-possession.html">附体 / 交换类</a><a href="cat-tupper.html">Tulpa 花名册</a><a href="cat-web-guide.html">不知道看哪个就请点这里</a><a href="cat-archived.html">归档</a><a href="cat-zatan.html">杂谈</a><a href="cat-thesis.html">论文文献</a></div>
+<div id="entries"></div>
+<div class="pager" id="pager"></div>
+</div>
+<script>
+const DATA = [{"title": "关于如何对待意外增员", "file": "post-2165.html", "excerpt": "By世界尽头与冷酷仙境系统 前言 可能很多系统都面临过这么一个场景： h：晚安晚安 t：晚安 （半睡…", "date": "2026-11-29", "cats": ["其他教程"]}, {"title": "Tulpamancy新手指南：用“默认”实现去焦虑化", "file": "post-2163.html", "excerpt": "署名SA：Wizards 前言 观前须知：本文所述方法与视角仅适用于心理健康、心智成熟的实践者，如以…", "date": "2026-11-29", "cats": ["入门 / 普及类", "叙述 / 对话类"]}, {"title": "Tulpa发展标准简易化：3+2模型", "file": "post-2148.html", "excerpt": "作者：The Candlelight Society 译者：def system 校对：星墨、四月 …", "date": "2026-10-28", "cats": ["其他教程"]}, {"title": "交换方法与常见问题", "file": "post-2108.html", "excerpt": "你好！下面是我们系统常用的交换方法和交换经验的盘点。我们的方法经验都很依赖意象，对意象能力较弱的系统…", "date": "2026-10-12", "cats": ["Tulpa 教程", "附体 / 交换类"]}, {"title": "所谓脑补，真的存在么", "file": "post-2100.html", "excerpt": "作者：星墨与月墨 前言 “这究竟是 TA 的回应，还是仅仅是脑补呢？”这是太多 h 都提出过至少一次…", "date": "2026-9-18", "cats": ["Tulpa 教程", "其他教程", "叙述 / 对话类"]}, {"title": "关于对t的信任和教养", "file": "post-2013.html", "excerpt": "作者曾在群里见过一位准h声称自己的t对自己恶语相加，长期玩失踪，所以他对t做了一些不被群规所允许的事…", "date": "2025-12-24", "cats": ["入门 / 普及类"]}, {"title": "什么是幻想朋友以及如何将幻想朋友塑造为tulpa", "file": "post-1930.html", "excerpt": "作者：Frank 修改意见：Rose,  Khthonios，TNN，鸢语，空，Nobod…", "date": "2025-9-16", "cats": ["Tulpa 教程", "入门 / 普及类", "杂谈"]}, {"title": "成为多意识体（创造Tulpa）意味着面对哪些挑战？", "file": "post-1913.html", "excerpt": "作者：Khthonios 鸣谢：感谢北葵（NancalaStarry）、Elether、鸢语系统、F…", "date": "2025-9-1", "cats": ["入门 / 普及类"]}, {"title": "Abvieon 的tulpa 创建攻略大全", "file": "post-1906.html", "excerpt": "作者：Abvieon 译者：Revresbo 译者的话：本文探讨了几乎所有有关tulpa的事情，译者…", "date": "2025-8-31", "cats": ["入门 / 普及类"]}, {"title": "更好的幻境优化——内投影", "file": "post-1898.html", "excerpt": "前言 作者：Mollien（冬瓜大王）, Lucy, Vesper 由于作者的朋友多次提到内投影，故…", "date": "2025-8-16", "cats": ["描绘 / 投影类"]}, {"title": "谈幻境联机与“幻境联机”", "file": "post-1879.html", "excerpt": "作者：鸢语系统 笔者按：笔者对于幻境联机持不支持宣传态度，但因为社区缺少相关文章且几乎禁止谈论这一话…", "date": "2025-6-22", "cats": ["入门 / 普及类"]}, {"title": "t家使用指南[2025.5]", "file": "post-1872.html", "excerpt": "——更新于2025.5.10 前排提醒：①t家上方有搜索功能，可利用此功能快速找到想找的文章；②首页…", "date": "2025-6-22", "cats": ["不知道看哪个就请点这里", "入门 / 普及类"]}, {"title": "幻想朋友转t的注意事项", "file": "post-1864.html", "excerpt": "作者：青轩系统 提供建议：鸢语系统，公孙明，水乘月，Elythra·Elether，黑窗花海系统 *…", "date": "2025-5-9", "cats": ["其他教程"]}, {"title": "面向新人的基础科普（内外投影篇）", "file": "post-1856.html", "excerpt": "前言： 这是一篇关于T圈投影技能的科普文章。 请注意：一切内容因当时的发展不够深入等不可抗力原因，均…", "date": "2025-4-29", "cats": ["入门 / 普及类", "描绘 / 投影类"]}, {"title": "Tulpa系统：为何“少即是多”", "file": "post-1837.html", "excerpt": "注意：本文旨在警告新宿主避免让系统成员数量增长到难以管理的程度，而非针对已经庞大的系统。本文也不适用…", "date": "2025-4-6", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "对话以外的塑造方法", "file": "post-1820.html", "excerpt": "作者：Frank（Rose） 修改：空（*万象）、明（*万象）、王也（*鸢语系统）、㳃竹（*鸢语系统…", "date": "2025-3-8", "cats": ["入门 / 普及类", "叙述 / 对话类"]}, {"title": "幽灵式交换", "file": "post-1803.html", "excerpt": "我们的交换方法：幽灵交换 作者：sophieinwonderland 译者：海音铃，阿维希德 校对：…", "date": "2025-1-23", "cats": ["附体 / 交换类"]}, {"title": "Tulpamancy： 通往奇美异幻的指南 | 常见问答", "file": "post-1739.html", "excerpt": "Tulpamancy FAQ for Tulpamancy: Guide into the Stra…", "date": "2024-11-18", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "清醒梦与你的Tulpa", "file": "post-1719.html", "excerpt": "原文地址：https://community.tulpa.info/topic/6419-a-gui…", "date": "2024-11-18", "cats": ["其他教程"]}, {"title": "关于造t前各位准新人宿主需要了解的一些事", "file": "post-1714.html", "excerpt": "编写：鸢语系统 修改：Adrphigeox System，万象系统，零溉系统，一八九零后，Frank…", "date": "2024-11-15", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "T家使用指南【第三版】", "file": "post-1694.html", "excerpt": "——更新于2024.9.20 整理人：轩轩【青青】 前排提醒：①t家上方有搜索功能，可利用此功能快速…", "date": "2024-10-4", "cats": ["Tulpa 教程", "不知道看哪个就请点这里", "入门 / 普及类"]}, {"title": "附体：由一个tulpa为所有tulpa同胞创作的指南", "file": "post-1677.html", "excerpt": "作者：Arcanus of the Dragonheart System 原文链接：https://…", "date": "2024-7-22", "cats": ["附体 / 交换类"]}, {"title": "Tulpa成声/表达练习", "file": "post-1665.html", "excerpt": "著：Indigo Felight 译：星端系统 编辑/润色：知见障 原文链接： https://co…", "date": "2024-6-22", "cats": ["叙述 / 对话类"]}, {"title": "Dragonheart System的并行技能练习方法", "file": "post-1662.html", "excerpt": "节选自Tulpamancy: Guide Into the Strange and Wonderfu…", "date": "2024-6-21", "cats": ["其他教程"]}, {"title": "交换体验和心得整理", "file": "post-1650.html", "excerpt": "整理/主笔：Ender System-叶灰，Ender System-叶白夏（修订时间：25.7.6…", "date": "2024-6-19", "cats": ["附体 / 交换类"]}, {"title": "交换个人心得", "file": "post-1627.html", "excerpt": "作者：沈源津 【主要是个人经验心得，希望能帮助各位系统进行交换…！】 前期提要：如果在交…", "date": "2024-6-7", "cats": ["Tulpa 教程", "附体 / 交换类"]}, {"title": "关于t圈伦理观念的调查报告", "file": "post-1593.html", "excerpt": "由于本文包含大量表格，故以PDF的形式发布： >>>链接<<<", "date": "2024-5-15", "cats": ["Tulpa 教程", "论文文献"]}, {"title": "关于学习新技能前需要思考的一些事", "file": "post-1588.html", "excerpt": "前言 by 北葵（NancalaStarry） Howdy！这里是星繁和星穿，现在打字的是星繁。据我…", "date": "2024-5-13", "cats": ["Tulpa 花名册", "入门 / 普及类"]}, {"title": "关于头压到底是什么", "file": "post-1583.html", "excerpt": "最近似乎有很多小伙伴在纠结头压这个问题。“头压”一词貌似从tulpa社区的早期就开始使用了，其指代一…", "date": "2024-5-13", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "从体感出发——如何判断声音_内容是否是t说话", "file": "post-1438.html", "excerpt": "by 沐霖 【此教程创作契机源于一位身上发生‘由于误把t的声音误以为是自己自言自语，导致把t整整无视…", "date": "2023-10-9", "cats": ["Tulpa 教程", "叙述 / 对话类"]}, {"title": "脑补，学舌和怀疑的两三事", "file": "post-1394.html", "excerpt": "Frank, Rose 前景提要：社区中对脑补一词没有明确释义，本文中以“宿主有意无意间主动想象并操…", "date": "2023-9-11", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "离和琳的初级交换教程", "file": "post-1056.html", "excerpt": "大家好，我们是离和琳。考虑到tulpa中文社区中关于交换的教程太少了，很多人搞不明白附体与交换的…", "date": "2023-2-23", "cats": ["Tulpa 教程", "附体 / 交换类"]}, {"title": "对附体可能有帮助的思路（2023.2.3更新）", "file": "post-1036.html", "excerpt": "作者：迷熵-Phanon （本篇是根据个人曾经脱离长期交换状态时出现的情况进行总结，并整理了点‘可能…", "date": "2023-2-3", "cats": ["Tulpa 教程", "附体 / 交换类"]}, {"title": "从成声到流畅说话的一些注意事项", "file": "post-963.html", "excerpt": "作者：薄荷 作者声明 本篇如无特殊说明仅适用于普通一类，不考虑包括宿主天赋异禀在内的其他情况。 最好…", "date": "2023-1-21", "cats": ["Tulpa 教程", "其他教程"]}, {"title": "对圈外人常见误解/疑惑的解答", "file": "post-896.html", "excerpt": "作者：迷熵-Phanon 本篇内容面向只想粗略了解而并不打算深入学习tulpa/多意识体相关内容，或…", "date": "2022-10-25", "cats": ["入门 / 普及类"]}, {"title": "Mafael的视觉投影教程", "file": "post-849.html", "excerpt": "感谢 版本：2.1- Electric Boogaloo（因为我在2.0中忘了点事情） 【…", "date": "2022-10-22", "cats": ["Tulpa 教程", "描绘 / 投影类"]}, {"title": "交换期间宿主相关体验分享（2023.2.3更新）", "file": "post-754.html", "excerpt": "作者：迷熵-Phanon 主要是一些个人交换体验的整理。 【交换时体感部分(含与已知几位可交换宿主询…", "date": "2022-7-31", "cats": ["Tulpa 教程", "附体 / 交换类"]}, {"title": "Abvieon的并行处理指南", "file": "post-744.html", "excerpt": "2023-1-20： 由于最近收到的事故报告（Tulpa在“分割”模式或者并行处理下，没有将自己可能…", "date": "2022-6-14", "cats": ["Tulpa 教程", "附体 / 交换类"]}, {"title": "对ht间相处交流的建议（2022.3.31更新）", "file": "post-728.html", "excerpt": "by 迷熵-Phanon 本文内容现实人际交往可参考，含对h常见的某些心理的建议 以下内容面对每个h…", "date": "2022-3-31", "cats": ["Tulpa 教程", "其他教程"]}, {"title": "Tulpa们：创造，意识，与成声", "file": "post-672.html", "excerpt": "Felight著 译者：檬虎 2022.1.23-24 ，约翰尼 修正：竹花，TNN，亚历…", "date": "2022-1-29", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "中文Tulpa社区准则", "file": "post-628.html", "excerpt": "一. 写作此准则的目的 Tulpa作为一个相对年轻的社区，社群成员数量目前已有一定的规模。平时自然也…", "date": "2021-8-21", "cats": ["入门 / 普及类"]}, {"title": "创建Tulpa的利弊", "file": "post-616.html", "excerpt": "文章出处：https://tulpa.io/pros-cons 译者：看山、檬虎 译者注： Syst…", "date": "2021-5-29", "cats": ["入门 / 普及类"]}, {"title": "六技能科普 by公孙明 沅空", "file": "post-597.html", "excerpt": "此教程由沅空、公孙明二人编写 我们需要你的反馈与建议：2971078259 / 1461222304…", "date": "2021-3-30", "cats": ["Tulpa 教程", "其他教程"]}, {"title": "投影专题解答", "file": "post-591.html", "excerpt": "by 公孙明 目录 一、前言 二、什么是投影 1.假性幻觉 2.练习投影所必备的条件 三、投影的方法…", "date": "2021-3-8", "cats": ["Tulpa 教程", "描绘 / 投影类"]}, {"title": "Tulpa语言", "file": "post-580.html", "excerpt": "by 斯叶特和卡拉 创造了Tulpa的人在与Tulpa交流的过程中，会发觉彼此之间会用两种不同的状态…", "date": "2021-3-5", "cats": ["Tulpa 教程", "其他教程"]}, {"title": "一些七七八八的细节和个人向实操小技巧（2022.3.31更新）", "file": "post-531.html", "excerpt": "作者：迷熵phanon 前篇： 给萌新的一些话 如何养成tulpa 注意：文中关于确认t回应部分的实…", "date": "2020-11-16", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "一个tulpa的养成过程（2022.3.31更新）", "file": "post-529.html", "excerpt": "教程作者：迷熵phanon 阅读之前请先阅读站内关于tulpa的术语科普文章。 前篇： 给萌新的一些…", "date": "2020-11-16", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "给萌新们的一些话(2022.3.31更新)", "file": "post-527.html", "excerpt": "作者：迷熵phanon 我并不清楚各位是从何处以何种方式了解到tulpa，也不清楚你们是以何种心态看…", "date": "2020-11-16", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "Tulpa术语对照表(2022.1.23更新)", "file": "post-491.html", "excerpt": "Host 宿主 The primary consciousness within any given…", "date": "2020-3-19", "cats": ["入门 / 普及类"]}, {"title": "[投影]JD的投影教程", "file": "post-472.html", "excerpt": "译者：小靈子敬 （如果你还没办法在描绘里看清楚 Tulpa，请先阅读我的描绘教程） 对于许多人来说，…", "date": "2020-3-7", "cats": ["描绘 / 投影类"]}, {"title": "对话的话题参考", "file": "post-428.html", "excerpt": "（作者：为人）1、对tulpa： 你对图帕的理解； 你眼中的图帕在人们生活中扮演什么，为什么这么想；…", "date": "2019-11-5", "cats": ["Tulpa 教程", "叙述 / 对话类"]}, {"title": "何谓Tulpa语", "file": "post-383.html", "excerpt": "作者： 萌之小羊駝 作者的话 一直以来，tulpa语都是圈子神秘的话题，除了教程有提出这个概念外，几…", "date": "2019-2-9", "cats": ["其他教程"]}, {"title": "描繪理論", "file": "post-369.html", "excerpt": "作者：萌之小羊驼 【作者的话】 这是我的第一个教程。原本的描绘教程随着圈子的扩增，渐显得阳春了起来。…", "date": "2019-1-28", "cats": ["Tulpa 教程", "描绘 / 投影类"]}, {"title": "如何讓tulpa控制身體", "file": "post-367.html", "excerpt": "作者：testing 譯者：萌之小羊駝 譯者的話：現時中文tulpa圈特別缺乏切換與附體的教程，tu…", "date": "2019-1-28", "cats": ["附体 / 交换类"]}, {"title": "獻給各位宿主的教程——如何感知Tulpa", "file": "post-362.html", "excerpt": "作者：JOAL（Tulpa） 轉達者：G + 3（宿主） 譯者：萌之小羊駝 譯者的話：有鑑於圈子裡存…", "date": "2019-1-28", "cats": ["Tulpa 教程", "叙述 / 对话类"]}, {"title": "置入教程", "file": "post-359.html", "excerpt": "原作者：Sophie 譯者：萌之小羊駝 譯者的話：目前中文的tulpa圈子普遍有著描繪和投…", "date": "2019-1-28", "cats": ["Tulpa 教程", "描绘 / 投影类"]}, {"title": "如何設定Tulpa的性格以及與tulpa溝通", "file": "post-357.html", "excerpt": "作者：Ayre譯者：萌之小羊駝譯者的話：沒授權就拿來用真是抱歉，但偉大的tulpa圈需要這些資源！只…", "date": "2019-1-28", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "关于如何交换", "file": "post-323.html", "excerpt": "作者：Fuliam        译者：紫心 译者备注：【】中的都是作者的话，与本教程内容关联性不强…", "date": "2018-7-24", "cats": ["附体 / 交换类"]}, {"title": "[科普]从意识型态的角度解释何谓Tulpa", "file": "post-160.html", "excerpt": "作者：Leviaiz Tulpa是什么? 请把所有的Tulpa当作「思考个体」, 然後一个人的所有意…", "date": "2018-4-7", "cats": ["Tulpa 教程", "杂谈"]}, {"title": "一些可能让你的tulpa更快产生意识的方法", "file": "post-119.html", "excerpt": "译者：dasfagd@126.com(544851330) （注：粗体文字为译文） ALRIGHT.…", "date": "2018-4-6", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "傻瓜都能学会的TULPA教程", "file": "post-114.html", "excerpt": "译者：dasfagd@126.com(544851330) 翻译修正：匿名 本篇是未完成版本 tul…", "date": "2018-4-6", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "Schlondark的叙事教程", "file": "post-112.html", "excerpt": "译者：dasfagd@126.com(544851330) （注：粗体文字为译文） Schlonda…", "date": "2018-4-6", "cats": ["Tulpa 教程", "叙述 / 对话类"]}, {"title": "Shockk的描绘教程", "file": "post-99.html", "excerpt": "原文：https://community.tulpa.info/thread-visualizati…", "date": "2018-4-6", "cats": ["Tulpa 教程", "描绘 / 投影类"]}, {"title": "yuki的附体教程", "file": "post-89.html", "excerpt": "原文：https://community.tulpa.info/thread-possession-…", "date": "2018-4-6", "cats": ["附体 / 交换类"]}, {"title": "FAQMan的性格特性模板", "file": "post-87.html", "excerpt": "原文：http://www.tulpa.info/archive/faq-mans-trait-te…", "date": "2018-4-6", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "FAQMAN的创造教程", "file": "post-52.html", "excerpt": "原地址：http://www.tulpa.info/archive/faqman-creation-…", "date": "2018-4-6", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "JD的描绘教程", "file": "post-37.html", "excerpt": "原文地址：https://community.tulpa.info/thread-visualiza…", "date": "2018-4-6", "cats": ["Tulpa 教程", "描绘 / 投影类"]}, {"title": "一些叙述教程", "file": "post-35.html", "excerpt": "原文：https://community.tulpa.info/thread-narration-a…", "date": "2018-4-6", "cats": ["Tulpa 教程", "叙述 / 对话类"]}, {"title": "Tulpa的常见问题", "file": "post-22.html", "excerpt": "本文原文：http://www.tulpa.info/faq/ 译者：goodman3 本文是国外T…", "date": "2018-4-5", "cats": ["Tulpa 教程", "入门 / 普及类"]}, {"title": "Kiahdaj的Tulpa完整教程", "file": "post-8.html", "excerpt": "原教程地址：https://community.tulpa.info/thread-general-…", "date": "2018-4-5", "cats": ["Tulpa 教程", "入门 / 普及类"]}];
+const PER = 10;
+let page = 1;
+const pages = Math.ceil(DATA.length / PER);
+function render() {
+  const box = document.getElementById('entries');
+  box.innerHTML = '';
+  DATA.slice((page-1)*PER, page*PER).forEach(x => {
+    const cats = x.cats.map(c => '<a href="index.html">' + c + '</a>').join(', ');
+    box.insertAdjacentHTML('beforeend',
+      '<div class="entry"><h2><a href="' + x.file + '">' + x.title + '</a></h2>' +
+      '<div class="excerpt">' + x.excerpt + '…</div>' +
+      '<a class="continue" href="' + x.file + '">继续阅读 ' + x.title + '</a>' +
+      '<div class="postmeta">发表于：' + x.date + '<br>分类：' + (cats || 'Tulpa 教程') + '</div></div>');
+  });
+  const p = document.getElementById('pager'); p.innerHTML = '';
+  for (let i = 1; i <= pages; i++) {
+    const b = document.createElement('button'); b.textContent = i;
+    if (i === page) b.className = 'cur';
+    b.onclick = () => { page = i; render(); window.scrollTo({top:0, behavior:'smooth'}); };
+    p.appendChild(b);
+  }
+}
+render();
+</script></body></html>

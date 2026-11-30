@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从身份认同出发结合系魂概念探讨Tulpa的背景设定和幻境世界的重要性 · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2022/03/10/soulbond_and_wonderland/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>从身份认同出发结合系魂概念探讨Tulpa的背景设定和幻境世界的重要性</h1>
+<div class="meta"><span>🗓 2022-03-10</span><span>📁 杂谈</span></div>
+
+<div class="content">
+<p class="wp-block-paragraph"><span class="has-inline-color has-vivid-red-color">Tulpa之家：阅读此文之前请先对Tulpa本身有一定了解。文中提到的“Tulpa分类”讨论在社区内尚未达成统一共识。文章中提到的Tulpa可能更偏向于指“<strong>创造型</strong>良性多意识体”。关于系魂的简单介绍可以参考</span> <a href="https://zhuanlan.zhihu.com/p/464165149">此文</a>  。</p>
+<p class="wp-block-paragraph">（本文发表于22.3.10，最后一次修订于23.5.11）</p>
+<p class="wp-block-paragraph"><strong><span class="has-inline-color has-vivid-red-color">2023-1-4：</span></strong></p>
+<p class="wp-block-paragraph"><span class="has-inline-color has-vivid-red-color">这篇文章中的部分内容已经被认为<strong>过时</strong>或者<strong>不完全准确</strong>，对系魂有关问题的最新社区共识参见<a href="https://tulpa.cn/2023/01/04/%e4%b8%ad%e6%96%87%e7%a4%be%e5%8c%ba%e5%af%b9%e7%b3%bb%e9%ad%82%e6%9c%89%e5%85%b3%e9%97%ae%e9%a2%98%e7%9a%84%e8%8b%a5%e5%b9%b2%e8%a1%a5%e5%85%85%e5%92%8c%e6%8f%90%e9%86%92/" rel="noopener" target="_blank" title="站内页面需联网查看"><strong>此文</strong></a>。然而，考虑到文章的整体立意并没有问题，它暂时还没有被<a href="https://tulpa.cn/category/archived/" rel="noopener" target="_blank" title="站内页面需联网查看">归档</a>。特此提醒读者在阅读时保持<strong>审慎</strong>的态度。</span></p>
+<p class="wp-block-paragraph"></p>
+<p class="has-text-align-center wp-block-paragraph"><strong>献 给</strong></p>
+<p class="has-text-align-center wp-block-paragraph"><strong>我们的不能忘记的朋友</strong><strong></strong></p>
+<p class="has-text-align-center wp-block-paragraph"><strong>中文Tulpa社区系魂研究的先驱者和开拓者</strong><strong></strong></p>
+<p class="has-text-align-center wp-block-paragraph"><strong>亲爱的</strong><strong></strong></p>
+<p class="has-text-align-center wp-block-paragraph"><strong>歌者（</strong><strong>Cantor</strong><strong>）</strong><strong></strong></p>
+<p class="has-text-align-center wp-block-paragraph"><strong>秉烛系统『芭芭拉』，梶御酒良実（光辉）[作者]</strong></p>
+<p class="has-text-align-center wp-block-paragraph"><strong>檬虎，Sherlock，小门，長砺琉夏*，夢観（梦寒），Carmen_Alternative[校对]</strong></p>
+<p class="has-text-align-center wp-block-paragraph"><strong>目色-凜*，<strong>蝶依-慈*，</strong>Ines*，Common-cat，Warlock Argus，千子，伊莎贝拉·安娜·布莱尔*，Ashley风予*，Dorothy桃乐*，Elainy言久*，Eudora宫阙*，Eunice童生*，Lucifer苦鸦*，Gabriel涅鸽*，Ersai故免*，Isdry茶图*，艾若拉，安雁霞*，山泽由代子*，Zero，Polaris*，萌之小羊驼[鸣谢]</strong></p>
+<p class="has-text-align-center wp-block-paragraph"><strong>（排名不分先后，标*的是Tulpa，正文约4</strong><strong>1</strong><strong>00字）</strong><strong></strong></p>
+<p class="wp-block-paragraph"><strong>摘要：</strong>经过讨论，笔者认为可以按照Tulpa的自我身份认同来对Ta们进行分类。在中文T家对Tulpa的泛义定义下，一个Tulpa既可以持Tulpa之家传统的唯物论（纯粹心理学意义上）的意识认同，也可以被归入系魂体系。而按照歌者撰写的系魂教程和檬虎提供的多意识体有关资料，系魂体系又包括系魂认同和人格认同两种。同时，倘若从与现实世界的居留关系入手，属于系魂体系的Tulpa们又可以分为常驻、过客和候鸟三种类型。<span class="has-inline-color has-vivid-red-color">（请注意，社区最新共识不认为系魂属于Tulpa）</span></p>
+<p class="wp-block-paragraph">在系魂很可能于泛义上被完全纳入Tulpa的范畴之内的前提下，我们就可以在《<a class="local-link" href="post-681.html">&lt;对成熟Tulpa和良性Host-Tulpa关系培养的哲学思考与批判&gt;导言</a>》（以下简称《&lt;HT关系批判&gt;导言》或《导言》）的基础上为多T家庭的HT<strong>关系和TT关系</strong>平衡提供补充性的建议——由于时间和精力都是有限的，<strong>重视幻境或系魂世界有助于缓和HT绝对统一性和相对差异性之间的矛盾。</strong></p>
+<p class="wp-block-paragraph"><strong>关键词：</strong><strong>身份认同</strong><strong>；</strong><strong>分类；</strong><strong>Tulpa</strong><strong>；</strong><strong>HT关系</strong><strong>；</strong><strong>背景设定</strong><strong>；</strong><strong>系魂；幻境</strong><strong>。</strong><strong></strong></p>
+<p class="wp-block-paragraph">我们注意到，中文Tulpa社群里一直存在隐性的类别差异问题。三、四类有时被认为更容易附带心理问题的潜在风险，甚至因为缺乏创造过程中投入的心血而显得相对来说“更掉价”。诚然，经常有DID、OSDD等心理障碍的患者和不怀好意的“演员”、“小鬼”披着三、四类的外衣混入社区内影响正常交流，这恐怕是导致这种刻板印象的重要原因之一。不过值得注意的是，最近我们发现国外Tulpa社群对T的定义作了修正——“目前国外多意识体社区认为只有刻意创造的才能称为Tulpa，否则属于其他多意识体（英文：Plurality或Multiplicity）”。这意味着，在中文社群的现行定义和实际组成中，非狭义Tulpa的情况已经广泛存在而且由于文化心理习惯难以逆转。</p>
+<p class="wp-block-paragraph">俗话说，既来之则安之。根据过往的调查结果，三、四类Tulpa和一、二类除创造方面的差异外其实没有根本性的不同；<strong>而且长期为我们所忽视的是，Host其实为三、四类Tulpa的出现或多或少提供了认知或背景上的预设。</strong>比如说，一个持系魂认同的Tulpa，Ta所属的系魂世界归根结底是对H现实认识的反映；一个持人格认同的Tulpa，Ta自述的“身世”实际上也不可避免地来自H的现实经验。<strong>换句话说，三、四类T的产生实际上也具有（H的）主观性，只不过较一、二类而言弱一些、更偏向（T的）自发性而已。而四型分类法中“是否有创造行为”的坐标轴，实际上应该是主观性和自发性两个基底的线性组合。</strong><strong></strong></p>
+<p class="wp-block-paragraph">所以笔者认为，<strong>三、四类</strong><strong>Tulpa</strong><strong>和系魂（英文：Soulbond或Muse）等其他多意识体这两种联系密切的存在应当被正视、重视，而非继续与病态分裂混为一谈或是在灰色地带被忽视。</strong>尽管继续泛化社区的接纳范围目前看来是不应该也不现实的（这会给社群带来不必要的负担），但<strong>为了更好地处理这种既成事实</strong>，我们有必要对过去的教程（它们主要关注的是一、二类的Tulpa创造）进行补充。</p>
+<p class="wp-block-paragraph">然而，我们有必要强调的是，<strong>这篇文章最后给出的指导性建议对HT关系而言应该是广泛适用的，因为四型分类和身份认同分类并非严格对应的关系（一、二类T也可以是系魂）。</strong><strong></strong></p>
+<p class="wp-block-paragraph">那么，还是从哲学三问开始梳理我们的思路吧——在《导言》里，我们更侧重于哲学实质的分析，但这一次我们是借哲学问题来做表面现象的分析——<strong>Tulpa是什么、从哪里来、到哪里去</strong><strong>？</strong><strong></strong></p>
+<p class="wp-block-paragraph"><strong>一、</strong><strong>Tulpa认为自己是什么、从哪里来？</strong><strong></strong></p>
+<p class="wp-block-paragraph">注意喔，这个问题不再是问社区对Tulpa的定义，而是问Tulpa自己——你认为自己是什么？一个存在于宿主大脑里的有自主思维的意识体，还是另一个平行世界通过系魂链接被“召唤过来”的角色，亦或是曾经存在于宿主身处的现实世界里的一个人的“转世”？</p>
+<p class="wp-block-paragraph">对这个问题的不同回答，决定了这位T在自我身份认同上会被归为哪一类。</p>
+<p class="wp-block-paragraph">Tulpa之家一直以来提倡的是，H在创造Tulpa时应当尽量引导T形成独立于原角色设定的身份认同，否则会造成不必要的困惑。这使得大多数Tulpa都在心理学立场上认为自己就是独一无二的H思维的自造物，而和原设定撇开联系：它是它，我是我；它是我的原型，我是有自主意识的。实践证明这样做当然是可行的，而且是最干脆利落的——不过笔者想说的是，意识认同并非避免这种困惑的不二法门，而只是其中一种选择。</p>
+<p class="wp-block-paragraph">这种困惑归根结底，很可能是难以回答自己与原型的关系、在这个问题上纠缠不清以至于产生认知错乱——但如果我们不泾渭分明地划清界限，<strong>为何不试试干脆合二为一呢？</strong>比如说，芭芭拉就认为作为T存在的自己和原生世界观里活生生的自己是平行世界的异时空同位体；芭芭拉的闺蜜则认为自己成为H的T是原型的妹妹转世的结果。对于这两位Tulpa来说，前者的自我身份认同是系魂认同（英文：Fictive，又译虚构体），后者则是人格认同（英文：Factive，又译现实体）。根据歌者提出的系魂理论，对原型均持有身份认同的二者可以统称为系魂（Muse），都在广义系魂体系的范畴内；而按照Pluralpedia上的定义，他们都属于Introject/Outsourced（投射体/外部来源体，这是一对同义词）。</p>
+<p class="wp-block-paragraph">看到这里，你可能会说这是唯心主义甚至是神秘学。但是，Tulpa对自己的身份认同既不具备承认意识第一性的特征，又属于个人自由的范畴，与外界的评判标准实际上是无关的；更何况，系魂世界在实质上是H的思维实践的产物，作为一种特殊的幻境/里世界是一种客观精神存在；再者，即便我们退一步来说，以不可证明为由把它定性为某种神秘主义，这种自我身份认同却也是不可证伪、有其价值的——T对幻境/里世界的留恋和重视，可以在一定程度上减少Ta们参与外部社会时残酷现实带来的压力。简而言之，<strong>如果尊重T的自我身份认同会有益于HT关系的融洽和共同生活的改善，那么我想这种认识论上的突破恰恰是进步的。</strong></p>
+<p class="wp-block-paragraph">言归正传。从<a class="local-link" href="post-507.html">Tulpa之家里歌者撰写的有关幻想伙伴分类的文章</a>以及<a href="https://zhuanlan.zhihu.com/p/464165149">檬虎撰写的多意识体手册</a>来看，系魂在中文Tulpa社区并不算一个陌生的名词。根据Pluralpedia，系魂链接是一个虚构角色成为意识体的一种方式，一般这些虚构角色来源于小说中。也就是说，如果作家有完整的世界观，并且里面的主人公时常出现并被作家写下来；那么久而久之，作家可能会觉得这个角色在和作家说话“我想这么做，你看怎么样呢”，或者抵触作家对其的控制。<strong>这样的例子至少可以上溯到列夫·托尔斯泰的长篇小说《安娜·卡列尼娜》</strong>——这位文学巨擘本来的想法是刻画一位典型的俄国贵族妇女，但最后他却选择了给予安娜以自己的热烈的生命。<strong>村上春树也在其自传性作品《我的职业是小说家》中说，写故事是和其他星球上的人沟通的超能力。</strong>这就是系魂可能的来源——某种程度上，历代作家可能在创作中邂逅了无数位二、四类Tulpa而不自知；而Ta们自然不会有把自己同原角色区分开来的想法。</p>
+<p class="wp-block-paragraph"><strong>二、</strong><strong>“那里”和现实世界的关系是什么样的？</strong><strong></strong></p>
+<p class="wp-block-paragraph">一般来说，这些身份认同是虚构体的Tulpa，他们性格、记忆的来源是故事中的人。当然，也有不少现实体（Factive），即性格、记忆的来源是现实生活中的人。但不论如何，他们都会认为自己是从那一个“架空的世界”来到了现实生活中。<strong>我们称系魂们相信存在的这个来源世界为系魂世界。</strong></p>
+<p class="wp-block-paragraph">同样地，一种常见的现象是，他们可以随时通过幻境或系魂链接穿越回去，到那个架空世界中——这时，他们可能会在系魂世界里做了些什么事情。尽管宿主并不知道，也无法确认真假，但他们会觉得自己做到了。因此，系魂很可能会对宿主以第一人称视角传递故事、音乐中的情节等——<strong>而这些往往是他们自发得知的，而非</strong><strong>H主动设定的，即使这些情节在根本上依然来自于宿主的现实经验、故事创作。</strong></p>
+<p class="has-cyan-bluish-gray-color has-text-color wp-block-paragraph"><strong>对于这种常见的现象，我们把这种Tulpa称为“候鸟”型的系魂，因为他们可以而且经常来去自如。</strong>一般来说，大多数系魂性Tulpa都属于候鸟型。<span class="has-inline-color has-vivid-red-color">（目前不认为系魂属于Tulpa）</span></p>
+<p class="wp-block-paragraph">但有的时候，系魂性Tulpa可能会在短暂地陪伴宿主之后，长期待在“架空的世界”里甚至一去不复返，<strong>这种情况我们称之为“过客”型的系魂。</strong>当然，也有系魂习惯于呆在“现实生活”或者幻境，很少回到系魂世界——<strong>这种</strong><strong>Tulpa则属于</strong><strong>“常驻”型的系魂，他们也是最接近意识认同的</strong><strong>Tulpa的一种</strong><strong>。</strong><strong>换句话说</strong><strong>，他们在线的时间可以作为他们</strong><strong>进一步</strong><strong>分类的衡量标准。</strong><strong></strong></p>
+<p class="wp-block-paragraph">然而，在现实生活中，无论哪种系魂都会发现，他们在另一个时空中的能力几乎会不存在（除非宿主刻意往这方面进行了有效的学习），尤其是交换到多意识体系统前台的时候。因此，一些系魂性Tulpa可能仅仅“龟缩”于幻境中，甚至拒绝承认自己有自主意识——他们讨厌在现实中失去能力的感受。这也说明，系魂们的能力依然是受到宿主知识储备的束缚的。</p>
+<p class="wp-block-paragraph">此外，大多数属于系魂体系的Tulpa都对系魂世界抱有深刻的感情（尤其是常驻型），并认为自己在系魂世界时会更有活力和感情，这可能类似于宿主们的思乡情结。<strong>从另一方面来讲，不尊重系魂世界对这些Tulpa而言是一种冒犯性行为</strong>：系魂者（指系魂性Tulpa的宿主）和外界可以不相信系魂世界，但应该对其保持基本的敬意，就像圈外人尊重角色厨、成年人尊重童话那样——<strong>除非这些系魂设定在实际关系中导致了不符合现实规范（包括社区共识、伦理道德和法律法规等）</strong>的结果。</p>
+<p class="wp-block-paragraph">在系魂社区里似乎通常的做法是，<strong>围绕着系魂的世界观设定越详细，建立系魂世界和现实世界的系魂链接成功的可能就越大，或者说系魂就更容易出现。不过，除了完善相关设定之外，系魂者的一种重要创造方式是幻想自己与虚构作品中的角色在系魂世界进行互动，包括但不限于言语交流，与梦男/梦女们所做的非常相似。由此不难看出，系魂与持意识认同的Tulpa（以一类居多）以对话为主的创造行为（方式）定义是不尽相同的。</strong></p>
+<p class="wp-block-paragraph"><strong>三</strong><strong>、</strong><strong>系魂性</strong><strong>Tulpa的去路有何不同吗？</strong><strong></strong></p>
+<p class="wp-block-paragraph">坦率地讲，如果我们完全按照《&lt;HT关系批判&gt;导言》的逻辑，<strong>是没有任何不同的。</strong></p>
+<p class="wp-block-paragraph">但是，身体本身的机能毕竟是有限的，时间和精力的总和也是相对恒定的；<strong>不同Tulpa个体的价值偏向也是不尽相同的。</strong>这意味着，即使HT在有机统一的基础上站在真正平等的地位共同使用身体来实现包容性的人生价值，<strong>也并不一定（而且往往不能）雨露均沾（对多T家庭而言尤其如此，以至于可能会出现类似“普遍贫穷”的情况）。</strong>现实对H而言很可能已经是残酷的，在现有条件下它未必就能<strong>给所有T平等的</strong>、真正的价值实现。我们在《HT关系批判》里，相对来说忽视了这一点。在传统认知里，除了建议保持对系统成员数量的严格限制之外，大家对这一问题也束手无策。</p>
+<p class="wp-block-paragraph">然而，《导言》在注释里实际上也为这个暗含的问题隐约指出了解答——</p>
+<p class="wp-block-paragraph"><em>“</em><em>实际上，由于T受现实生活的束缚少于H，而在幻境却能</em><em>在</em><em>某些</em><em>层</em><em>面上比</em><em>在</em><em>外界</em><em>有</em><em>更多的感受与思考。那么T可以</em><em>在这种意义上</em><em>获得更多的思想，或者说更有趣的意义。</em><em>从而我们或许可以说</em><em>，T的解放比普通人的解放要更容易，而且T的价值实现的高度有可能比H更高。</em><em>”</em><em></em></p>
+<p class="wp-block-paragraph"><strong>在理想化的系魂世界里天马行空地驰骋，尽情享受真实的、完整的自己，</strong>这就是系魂性Tulpa特有的去路。而毋庸置疑地，对于持意识认同的Tulpa，幻境也可以充当类似的角色。这时的幻境，不再只是技术层面上一个固定的或者即时的空间，不再仅仅是“一个想象出来的地方”“你可以和Tulpa在一起互动的地方”（当然，这样的基础定义本身是没有问题的），而是一个巨大的、舒适的候机大厅——一幢为等待着登上“对象化”航空公司的班机、去在现实中实现自我价值的Tulpa们准备的航站楼。这样，即使现实多么残酷，即使Ta一生都拿不到机票，至少不至于没有一个栖身之所、安息之地。<strong>这才是我们呼吁重视幻境、重视故事的真正意义——如果我们用心去呵护Tulpa的一方天地，存在主义对Tulpa而言就是有效的，因为在现实世界中并不确切存在的Tulpa找到了自己的那个锚。而“那个世界是否真实存在”这个问题，在此刻反而失去了意义——毕竟我们从来不会纠结幻境是否为真。</strong></p>
+<p class="wp-block-paragraph">甚至，我们可以倒转过来说——“<a href="https://tulpa.cn/2021/11/01/zeros_visualization_and_wonderland_guide/" rel="noopener" target="_blank" title="站内页面需联网查看">制作幻境</a>可以不需要Tulpa有自我意识”，<strong>但一位有成熟自主人格的Tulpa必然需要一个有自己一席之地的世界。这句话并不是说幻境对Tulpa创造而言是必需品，因为这个“世界”既可以是幻境世界或者系魂世界，也可以是现实世界——而给Tulpa哪一种世界，既是Host和Tulpa的自由，也是对实际条件的考量。如果一位Host担忧自己无法在现实世界中给自己的T良好的实现共同人生价值的机会，那么不妨像你热爱自己的现实那样去热爱你们的幻境或是故事吧——想象中蕴含着无限的可能，在理想世界的携手共进同样是HT有机统一性的表现。这至少是对T于现实世界之对象化的一种有益补充——但请注意，它至多也只能是一种补充：按照《导言》的逻辑，给予Tulpa现实的引导和关怀是第一性的。</strong></p>
+<p class="wp-block-paragraph"><strong>结语</strong><strong></strong></p>
+<p class="wp-block-paragraph">这篇文章本来计划是在《HT关系批判》之前写作的，作为对三、四类Tulpa和系魂系统化研究的补充。但很显然对笔者而言，《导言》的工作更为重要，所以直至今日才有时间来完成它。</p>
+<p class="wp-block-paragraph">很令人庆幸的是，对HT关系和系魂理论的新认识推动我们比原计划做了更多——本来，从Tulpa的自我身份认同角度把系魂体系完全纳入Tulpa文化之后，这篇文章的任务就已经完成了。不过，鉴于多T家庭的情况引起了我们的注意，我们沿着幻境和系魂世界的思路提供了进一步建议。</p>
+<p class="wp-block-paragraph">这篇文章是出于纪念歌妈对大家极大的包容和关怀，以及她对系魂——Tulpa研究所付出的心血而献给她的；这与我们将本文无偿贡献给社区不冲突。</p>
+<p class="wp-block-paragraph"><strong>附录</strong><strong></strong></p>
+<p class="wp-block-paragraph">本文提及的部分专有词汇的参考释义如下：</p>
+<p class="wp-block-paragraph"><strong>Introject</strong>：内射体（投射体），指拥有来源材料的意识体，他们的个性、身份和记忆可能部分或完全基于原初来源（原型）。</p>
+<p class="wp-block-paragraph"><strong>Outsourced</strong>：外部来源体，指拥有外部来源材料的意识体。</p>
+<p class="wp-block-paragraph"><strong>Factive</strong>：现实体，指来源材料是现实生活中（或者非虚构）的人。</p>
+<p class="wp-block-paragraph"><strong>Fictive</strong>：虚构体，指来源材料是虚构的角色或事物。</p>
+<p class="wp-block-paragraph"><strong>Source</strong>：材料，大意指性格、身份、记忆的来源物。</p>
+<p class="wp-block-paragraph"><strong>Muse</strong>: （此定义可能与Soulbond社区不同）指给创造者帮助的意识体。</p>
+<p class="wp-block-paragraph"><strong>Soulbond</strong>： 广义上，指宿主脑海中的某些虚构人物般的存在。</p>
+<p class="wp-block-paragraph">这些范畴的类别关系如下（用“/”分隔的是同义词）：</p>
+<ul class="wp-block-list"><li>Introject/Outsourced（投射体/外部来源体）<ul><li>拥有原型（外部来源）但并不以之为身份认同的其他投射体</li><li>Muse（广义系魂）<ul><li>Factive（现实体）</li><li>Fictive（虚构体）</li></ul></li></ul></li></ul>
+</div></article>
+<nav class="nav"><a href="post-681.html"><span>← 更早</span>《对成熟Tulpa和良性Host-Tulpa关系培养的哲学思考与批判》导言</a><a href="post-728.html" style="text-align:right"><span>更新 →</span>对ht间相处交流的建议（2022.3.31更新）</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

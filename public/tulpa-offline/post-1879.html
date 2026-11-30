@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>谈幻境联机与“幻境联机” · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2025/06/22/%e8%b0%88%e5%b9%bb%e5%a2%83%e8%81%94%e6%9c%ba%e4%b8%8e%e5%b9%bb%e5%a2%83%e8%81%94%e6%9c%ba/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>谈幻境联机与“幻境联机”</h1>
+<div class="meta"><span>🗓 2025-06-22</span><span>📁 入门 / 普及类</span></div>
+<details class="toc"><summary>本文目录（3 节）</summary><ol><li><a href="#sec-0">一、 幻境联机是什么</a></li><li><a href="#sec-1">二、 “幻境联机”的弊端</a></li><li><a href="#sec-2">三、 对幻境联机的态度</a></li></ol></details>
+<div class="content">
+<p class="wp-block-paragraph">  作者：鸢语系统 </p>
+<p class="wp-block-paragraph">   笔者按：<strong><span style="text-decoration: underline;">笔者对于幻境联机持不支持宣传态度</span></strong>，但因为社区缺少相关文章且几乎禁止谈论这一话题，许多人对于所谓的“幻境联机”并不了解。因此，笔者想通过这篇文章来阐述幻境联机究竟为何物，并且说明不推崇的原因。 </p>
+<p class="wp-block-paragraph">
+  （下文提到的两种情况<strong>都不是也不可能做到真正的幻境联机</strong>，只是脑补和投射，且具有相当的<strong>弊端乃至风险</strong>。请珍爱自身，远离危险。）
+</p>
+<h2 class="wp-block-heading" id="sec-0">一、<strong>幻境联机是什么</strong> </h2>
+<p class="wp-block-paragraph">
+  一般所说的幻境联机，按字面意思，是两个自然人像登录联机游戏一样基于幻境信息在对方脑海中实时行动。这种行为以目前技术水平<strong>根本不可能实现</strong>，含义与之有一定类似的事物——脑机接口，目前也并未在“联机”方向展开研究。
+</p>
+<p class="wp-block-paragraph">
+  实际存在的所谓“幻境联机”都是<strong>伪联机（并非实时互动）</strong>，主要有两种：互相投射和脑补（形式是自然发散联想，下文统称脑补）。
+</p>
+<ol class="wp-block-list"><li>   互相投射：假设存在ab两系统（可以不为系统），a系统将b系统成员投射在a的里世界活动，b系统将a系统成员投射在b的幻境活动，两系统之间通过语言描述投射体在该系统内的行为达成“联机”。 </li><li>   脑补：假设存在ab两系统（可以不为系统），a系统通过向b系统描述介绍自己的幻境地图、框架、世界背景等基础信息，b根据这些信息在脑中幻想模拟接下来会发展的“剧情”。 </li></ol>
+<h2 class="wp-block-heading" id="sec-1">二、<strong>“幻境联机”的弊端</strong></h2>
+<p class="wp-block-paragraph">
+  所谓的“幻境联机”的用处大概只是增加系统之间的互动，促进情感的提升，在此不过多赘述。能达到相同效果的安全方法有很多，切勿因冲动猎奇而把自己暴露在危险之下。
+</p>
+<p class="has-medium-font-size wp-block-paragraph">
+  互相投射：危险，十分不推荐。
+</p>
+<ol class="wp-block-list"><li><strong>暗示性强</strong>。如果不小心投射了迫害者或恐怖有害的东西，原本系统的安全会受到威胁。 </li><li><strong>不负责任。</strong>如果被投射者知道他只是原型的一个代餐或工具，他如何与自己自洽，如何相对健康地在系统内生活？ </li><li>人际矛盾。假设a与b之间关系闹掰了，a的投射在b系统内的位置会很尴尬，b既不可以随意决定a投射的去留，a投射也会因为与b不和睦而难以共存。 </li><li>   投射也会产生偏移，做出与原型不相符的行为，这与“联机”的初衷不相符。 </li><li>   随意增员容易引起系统的不稳定。 </li></ol>
+<p class="has-medium-font-size wp-block-paragraph">
+  脑补：风险相对低一些，但不适用于大范围应用，本质上仍然是自娱自乐。
+</p>
+<p class="wp-block-paragraph">
+  脑补是基于对对方信息的统合，在自身脑内“跑剧情”。“剧情”是否合理取决于你对信息的了解程度，但不合理的地方无论如何仍会出现。因为脑补本质是你的主观想法而非真的交互，脑补的过程并未在他人系统内真实发生，只能通过聊天复述场景去确认是否合理。这种行为本质上只是朋友之间情感互动的“工具”。
+</p>
+<p class="wp-block-paragraph">
+  注意，脑补并非完全没有风险。<strong>社区内曾有这样的案例：a系统在描述幻境联机相关内容，b系统听到后相信并且导致系统内混乱，所以存在一定暗示风险。</strong>
+</p>
+<p class="wp-block-paragraph">   以上两者都不是实时交互的，都会出现大量的偏差，<strong>真正的幻境联机的确不存在</strong>。假设你现在正在“联机”，你可以尝试给对方发一串数字（尽可能长，短的有蒙对的可能性），对方是无法精确地报出来的。 </p>
+<h2 class="wp-block-heading" id="sec-2">三、<strong>对幻境联机的态度</strong> </h2>
+<p class="wp-block-paragraph">   真实的幻境联机并不存在，而社区中存在的“幻境联机”并非我们想象中的那般神秘、安全和“智能”。笔者希望通过阐述这一现象并列举它的诸多弊端，让大家对其不再盲目抵制或被其蛊惑，而是在知道风险和危害之后主动远离它，不去推广宣传，来保护自己和朋友。</p>
+</div></article>
+<nav class="nav"><a href="post-1872.html"><span>← 更早</span>t家使用指南[2025.5]</a><a href="post-1898.html" style="text-align:right"><span>更新 →</span>更好的幻境优化——内投影</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

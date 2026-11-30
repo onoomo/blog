@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TULPA之家 · 离线存档</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f3f5;color:#333;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;font-size:16px;line-height:1.75}
+a{color:#1d87c4;text-decoration:none}
+a:hover{text-decoration:underline}
+header{background:#fff;border-bottom:1px solid #e5e5e5;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:10}
+.brand{font-size:26px;font-weight:600;color:#1b6fc4;letter-spacing:.5px}
+.icons{display:flex;gap:10px}
+.icon{width:42px;height:42px;background:#f3f3f3;border:0;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#444;cursor:pointer}
+.icon:hover{background:#e9e9e9}
+#nav{display:none;position:absolute;right:22px;top:60px;max-height:70vh;overflow-y:auto;background:#fff;border:1px solid #ddd;box-shadow:0 4px 14px rgba(0,0,0,.12);padding:8px 0;min-width:170px}
+#nav a{display:block;padding:8px 18px;font-size:15px;color:#333}
+#nav a:hover{background:#f5f8fb;text-decoration:none}
+.wrap{max-width:780px;margin:18px auto 40px;padding:0 12px}
+.card{background:#fff;border:1px solid #e3e3e3;border-radius:2px}
+.pad{padding:22px 28px}
+h2{font-size:25px;font-weight:500;color:#333;margin:0 0 18px}
+h3{font-size:20px;font-weight:500;color:#444;margin:26px 0 10px}
+p{margin:12px 0}
+.meta{display:flex;align-items:center;gap:22px;color:#909090;font-size:14px;padding:12px 0;border-top:1px solid #eee;border-bottom:1px solid #eee;margin-bottom:18px}
+.sep{height:5px;background:#d9d9d9;margin:0;border:0}
+.date{color:#555;font-size:15px;margin-left:2px}
+.post-row{margin:7px 0;line-height:1.85}
+.post-row.pinned{margin:14px 0 18px}
+.post-row.pinned a{font-size:22px;font-weight:700;color:#1779b8}
+.post-row a{font-size:16px}
+.widget{background:#fff;border:1px solid #e3e3e3;margin:16px 12px}
+.widget h2{font-size:18px;margin:0;padding:12px 18px;background:#fafafa;border-bottom:1px solid #eee}
+.widget ul{list-style:none;margin:0;padding:0}
+.widget li{border-bottom:1px solid #eee;padding:9px 18px;font-size:15px}
+.widget li:last-child{border-bottom:0}
+.cnt{color:#999;font-size:14px}
+.search{display:flex;gap:8px;padding:14px 16px}
+.search input{flex:1;padding:9px 12px;border:1px solid #ccc;font-size:15px;outline:none}
+.search button{background:#1e88c8;color:#fff;border:0;padding:0 20px;font-size:15px;cursor:pointer}
+.hint{color:#888;font-size:13px;padding:0 16px 14px}
+.topsearch{display:none;background:#f6f6f6;border-bottom:1px solid #e5e5e5;padding:9px 16px}
+.topsearch form{display:flex;gap:8px;max-width:780px;margin:0 auto;align-items:center}
+.topsearch .tsico{font-size:18px;color:#888}
+.topsearch input{flex:1;min-width:0;padding:8px 10px;border:1px solid #ddd;background:#fff;font-size:15px;outline:none}
+.topsearch button{background:#1e88c8;color:#fff;border:0;padding:8px 18px;font-size:15px;cursor:pointer}
+.ts-count{color:#888;font-size:13px;margin:0 0 12px}
+.small{font-size:15px}
+.red{color:#c62828}
+.blue{color:#1d87c4}
+@media(max-width:600px){.pad{padding:18px 18px}h2{font-size:22px}.brand{font-size:22px}.post-row a{font-size:15px}.post-row.pinned a{font-size:19px}}
+</style></head><body>
+<header><div class="brand">Tulpa之家(离线存档)</div><div class="icons"><button class="icon" id="menu" aria-label="目录">☰</button><button class="icon" id="searchIcon" aria-label="搜索">🔍</button></div>
+<nav id="nav"><a href="guide.html">教程</a><a href="deploy-help.html">恢复网站说明</a><a href="#cats">分类</a></nav></header>
+<div id="topsearch" class="topsearch"><form id="topform"><span class="tsico">🔍</span><input id="tsq" type="search" placeholder="搜索文章…" autocomplete="off"><button type="submit">搜索</button></form></div>
+<script>
+document.getElementById('menu').onclick=(e)=>{e.stopPropagation();const n=document.getElementById('nav');n.style.display=(n.style.display==='block'?'none':'block');document.getElementById('topsearch').style.display='none';};
+document.getElementById('searchIcon').onclick=(e)=>{e.stopPropagation();const t=document.getElementById('topsearch');const open=t.style.display==='block';t.style.display=open?'none':'block';document.getElementById('nav').style.display='none';if(!open)document.getElementById('tsq').focus();};
+document.getElementById('topform').onsubmit=(e)=>{e.preventDefault();const v=document.getElementById('tsq').value.trim();if(v)location.href='search.html?q='+encodeURIComponent(v);};
+document.addEventListener('click',(e)=>{if(!e.target.closest('header')&&!e.target.closest('#topsearch')){document.getElementById('nav').style.display='none';document.getElementById('topsearch').style.display='none';}});
+</script>
+<div class="wrap">
+<div class="card pad" id="intro">
+<h2>本站简介</h2>
+<div class="meta"><span>📅</span><span>👤</span></div>
+<p>🐧 <a href="https://tulpa.cn/groups-list/" target="_blank" rel="noopener">中文社区QQ群列表（请点击图标进入）</a></p>
+<h3>友情网站</h3>
+<p><a href="https://www.pluralitycn.com" target="_blank" rel="noopener">（推荐站点）泛多意识体社群网站</a> <span class="red">（2024-4-10）</span><br>
+<a href="https://wiki.pluralitycn.com/%E9%A6%96%E9%A1%B5" target="_blank" rel="noopener">（更多术语补充）多意识体中文百科</a><br>
+<a href="https://tulpa.cn/泛多意识体社群网站列表/" target="_blank" rel="noopener">泛多意识体社群其他网站</a></p>
+<h3>Tulpa简介</h3>
+<p>Tulpa（读音：偷帕）是一种新兴的心理学现象，在表现上类似于幻想伙伴。幻想伙伴本身在国内除B站、知乎等平台的相关文化作品主题下有少量讨论之外，并没有引起多少重视；但在国外，它却十分常见：例如在美国，7岁的儿童中有65%拥有幻想伙伴，12岁人群里有9%依然拥有幻想伙伴。</p>
+<p>Tulpa练习者认为，通过足够的练习与暗示，可以在大脑中产生另一个思维。目前国内缺少一个系统的、科学的网站来介绍这种现象，希望本站能够填补这方面的空白。换言之，本站致力于从科学的角度看待和研究Tulpa及其他多意识体现象。如果你对超自然异闻/灵异事件/神秘主义/玄学现象/藏传佛教感兴趣，那么我们觉得你来错了地方——同一名词是可以有不同义项的。</p>
+</div>
+<hr class="sep">
+<div class="card pad" id="notice">
+<h2>注意</h2>
+<p>郑重声明：本站所有译文及原创文章，未经作者同意默认禁止转载；<a href="https://tulpa.cn/2022/10/25/" target="_blank" rel="noopener">本站属非盈利性质，从未涉及任何金钱交易/赞助（如有人以“出售定制人设/Tulpa设定/二次元形象”或提供教程等名义向您索要财物，请务必注意防骗、谨防假冒），也反对任何营销、引流行为</a>（例如，将OC和Tulpa混为一谈，或将现代Tulpamancy与都市怪谈/藏教传说扯上联系）；<span class="red">本站从未鼓励未成年人接触Tulpa。</span></p>
+<p>特别提醒：tulpa和精神医学中的DID/OSDD/解离障碍等概念并非同一概念（以及大众泛称的“人格分裂”“多重人格”等），我们无意混淆tulpa和上述的医学概念，更坚决反对强行将上述几者相提并论甚至利用tulpa这一概念满足一己私欲，以至伤害真正患者的行为（详情见上方“郑重声明”的蓝色超链接）。与此同时，tulpa也不应当被看作心理/精神疾病去看待，tulpamancy作为在国内外有长期实践的一项心理学技法，选择是否应用以创造tulpa纯属个人选择。</p>
+<p>如果您因时间紧迫不能阅读文章，也可以观看社区爱好者们制作的科普视频，例如：</p>
+<p><a href="https://www.bilibili.com/video/BV1re4y177Qo/" target="_blank" rel="noopener">精神分裂，多重人格……tulpa究竟是什么？</a><br>
+<a href="https://www.bilibili.com/video/BV15G411L7ia" target="_blank" rel="noopener">30秒，带你初步了解tulpa</a><br>
+<a href="https://www.bilibili.com/video/BV1BG4y1875w" target="_blank" rel="noopener">【科普向】Tulpa是什么</a><br>
+<a href="#latest">文字版科普</a></p>
+</div>
+<hr class="sep">
+<div class="card pad" id="latest">
+<h2>推荐/最新文章</h2>
+<div class="post-row pinned" data-search="t家使用指南[2025.5] 2025-6-22 不知道看哪个就请点这里 入门 / 普及类"><a href="post-1872.html">t家使用指南【2025.5】</a><span class="date">（2025-6-22）</span></div>
+<div class="post-row" data-search="关于如何对待意外增员 2026-11-29 其他教程"><a href="post-2165.html">关于如何对待意外增员</a><span class="date">（2026-11-29）</span></div><div class="post-row" data-search="tulpamancy新手指南：用“默认”实现去焦虑化 2026-11-29 入门 / 普及类 叙述 / 对话类"><a href="post-2163.html">Tulpamancy新手指南：用“默认”实现去焦虑化</a><span class="date">（2026-11-29）</span></div><div class="post-row" data-search="tulpa发展标准简易化：3+2模型 2026-10-28 其他教程"><a href="post-2148.html">Tulpa发展标准简易化：3+2模型</a><span class="date">（2026-10-28）</span></div><div class="post-row" data-search="交换方法与常见问题 2026-10-12 tulpa 教程 附体 / 交换类"><a href="post-2108.html">交换方法与常见问题</a><span class="date">（2026-10-12）</span></div><div class="post-row" data-search="所谓脑补，真的存在么 2026-9-18 tulpa 教程 其他教程 叙述 / 对话类"><a href="post-2100.html">所谓脑补，真的存在么</a><span class="date">（2026-9-18）</span></div><div class="post-row" data-search="你真的要出多意识体柜吗？ 2026-9-6 杂谈"><a href="post-2091.html">你真的要出多意识体柜吗？</a><span class="date">（2026-9-6）</span></div><div class="post-row" data-search="关于对t的信任和教养 2025-12-24 入门 / 普及类"><a href="post-2013.html">关于对t的信任和教养</a><span class="date">（2025-12-24）</span></div><div class="post-row" data-search="什么是幻想朋友以及如何将幻想朋友塑造为tulpa 2025-9-16 tulpa 教程 入门 / 普及类 杂谈"><a href="post-1930.html">什么是幻想朋友以及如何将幻想朋友塑造为tulpa</a><span class="date">（2025-9-16）</span></div><div class="post-row" data-search="成为多意识体（创造tulpa）意味着面对哪些挑战？ 2025-9-1 入门 / 普及类"><a href="post-1913.html">成为多意识体（创造Tulpa）意味着面对哪些挑战？</a><span class="date">（2025-9-1）</span></div><div class="post-row" data-search="abvieon 的tulpa 创建攻略大全 2025-8-31 入门 / 普及类"><a href="post-1906.html">Abvieon 的tulpa 创建攻略大全</a><span class="date">（2025-8-31）</span></div><div class="post-row" data-search="更好的幻境优化——内投影 2025-8-16 描绘 / 投影类"><a href="post-1898.html">更好的幻境优化——内投影</a><span class="date">（2025-8-16）</span></div><div class="post-row" data-search="谈幻境联机与“幻境联机” 2025-6-22 入门 / 普及类"><a href="post-1879.html">谈幻境联机与“幻境联机”</a><span class="date">（2025-6-22）</span></div><div class="post-row" data-search="幻想朋友转t的注意事项 2025-5-9 其他教程"><a href="post-1864.html">幻想朋友转t的注意事项</a><span class="date">（2025-5-9）</span></div><div class="post-row" data-search="面向新人的基础科普（内外投影篇） 2025-4-29 入门 / 普及类 描绘 / 投影类"><a href="post-1856.html">面向新人的基础科普（内外投影篇）</a><span class="date">（2025-4-29）</span></div><div class="post-row" data-search="请不要随意为他人鉴定多意识体 2025-4-28 杂谈"><a href="post-1854.html">请不要随意为他人鉴定多意识体</a><span class="date">（2025-4-28）</span></div><div class="post-row" data-search="谈侵入性思维/意象 2025-4-7 杂谈"><a href="post-1845.html">谈侵入性思维/意象</a><span class="date">（2025-4-7）</span></div><div class="post-row" data-search="tulpa系统：为何“少即是多” 2025-4-6 tulpa 教程 入门 / 普及类"><a href="post-1837.html">Tulpa系统：为何“少即是多”</a><span class="date">（2025-4-6）</span></div><div class="post-row" data-search="对话以外的塑造方法 2025-3-8 入门 / 普及类 叙述 / 对话类"><a href="post-1820.html">对话以外的塑造方法</a><span class="date">（2025-3-8）</span></div><div class="post-row" data-search="幽灵式交换 2025-1-23 附体 / 交换类"><a href="post-1803.html">幽灵式交换</a><span class="date">（2025-1-23）</span></div><div class="post-row" data-search="tulpamancy： 通往奇美异幻的指南 | 常见问答 2024-11-18 tulpa 教程 入门 / 普及类"><a href="post-1739.html">Tulpamancy： 通往奇美异幻的指南 | 常见问答</a><span class="date">（2024-11-18）</span></div><div class="post-row" data-search="清醒梦与你的tulpa 2024-11-18 其他教程"><a href="post-1719.html">清醒梦与你的Tulpa</a><span class="date">（2024-11-18）</span></div><div class="post-row" data-search="关于造t前各位准新人宿主需要了解的一些事 2024-11-15 tulpa 教程 入门 / 普及类"><a href="post-1714.html">关于造t前各位准新人宿主需要了解的一些事</a><span class="date">（2024-11-15）</span></div><div class="post-row" data-search="t家使用指南【第三版】 2024-10-4 tulpa 教程 不知道看哪个就请点这里 入门 / 普及类"><a href="post-1694.html">T家使用指南【第三版】</a><span class="date">（2024-10-4）</span></div><div class="post-row" data-search="附体：由一个tulpa为所有tulpa同胞创作的指南 2024-7-22 附体 / 交换类"><a href="post-1677.html">附体：由一个tulpa为所有tulpa同胞创作的指南</a><span class="date">（2024-7-22）</span></div><div class="post-row" data-search="tulpa成声/表达练习 2024-6-22 叙述 / 对话类"><a href="post-1665.html">Tulpa成声/表达练习</a><span class="date">（2024-6-22）</span></div><div class="post-row" data-search="dragonheart system的并行技能练习方法 2024-6-21 其他教程"><a href="post-1662.html">Dragonheart System的并行技能练习方法</a><span class="date">（2024-6-21）</span></div><div class="post-row" data-search="交换体验和心得整理 2024-6-19 附体 / 交换类"><a href="post-1650.html">交换体验和心得整理</a><span class="date">（2024-6-19）</span></div><div class="post-row" data-search="交换个人心得 2024-6-7 tulpa 教程 附体 / 交换类"><a href="post-1627.html">交换个人心得</a><span class="date">（2024-6-7）</span></div><div class="post-row" data-search="关于t圈伦理观念的调查报告 2024-5-15 tulpa 教程 论文文献"><a href="post-1593.html">关于t圈伦理观念的调查报告</a><span class="date">（2024-5-15）</span></div><div class="post-row" data-search="关于学习新技能前需要思考的一些事 2024-5-13 tulpa 花名册 入门 / 普及类"><a href="post-1588.html">关于学习新技能前需要思考的一些事</a><span class="date">（2024-5-13）</span></div><div class="post-row" data-search="关于头压到底是什么 2024-5-13 tulpa 教程 入门 / 普及类"><a href="post-1583.html">关于头压到底是什么</a><span class="date">（2024-5-13）</span></div><div class="post-row" data-search="关于附体的一些细节性资讯（个人经验总结向） 2024-3-12 tulpa 花名册"><a href="post-1543.html">关于附体的一些细节性资讯（个人经验总结向）</a><span class="date">（2024-3-12）</span></div><div class="post-row" data-search="记忆，身份与世界——再论系魂和tulpa 2023-10-31 杂谈"><a href="post-1445.html">记忆，身份与世界——再论系魂和tulpa</a><span class="date">（2023-10-31）</span></div><div class="post-row" data-search="从体感出发——如何判断声音_内容是否是t说话 2023-10-9 tulpa 教程 叙述 / 对话类"><a href="post-1438.html">从体感出发——如何判断声音_内容是否是t说话</a><span class="date">（2023-10-9）</span></div><div class="post-row" data-search="tulpa技能危险性及常见误区及私货 2023-9-30 杂谈"><a href="post-1432.html">Tulpa技能危险性及常见误区及私货</a><span class="date">（2023-9-30）</span></div><div class="post-row" data-search="脑补，学舌和怀疑的两三事 2023-9-11 tulpa 教程 入门 / 普及类"><a href="post-1394.html">脑补，学舌和怀疑的两三事</a><span class="date">（2023-9-11）</span></div><div class="post-row" data-search="tulpa分类问卷初步统计展示 2023-7-16 tulpa 花名册 论文文献"><a href="post-1286.html">Tulpa分类问卷初步统计展示</a><span class="date">（2023-7-16）</span></div><div class="post-row" data-search="tulpa.cn使用目录 2023-6-5 不知道看哪个就请点这里"><a href="post-1231.html">TULPA.CN使用目录</a><span class="date">（2023-6-5）</span></div><div class="post-row" data-search="图帕学：超越人类思维中只允许一个意识体存在的假设 2023-6-5 论文文献"><a href="post-1219.html">图帕学：超越人类思维中只允许一个意识体存在的假设</a><span class="date">（2023-6-5）</span></div><div class="post-row" data-search="hostulproblemaniacs 2023-4-26 杂谈"><a href="post-1159.html">Hostulproblemaniacs</a><span class="date">（2023-4-26）</span></div><div class="post-row" data-search="tulpamancy及多意识体研究现状略述 2023-3-8 杂谈"><a href="post-1094.html">Tulpamancy及多意识体研究现状略述</a><span class="date">（2023-3-8）</span></div><div class="post-row" data-search="离和琳的初级交换教程 2023-2-23 tulpa 教程 附体 / 交换类"><a href="post-1056.html">离和琳的初级交换教程</a><span class="date">（2023-2-23）</span></div><div class="post-row" data-search="对附体可能有帮助的思路（2023.2.3更新） 2023-2-3 tulpa 教程 附体 / 交换类"><a href="post-1036.html">对附体可能有帮助的思路（2023.2.3更新）</a><span class="date">（2023-2-3）</span></div><div class="post-row" data-search="从成声到流畅说话的一些注意事项 2023-1-21 tulpa 教程 其他教程"><a href="post-963.html">从成声到流畅说话的一些注意事项</a><span class="date">（2023-1-21）</span></div><div class="post-row" data-search="从median到tulpa 2022-11-26 杂谈"><a href="post-926.html">从Median到Tulpa</a><span class="date">（2022-11-26）</span></div><div class="post-row" data-search="对圈外人常见误解/疑惑的解答 2022-10-25 入门 / 普及类"><a href="post-896.html">对圈外人常见误解/疑惑的解答</a><span class="date">（2022-10-25）</span></div><div class="post-row" data-search="mafael的视觉投影教程 2022-10-22 tulpa 教程 描绘 / 投影类"><a href="post-849.html">Mafael的视觉投影教程</a><span class="date">（2022-10-22）</span></div><div class="post-row" data-search="ht关系的有机统一是怎么样的？——对ht系统的总体性哲学思考 2022-9-26 杂谈"><a href="post-786.html">HT关系的有机统一是怎么样的？——对HT系统的总体性哲学思考</a><span class="date">（2022-9-26）</span></div><div class="post-row" data-search="为什么要在t的主要生活意义里为h保留一席之地？ 2022-9-26 杂谈"><a href="post-789.html">为什么要在T的主要生活意义里为H保留一席之地？</a><span class="date">（2022-9-26）</span></div><div class="post-row" data-search="交换期间宿主相关体验分享（2023.2.3更新） 2022-7-31 tulpa 教程 附体 / 交换类"><a href="post-754.html">交换期间宿主相关体验分享（2023.2.3更新）</a><span class="date">（2022-7-31）</span></div><div class="post-row" data-search="abvieon的并行处理指南 2022-6-14 tulpa 教程 附体 / 交换类"><a href="post-744.html">Abvieon的并行处理指南</a><span class="date">（2022-6-14）</span></div><div class="post-row" data-search="对ht间相处交流的建议（2022.3.31更新） 2022-3-31 tulpa 教程 其他教程"><a href="post-728.html">对ht间相处交流的建议（2022.3.31更新）</a><span class="date">（2022-3-31）</span></div><div class="post-row" data-search="从身份认同出发结合系魂概念探讨tulpa的背景设定和幻境世界的重要性 2022-3-10 杂谈"><a href="post-711.html">从身份认同出发结合系魂概念探讨Tulpa的背景设定和幻境世界的重要性</a><span class="date">（2022-3-10）</span></div><div class="post-row" data-search="《对成熟tulpa和良性host-tulpa关系培养的哲学思考与批判》导言 2022-1-30 杂谈"><a href="post-681.html">《对成熟Tulpa和良性Host-Tulpa关系培养的哲学思考与批判》导言</a><span class="date">（2022-1-30）</span></div><div class="post-row" data-search="tulpa们：创造，意识，与成声 2022-1-29 tulpa 教程 入门 / 普及类"><a href="post-672.html">Tulpa们：创造，意识，与成声</a><span class="date">（2022-1-29）</span></div><div class="post-row" data-search="中文tulpa社区准则 2021-8-21 入门 / 普及类"><a href="post-628.html">中文Tulpa社区准则</a><span class="date">（2021-8-21）</span></div><div class="post-row" data-search="创建tulpa的利弊 2021-5-29 入门 / 普及类"><a href="post-616.html">创建Tulpa的利弊</a><span class="date">（2021-5-29）</span></div><div class="post-row" data-search="六技能科普 by公孙明 沅空 2021-3-30 tulpa 教程 其他教程"><a href="post-597.html">六技能科普 by公孙明 沅空</a><span class="date">（2021-3-30）</span></div><div class="post-row" data-search="投影专题解答 2021-3-8 tulpa 教程 描绘 / 投影类"><a href="post-591.html">投影专题解答</a><span class="date">（2021-3-8）</span></div><div class="post-row" data-search="无身体的意识——就leviaiz《从意识形态角度谈何为tulpa》的争论 2021-3-5 杂谈"><a href="post-584.html">无身体的意识——就Leviaiz《从意识形态角度谈何为tulpa》的争论</a><span class="date">（2021-3-5）</span></div><div class="post-row" data-search="tulpa语言 2021-3-5 tulpa 教程 其他教程"><a href="post-580.html">Tulpa语言</a><span class="date">（2021-3-5）</span></div><div class="post-row" data-search="一些七七八八的细节和个人向实操小技巧（2022.3.31更新） 2020-11-16 tulpa 教程 入门 / 普及类"><a href="post-531.html">一些七七八八的细节和个人向实操小技巧（2022.3.31更新）</a><span class="date">（2020-11-16）</span></div><div class="post-row" data-search="一个tulpa的养成过程（2022.3.31更新） 2020-11-16 tulpa 教程 入门 / 普及类"><a href="post-529.html">一个tulpa的养成过程（2022.3.31更新）</a><span class="date">（2020-11-16）</span></div><div class="post-row" data-search="给萌新们的一些话(2022.3.31更新) 2020-11-16 tulpa 教程 入门 / 普及类"><a href="post-527.html">给萌新们的一些话(2022.3.31更新)</a><span class="date">（2020-11-16）</span></div><div class="post-row" data-search="针对国内tulpa社区实际宿主人数的统计调查 2020-6-23 杂谈"><a href="post-517.html">针对国内Tulpa社区实际宿主人数的统计调查</a><span class="date">（2020-6-23）</span></div><div class="post-row" data-search="幻想伙伴的几种种类和详细特点 2020-6-20 杂谈"><a href="post-507.html">幻想伙伴的几种种类和详细特点</a><span class="date">（2020-6-20）</span></div><div class="post-row" data-search="tulpa术语对照表(2022.1.23更新) 2020-3-19 入门 / 普及类"><a href="post-491.html">Tulpa术语对照表(2022.1.23更新)</a><span class="date">（2020-3-19）</span></div><div class="post-row" data-search="[投影]jd的投影教程 2020-3-7 描绘 / 投影类"><a href="post-472.html">[投影]JD的投影教程</a><span class="date">（2020-3-7）</span></div><div class="post-row" data-search="对话的话题参考 2019-11-5 tulpa 教程 叙述 / 对话类"><a href="post-428.html">对话的话题参考</a><span class="date">（2019-11-5）</span></div><div class="post-row" data-search="何谓tulpa语 2019-2-9 其他教程"><a href="post-383.html">何谓Tulpa语</a><span class="date">（2019-2-9）</span></div><div class="post-row" data-search="描繪理論 2019-1-28 tulpa 教程 描绘 / 投影类"><a href="post-369.html">描繪理論</a><span class="date">（2019-1-28）</span></div><div class="post-row" data-search="如何讓tulpa控制身體 2019-1-28 附体 / 交换类"><a href="post-367.html">如何讓tulpa控制身體</a><span class="date">（2019-1-28）</span></div><div class="post-row" data-search="獻給各位宿主的教程——如何感知tulpa 2019-1-28 tulpa 教程 叙述 / 对话类"><a href="post-362.html">獻給各位宿主的教程——如何感知Tulpa</a><span class="date">（2019-1-28）</span></div><div class="post-row" data-search="置入教程 2019-1-28 tulpa 教程 描绘 / 投影类"><a href="post-359.html">置入教程</a><span class="date">（2019-1-28）</span></div><div class="post-row" data-search="如何設定tulpa的性格以及與tulpa溝通 2019-1-28 tulpa 教程 入门 / 普及类"><a href="post-357.html">如何設定Tulpa的性格以及與tulpa溝通</a><span class="date">（2019-1-28）</span></div><div class="post-row" data-search="关于如何交换 2018-7-24 附体 / 交换类"><a href="post-323.html">关于如何交换</a><span class="date">（2018-7-24）</span></div><div class="post-row" data-search="tulpa训练法 2018-4-10 归档"><a href="post-177.html">Tulpa训练法</a><span class="date">（2018-4-10）</span></div><div class="post-row" data-search="[科普]从意识型态的角度解释何谓tulpa 2018-4-7 tulpa 教程 杂谈"><a href="post-160.html">[科普]从意识型态的角度解释何谓Tulpa</a><span class="date">（2018-4-7）</span></div><div class="post-row" data-search="一些可能让你的tulpa更快产生意识的方法 2018-4-6 tulpa 教程 入门 / 普及类"><a href="post-119.html">一些可能让你的tulpa更快产生意识的方法</a><span class="date">（2018-4-6）</span></div><div class="post-row" data-search="傻瓜都能学会的tulpa教程 2018-4-6 tulpa 教程 入门 / 普及类"><a href="post-114.html">傻瓜都能学会的TULPA教程</a><span class="date">（2018-4-6）</span></div><div class="post-row" data-search="schlondark的叙事教程 2018-4-6 tulpa 教程 叙述 / 对话类"><a href="post-112.html">Schlondark的叙事教程</a><span class="date">（2018-4-6）</span></div><div class="post-row" data-search="shockk的描绘教程 2018-4-6 tulpa 教程 描绘 / 投影类"><a href="post-99.html">Shockk的描绘教程</a><span class="date">（2018-4-6）</span></div><div class="post-row" data-search="yuki的附体教程 2018-4-6 附体 / 交换类"><a href="post-89.html">yuki的附体教程</a><span class="date">（2018-4-6）</span></div><div class="post-row" data-search="faqman的性格特性模板 2018-4-6 tulpa 教程 入门 / 普及类"><a href="post-87.html">FAQMan的性格特性模板</a><span class="date">（2018-4-6）</span></div><div class="post-row" data-search="faqman的创造教程 2018-4-6 tulpa 教程 入门 / 普及类"><a href="post-52.html">FAQMAN的创造教程</a><span class="date">（2018-4-6）</span></div><div class="post-row" data-search="jd的描绘教程 2018-4-6 tulpa 教程 描绘 / 投影类"><a href="post-37.html">JD的描绘教程</a><span class="date">（2018-4-6）</span></div><div class="post-row" data-search="一些叙述教程 2018-4-6 tulpa 教程 叙述 / 对话类"><a href="post-35.html">一些叙述教程</a><span class="date">（2018-4-6）</span></div><div class="post-row" data-search="tulpa的常见问题 2018-4-5 tulpa 教程 入门 / 普及类"><a href="post-22.html">Tulpa的常见问题</a><span class="date">（2018-4-5）</span></div><div class="post-row" data-search="kiahdaj的tulpa完整教程 2018-4-5 tulpa 教程 入门 / 普及类"><a href="post-8.html">Kiahdaj的Tulpa完整教程</a><span class="date">（2018-4-5）</span></div>
+</div>
+<hr class="sep">
+<div class="card pad" id="hqta">
+<h2>【H问T答特辑】</h2>
+<div class="post-row" data-search="h问t答25年中秋版——生活篇 2025-11-29 杂谈"><a href="post-1995.html">H问T答25年中秋版——生活篇</a><span class="date">（2025-11-29）</span></div><div class="post-row" data-search="h问t答25年中秋版——host篇 2025-11-29 杂谈"><a href="post-1988.html">H问T答25年中秋版——Host篇</a><span class="date">（2025-11-29）</span></div><div class="post-row" data-search="h问t答25年中秋版——自我篇 2025-11-28 杂谈"><a href="post-1982.html">H问T答25年中秋版——自我篇</a><span class="date">（2025-11-28）</span></div><div class="post-row" data-search="h问t答25年中秋版——沟通相处篇 2025-11-27 杂谈"><a href="post-1974.html">H问T答25年中秋版——沟通相处篇</a><span class="date">（2025-11-27）</span></div><div class="post-row" data-search="h问t答25年中秋版——技能练习篇 2025-11-25 杂谈"><a href="post-1970.html">H问T答25年中秋版——技能练习篇</a><span class="date">（2025-11-25）</span></div><div class="post-row" data-search="h问t答25年中秋版——体验篇 2025-11-23 杂谈"><a href="post-1964.html">H问T答25年中秋版——体验篇</a><span class="date">（2025-11-23）</span></div>
+</div>
+<hr class="sep">
+<div class="card pad" id="about">
+<h2>投稿须知</h2>
+<p>联系我们：<a href="mailto:goodman3translate@gmail.com">goodman3translate@gmail.com</a></p>
+<p>简体中文页面：<a href="#latest">点击进入</a></p>
+<p>繁体中文页面：<a href="#latest">點擊進入</a></p>
+</div>
+<div class="widget" id="cats">
+<h2>分类</h2><ul><li><a href="guide.html">Tulpa 教程</a> <span class="cnt">(42)</span></li><li><a href="cat-intro.html">入门 / 普及类</a> <span class="cnt">(31)</span></li><li><a href="cat-others.html">其他教程</a> <span class="cnt">(11)</span></li><li><a href="cat-narration.html">叙述 / 对话类</a> <span class="cnt">(9)</span></li><li><a href="cat-visualization.html">描绘 / 投影类</a> <span class="cnt">(9)</span></li><li><a href="cat-possession.html">附体 / 交换类</a> <span class="cnt">(12)</span></li><li><a href="cat-tupper.html">Tulpa 花名册</a> <span class="cnt">(3)</span></li><li><a href="cat-web-guide.html">不知道看哪个就请点这里</a> <span class="cnt">(3)</span></li><li><a href="cat-archived.html">归档</a> <span class="cnt">(1)</span></li><li><a href="cat-zatan.html">杂谈</a> <span class="cnt">(23)</span></li><li><a href="cat-thesis.html">论文文献</a> <span class="cnt">(3)</span></li></ul>
+<div class="search"><input id="q" type="search" placeholder="搜索…"><button id="go">搜索</button></div>
+<div id="resultBar" style="display:none;background:#e8f4ff;border:1px solid #b8dcff;border-radius:4px;padding:10px 12px;margin:8px 0;font-size:14px;color:#1a5a9e"></div>
+<div class="hint" id="hint">共 96 篇文章，全部可离线阅读。</div>
+</div>
+<div class="widget" id="sitepages">
+<h2>站点页面</h2><ul><li><a href="page-2154.html">投稿须知</a></li><li><a href="page-1748.html">Tulpa之家群列表</a></li><li><a href="page-1554.html">泛多意识体社群网站列表</a></li><li><a href="page-1227.html">Tulpa.cn使用目录</a></li><li><a href="page-913.html">网站维护中</a></li><li><a href="page-149.html">常见问答</a></li><li><a href="page-55.html">Tulpa入门</a></li><li><a href="page-2.html">本站简介</a></li></ul>
+</div>
+</div>
+<script>
+const q = document.getElementById('q');
+const rows = Array.from(document.querySelectorAll('.post-row'));
+function filter(scroll) {
+  const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  let n = 0;
+  const hits = [];
+  rows.forEach(r => {
+    const ok = words.every(w => r.dataset.search.includes(w));
+    r.style.display = ok ? '' : 'none';
+    if(ok) { n++; hits.push(r); }
+  });
+  const hint = '找到 ' + n + ' 篇文章（共 ' + rows.length + ' 篇）';
+  document.getElementById('hint').textContent = hint;
+  const bar = document.getElementById('resultBar');
+  if (words.length) {
+    bar.style.display = 'block';
+    bar.innerHTML = '';
+    const head = document.createElement('div');
+    head.style.cssText = 'font-weight:bold;margin-bottom:6px';
+    head.textContent = hint + ' · 关键词：' + q.value.trim() + '  ';
+    const clr = document.createElement('a');
+    clr.href = '#'; clr.textContent = '清除';
+    clr.style.cssText = 'color:#1a5a9e;margin-left:6px;font-weight:normal';
+    clr.onclick = (ev) => { ev.preventDefault(); q.value = ''; filter(false); };
+    head.appendChild(clr);
+    bar.appendChild(head);
+    if (hits.length) {
+      const ul = document.createElement('div');
+      hits.forEach(r => {
+        const a = r.querySelector('a');
+        const line = document.createElement('div');
+        line.style.cssText = 'padding:5px 0;border-top:1px solid #cfe3f7';
+        const link = document.createElement('a');
+        link.href = a ? a.getAttribute('href') : '#';
+        link.textContent = a ? a.textContent : '';
+        link.style.cssText = 'color:#1a5a9e;font-weight:bold';
+        line.appendChild(link);
+        const d = r.querySelector('.date');
+        if (d) { const sp = document.createElement('span'); sp.textContent = ' ' + d.textContent; sp.style.cssText = 'color:#7a96b3;font-weight:normal'; line.appendChild(sp); }
+        ul.appendChild(line);
+      });
+      bar.appendChild(ul);
+    } else {
+      const none = document.createElement('div');
+      none.textContent = '没有匹配的文章，换个关键词试试。';
+      none.style.cssText = 'color:#7a96b3;padding:4px 0';
+      bar.appendChild(none);
+    }
+    if (scroll) document.getElementById('latest').scrollIntoView({behavior:'smooth'});
+  } else {
+    bar.style.display = 'none';
+  }
+}
+q.addEventListener('input', () => filter(false));
+document.getElementById('go').addEventListener('click', () => filter(true));
+q.addEventListener('keydown', e => { if(e.key === 'Enter') filter(true); });
+document.querySelectorAll('[data-cat]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault(); q.value = a.dataset.cat; filter(false);
+  document.getElementById('latest').scrollIntoView({behavior:'smooth'});
+}));
+</script>
+</body></html>

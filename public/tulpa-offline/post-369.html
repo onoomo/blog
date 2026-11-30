@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>描繪理論 · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2019/01/28/%e6%8f%8f%e7%b9%aa%e7%90%86%e8%ab%96/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>描繪理論</h1>
+<div class="meta"><span>🗓 2019-01-28</span><span>📁 Tulpa 教程 / 描绘 / 投影类</span></div>
+
+<div class="content">
+<p class="wp-block-paragraph">
+
+作者：萌之小羊驼</p>
+<p class="wp-block-paragraph">【作者的话】</p>
+<p class="wp-block-paragraph">这是我的第一个教程。原本的描绘教程随着圈子的扩增，渐显得阳春了起来。很多的宿主，他们练习描绘的方式就是想像和画画。无系统化的练习加上阳春的教程，使得宿主们无法更进一步地描绘出他们所爱的tulpa。如今的tulpa吧需要更具威力的描绘练习，本教程旨在创造更进步的描绘方式，如有错误的地方还请指出，谢谢。</p>
+<p class="wp-block-paragraph">【目录】</p>
+<p class="wp-block-paragraph">作者的话</p>
+<p class="wp-block-paragraph">目录</p>
+<p class="wp-block-paragraph">第一章，导论</p>
+<p class="wp-block-paragraph">1-1，定义</p>
+<p class="wp-block-paragraph">1-2，描绘的起源与原理</p>
+<p class="wp-block-paragraph">第二章，睁开你的心眼</p>
+<p class="wp-block-paragraph">2-1，开发你的描绘能力</p>
+<p class="wp-block-paragraph">2-2，日常练习</p>
+<p class="wp-block-paragraph">第三章，生活运用</p>
+<p class="wp-block-paragraph">第一章，导论</p>
+<p class="wp-block-paragraph">【1-1，定义】</p>
+<p class="wp-block-paragraph">在我们开始这项教程前，我们必须探讨「描绘」的定义。所谓的描绘，指得就是利用名为「想像」的认知过程，将五官突破时间，空间的限制，从而再现或创造出一项新的思维产物。虽然描绘是想像的子分类，但是其专指感觉与知觉上的想像，而不包含抽象概念的想像。</p>
+<p class="wp-block-paragraph">虽然描绘看似非常的容易，只不过是在脑海里想象出图片而已。但是事实上整个社会里，还是仍然有许多人无法进行清晰的描绘.tulpa圈只是因为其特殊的性质，而较少那种无法清晰描绘的人而已。至于为何创造tulpa会如此困难，其中一个可能就是因为所谓的「描绘症候群」（心眼功能不全）。</p>
+<p class="wp-block-paragraph">【1-2，描绘的起源与原理】</p>
+<p class="wp-block-paragraph">前面有说过，描绘为想像这个认知功能的子集，其专指感觉与知觉的想像（心理学称描绘为「心象」。</p>
+<p class="wp-block-paragraph">没错，描绘不只包含图片，就算是声音，抑或是触觉，皆能被描绘出来。</p>
+<p class="wp-block-paragraph">强大的想像能力再加上先进的语言系统使人类有能力透过思维而鉴往而知来其中描绘能力帮助了我们的老祖宗模拟情境与拟定计画 ——可以说，没有了想像力与描绘能力，就没有现在这欣欣向荣的社会。</p>
+<p class="wp-block-paragraph">说完了描绘的起源，现在来谈谈描绘的原理吧描绘分成三个步骤：置入，加工与输出三个步骤皆有各自的特点：</p>
+<p class="wp-block-paragraph">【置入】</p>
+<p class="wp-block-paragraph">没错，如果你是个认真的好学生，你应该会对「置入」这个名词感到熟悉，现在的tulpa吧有专门讲解这个步骤的翻译教程。</p>
+<p class="wp-block-paragraph">我们其实无时无刻都在进行置入这个动作，因为所谓的置入，其实就是感觉与知觉的记忆而已。在这个步骤中，大脑会在它的「资料库」中，储存容量难以置信的多的感觉资料，以供日后使用，而这些资料将会在日后遗忘或做为回忆与描绘的材料。</p>
+<p class="wp-block-paragraph">Δ：好的基础是成功的关键由这我们可知，如果我们有良好的感觉材料，我们所描绘的物件就可以拥有更大的潜力试想：。一个关在房间里的人，与一个喜爱摄影的人，哪个人的描绘技能会较强？</p>
+<p class="wp-block-paragraph">【加工】</p>
+<p class="wp-block-paragraph">一份好的食材，也需要一位高明的厨师，才能够变成一道美味的料理。所以我们除了要多接触艺术作品，还需要一颗训练有素的脑袋。</p>
+<p class="wp-block-paragraph">大脑在描绘的过程中，会自动地将记忆里的感觉进行分解，排列与组合。所以合适的方法以及持续不懈的练习，就如同“K氏教程”所说的一样，是让描绘技能进步的必要过程。</p>
+<p class="wp-block-paragraph">Δ：分解，排列与组合是加工中的三大关键部分如果将这三个部分搞定，描绘能力将会出现质的飞跃，多多的做白日梦吧少年！</p>
+<p class="wp-block-paragraph">【输出】</p>
+<p class="wp-block-paragraph">「厨者之作料，如妇人之衣服首饰也。虽有天资，虽善涂抹，而敝衣褴缕，西子亦难以为容。」</p>
+<p class="wp-block-paragraph">有好的素材与好的脑袋也不够，在精美的作品，如果看不到，那也就一点用也没有。所谓的「描绘症候群」，「心盲症」便是在这个步骤出了问题，以致无法描绘。</p>
+<p class="wp-block-paragraph">想看到描绘的影像，除了必须集中注意力去感受影像以外，也必须要放松才行。这时，「冥想」也就派上用场了，熟练的冥想不只能帮助tulpa的创造，而且也能使描绘产生质与量的升级。</p>
+<p class="wp-block-paragraph">Δ：冥想与清明梦能够非常有效率的提高描绘能力。</p>
+<p class="wp-block-paragraph">【第二章，睁开你的心眼】</p>
+<p class="wp-block-paragraph">【2-1，开发你的描绘能力】</p>
+<p class="wp-block-paragraph">创造tulpa的宿主们，除了听到tulpa的声音外，第二个心愿就是被自己的tulpa拥抱了吧！这是何等的美好啊！如果闭上了眼，眼前却是一片黑，不仅一点美感都没有，更甚者会无法坚持住创造tulpa的过程。这是何等的哀伤！</p>
+<p class="wp-block-paragraph">目前对于那种看似无可救药的重度「描绘症候群」患者来说，想要感受到何谓描绘，除了做梦以外，也就只有冥想能办到了。冥想不仅能够让描绘症候群患者学习描绘技能，也能让宿主的tulpa变得更为动人。</p>
+<p class="wp-block-paragraph">【冥想】</p>
+<p class="wp-block-paragraph">此处的冥想是指那种纯粹放松，什么都不想的冥想具体的操作步骤如下：</p>
+<p class="wp-block-paragraph">1.找个地方坐着。</p>
+<p class="wp-block-paragraph">2.深呼吸，放松。</p>
+<p class="wp-block-paragraph">3.啥都不想，并一直维持这步骤。</p>
+<p class="wp-block-paragraph">只要不睡着并保持放松，迟早会感受到自己大脑的运作 – 即那种画面与念头的混合体之后便只要继续步骤3，直到画面变得更清晰为止（的如果可以话，最好也感受下上述说的那种「纯粹的念头」，圈子里把它称作tulpa语）</p>
+<p class="wp-block-paragraph">【2-2，日常练习】</p>
+<p class="wp-block-paragraph">还记得描绘分成三个部分吗？除了冥想以外，还有很多方法可以提升描绘能力。本小节将会根据描绘三步骤一一介绍。（读者也能自行开发练习方法，有效就行）</p>
+<p class="wp-block-paragraph">【置入练习】</p>
+<p class="wp-block-paragraph">（参见“置入教程”）</p>
+<p class="wp-block-paragraph">【加工练习】</p>
+<p class="wp-block-paragraph">根据加工的三个部分：分解，排列与组合，我们可以进行下列训练：</p>
+<p class="wp-block-paragraph">【分解】</p>
+<p class="wp-block-paragraph">培养提取记忆与维持心像的能力</p>
+<p class="wp-block-paragraph">1.找寻一个好看的图片，仔细看完后闭上眼睛。</p>
+<p class="wp-block-paragraph">2.回想那幅图像，并试着将主角旁的的背景去掉。</p>
+<p class="wp-block-paragraph">3.成功后换下一个图片，并尝试保留图片中的两个物件。</p>
+<p class="wp-block-paragraph">4.之后循序渐近的增加保留的物件，各物件不可相连。</p>
+<p class="wp-block-paragraph">【排列】</p>
+<p class="wp-block-paragraph">培养操控心像的能力</p>
+<p class="wp-block-paragraph">1.将分解练习中去背的那些物件移动</p>
+<p class="wp-block-paragraph">2.尝试将那些物件排列成有意义的故事</p>
+<p class="wp-block-paragraph">3.打散，换新的物件，并尝试组合出新的意义。</p>
+<p class="wp-block-paragraph">【组合】</p>
+<p class="wp-block-paragraph">训练自己描绘的流畅度，就像影片一样。</p>
+<p class="wp-block-paragraph">1.制造一些去背的物件。</p>
+<p class="wp-block-paragraph">2.将物件排列成一个故事。</p>
+<p class="wp-block-paragraph">3.制造一个背景。</p>
+<p class="wp-block-paragraph">4.放松，让故事自动运行，就像冥想中看到的那些影像一样，图片变影片。</p>
+<p class="wp-block-paragraph">【輸出】</p>
+<p class="wp-block-paragraph">（參見「冥想」篇）</p>
+<p class="wp-block-paragraph">這個部分會隨著練習而漸漸完善。因為腦袋會因為習慣而漸漸增加視覺心像的神經通路。</p>
+<p class="wp-block-paragraph">随着描绘技巧的熟练，可以将描绘的物件给精致化，或者将组合教程里影像的帧数调高。描绘之路是永无止境的。</p>
+<p class="wp-block-paragraph">【第三章，生活运用】</p>
+<p class="wp-block-paragraph">每个做过白日梦或清醒梦的人，都会沉醉在描绘所构成的美丽景象里。更惊人的是，描绘除了可以用在tulpa上，生活中各式各样的任务，也都可以透过描绘来达到喔。</p>
+<p class="wp-block-paragraph">【在娱乐上】</p>
+<p class="wp-block-paragraph">小孩总是能够自得其乐，这是因为他们的描绘技能还没被逻辑思维抑制掉，所以他们能够想像出一套好玩的游戏给自己玩。</p>
+<p class="wp-block-paragraph">别以为这是小孩的专利如果我们描绘等级够高的话，我们也能编一套游戏与tulpa游玩！想想看，与自己的tulpa在脑海里玩战争雷霆，或者与自己的tulpa在脑海中构建的僵尸末日合作并生存下去，这有多美妙啊！</p>
+<p class="wp-block-paragraph">【在课业上】</p>
+<p class="wp-block-paragraph">在脑海里构建数学式！痾……有点太难了，但是这并不是ngnl里女主的专利，只不过需要特斯拉等级的描绘水平罢了。不只是数学，满级分的作文通常需要有着丰富的想像力，描绘不就是想像力的一部分吗？</p>
+<p class="wp-block-paragraph">【在训练上】</p>
+<p class="wp-block-paragraph">有时候在脑中演练一项技能，其效果并不比实际操作差，不妨在表演之前，先利用描绘来演练一遍试试。</p>
+<p class="wp-block-paragraph">【结语】</p>
+<p class="wp-block-paragraph">描绘与tulpa皆为心理学中尚未完善开发的领域之一，倘若完善开发，将会给这个圈子注入新的活力。
+
+</p>
+</div></article>
+<nav class="nav"><a href="post-367.html"><span>← 更早</span>如何讓tulpa控制身體</a><a href="post-383.html" style="text-align:right"><span>更新 →</span>何谓Tulpa语</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>

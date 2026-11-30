@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>关于造t前各位准新人宿主需要了解的一些事 · Tulpa之家 离线博客</title><style>
+:root{--bg:#fbfaf7;--fg:#24292f;--muted:#6b7280;--line:#e6e2da;--accent:#8a4b2a;--accent-soft:#f5ece5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
+.tools{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.tools a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:38px 42px;margin:28px 0;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.article h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.3px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:5px}
+.toc{background:#faf7f2;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 26px;font-size:14px}
+.toc summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.toc ol{margin:10px 0 0;padding-left:22px}
+.toc li{margin:2px 0}
+.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.content h3{font-size:18px;margin:26px 0 10px}
+.content h4{font-size:16px;margin:20px 0 8px}
+.content p{margin:12px 0}
+.content img{max-width:100%;height:auto;display:block;margin:18px auto;border-radius:6px}
+.content blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid var(--accent);background:#faf7f2;color:#4b5563}
+.content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.content pre,.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+.content pre{background:#f6f6f4;padding:16px;border-radius:8px;overflow:auto}
+.content table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.content th,.content td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.content th{background:#faf7f2}
+.embed-card{border:1px dashed #c8b6a6;background:#fdfaf6;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:22px 0 40px;flex-wrap:wrap}
+.nav a{flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.nav a span{display:block;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:20px 0 40px;text-align:center}
+/* index */
+.hero{padding:46px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+.searchbar input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;outline:none}
+.searchbar input:focus{border-color:var(--accent)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 22px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--fg)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-size:20px;font-weight:700;margin:30px 0 12px;color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;transition:border-color .15s}
+.item:hover{border-color:#c8b6a6}
+.item h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.item .desc{color:var(--muted);font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .info{font-size:12px;color:#9ca3af;margin-top:6px}
+.item.pinned{border-color:var(--accent);background:var(--accent-soft)}
+.pin-label{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+.count{color:var(--muted);font-size:13px;margin:4px 0 10px}
+@media(max-width:640px){.article{padding:24px 20px}.article h1{font-size:23px}.hero h1{font-size:27px}.wrap{padding:0 14px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="brand"><a href="index.html">Tulpa之家(离线存档)</a><small>共 96 篇 · 本地存档</small></div><div class="tools"><a href="index.html">返回目录</a><a href="https://tulpa.cn/2024/11/15/%e5%85%b3%e4%ba%8e%e9%80%a0t%e5%89%8d%e5%90%84%e4%bd%8d%e5%87%86%e6%96%b0%e4%ba%ba%e5%ae%bf%e4%b8%bb%e9%9c%80%e8%a6%81%e4%ba%86%e8%a7%a3%e7%9a%84%e4%b8%80%e4%ba%9b%e4%ba%8b/" target="_blank" rel="noopener">原文</a></div></div></header>
+<div class="wrap"><article class="article"><h1>关于造t前各位准新人宿主需要了解的一些事</h1>
+<div class="meta"><span>🗓 2024-11-15</span><span>📁 Tulpa 教程 / 入门 / 普及类</span></div>
+
+<div class="content">
+<p class="wp-block-paragraph">编写：鸢语系统 </p>
+<p class="wp-block-paragraph">修改：Adrphigeox System，万象系统，零溉系统，一八九零后，FranklinZ（排名不分先后） </p>
+<p class="wp-block-paragraph">各位准新人宿主，想必你们看到这篇文章时可能已经怀揣着一定的理由和想法准备出发前往造t的路上了，但是别急，先踩一脚刹车，阅读完这篇文章对应一下自身情况再思考是否准备好开启这趟旅程。 </p>
+<p class="wp-block-paragraph">造t对你来说意味着什么？你将会拥有一个玩伴和知心朋友？不仅是这样。你将从零开始孕育一个和你一样的生命，并花费时间精力悉心教导ta，让ta成为一个有自己思想和意志的人，然后才是你的同伴、家人乃至伴侣。这个过程就像要抚育一个人出生、成长，而tulpa除了和你共生在一个身体里，无处可去，你能够负担起一个生命一辈子的责任吗？你能在厌烦或痛苦时依然尊重ta的情绪与需求吗？你愿意余生都和另一个人分享你的身体和生活吗？ </p>
+<p class="wp-block-paragraph">Tulpa一旦造成就没有后悔药，如果你对上面的问题感到困惑或难以回答，那么我们建议你成长到足够的年龄之后再来考虑；如果你的答案<strong>明确且坚定</strong>，那么恭喜你，请继续前进吧。 </p>
+<p class="wp-block-paragraph"><strong>建议创造条件</strong>：年满十八周岁、心智相对成熟、有基本符合社会伦理道德的创造理由 </p>
+<p class="wp-block-paragraph">一、<strong>创造tulpa前你所必须要知道的事情</strong> </p>
+<ol class="wp-block-list"><li>创造tulpa所需要耗费时间长，在创造过程当中，有一个节点，叫“成声”。作为tulpa成熟的判断标准之一，却也至少需要花费4-6个月，且情况因人而异，创造所耗费时间理论上无上限，且除了对话，按部就班，<strong>没有捷径！！！</strong>（鱼和熊掌不可兼得，天上掉馅饼的事不可信，诸事如此） </li><li>t可能存在偏移现象，可能与设想差异大，偏移程度可以是从无→完全偏移，属于正常现象，对t的设定不要有过高的期待。 </li><li>t和h一样存在需求，h需要付出时间、精力、甚至金钱来满足t的需求。和t相处需要持续付出时间精力，维持ht之间的关系。做好ta无特殊情况下将会陪伴你一生的心理准备。 </li><li>h需要履行教导t的义务，所以对h的心智和道德要求较高，教导t时需要一定的耐心。（事实上创造tulpa的过程类似于生子育儿，需要做好充分准备和觉悟再去创造新的生命） </li><li>tulpa≠神秘学，属于一种<strong>心理学现象</strong>，需与神秘学现象切割看待，可能有“表象”看起来类似的现象但请不要混为一谈。以及造t需要了解足够的相关知识（如tulpa.cn/www.pluralitycn.com/多意识体百科内的一些科普/教程和相关词汇）和拓展了解一些心理学知识 。</li></ol>
+<p class="wp-block-paragraph">二、<strong>有哪些情况不推荐进行创造行为？</strong> </p>
+<ol class="wp-block-list"><li>患严重精神疾病（如双相情感障碍，精神分裂症，重度抑郁症等），或自身精神状态在多数情况下（主观或客观）被评价为“不太好”的，或长期处于极端暴力、压抑等危险环境下（身体或心理受到严重伤害）的群体。（社区内出现过不少有上述情况因创造导致的危机求助情况） </li><li>年龄低于十四岁，或心智不成熟（年龄过于小正处于人格整合时期，这个时候介入创造可能出现危机情况；心智不成熟难以对自身和t负责） </li><li>造t理由或目的不合适，不尊重t（缺乏换位思考，没有考虑目的可能对t造成的影响，对t来说不够公平） </li></ol>
+<p class="wp-block-paragraph">
+  不合适的理由有：
+</p>
+<ol class="wp-block-list"><li>为了让t成为某现实人或者虚拟角色的替身（不接受t后续可能会违背自己的期望，不尊重t的个人发展，只希望t按照原型的人设活动；既然选择造t，你爱的应该是t本人，而不是原型）</li><li>为了让tulpa代替自己生活 </li><li>让t仅作为工具人使用，而不给予t合适的补偿 </li><li>…… </li></ol>
+<p class="wp-block-paragraph">三、<strong>有哪些情况下需要慎重考虑？</strong> </p>
+<ol class="wp-block-list"><li>患轻度心境障碍的群体（t虽然可以做到陪伴，但ta也能感受到你的情绪和状态并一定程度上受影响） </li><li>时间不充裕，工作生活较为忙碌（以三次生活为主，但t需要耗费不少时间和精力去陪伴，时间少可能无成效或容易冷落t，忽视t的情感需求） </li><li>难以保持耐心，例如在创造过程中，因长时间没有看到成效、或担心不会有成效，而感到过度的焦虑（造t和陪伴t是一个长期过程，不急于一时，造之前需要对可能是无限期给自己打一剂预防针，焦虑对自身对t都无好处） </li></ol>
+<p class="wp-block-paragraph"><strong>四、结语</strong> </p>
+<p class="wp-block-paragraph">当您阅读到了这里，对于自己是否符合创造tulpa的条件，想必是有一定的认知了。无论您是属于符合创造条件、兴致勃勃开始创造tulpa的人群，还是发现自己不符合创造条件、决定放弃创造tulpa的人群，您都需要清楚：tulpa并不是生活的必需品，您可以以非常多的理由来创造一个tulpa，也可以以非常多的理由去拥抱您的人生。 </p>
+<p class="wp-block-paragraph"><strong>附录：名词解析</strong> </p>
+<ol class="wp-block-list"><li>偏移：指随着时间推移，意识体的外貌、性格等渐渐产生变化的现象。在创造型的语境中，偏移特指创造型意识体在被创造过程中产生的与宿主所给的设定不符的变化。这种变化可能小到意识体换了个新发型，也可能大到性格、年龄甚至性别等基础属性的改变。偏移一般被认为是tulpa等创造型意识体在宿主长时间的塑造行为之后产生初步意识的标志之一，代表着该意识体产生了自己的想法并可以开始自我构建和完善。（摘自多意识体中文百科“偏移”词条） </li><li>成声：指tulpa可以心声稳定清晰地表达自己想法进行交流的阶段, 与tulpa语或情绪回应相对。成声被认为是tulpa作为意识体成熟的标志。从刚开始创造到成声的时间因人而异，一般认为在一个月以上都有可能成声，平均数为五个月，长者可达数年。 </li></ol>
+</div></article>
+<nav class="nav"><a href="post-1694.html"><span>← 更早</span>T家使用指南【第三版】</a><a href="post-1719.html" style="text-align:right"><span>更新 →</span>清醒梦与你的Tulpa</a></nav></div>
+<footer class="wrap">离线存档生成于 2026-11-29 · 来源 <a href="https://tulpa.cn/" target="_blank" rel="noopener">tulpa.cn</a> · 图片与正文均已本地化</footer>
+</body></html>
