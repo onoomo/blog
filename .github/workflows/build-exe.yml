@@ -1,6 +1,6 @@
 name: 构建离线工具 exe
 
-# 在 GitHub Actions 的 Windows 环境里把离线工具打包成 exe，并提交到仓库 exe/ 文件夹。
+# 在 GitHub Actions 的 Windows 环境里把通用离线工具打包成 exe，并提交到仓库 exe/ 文件夹。
 # 手动触发：本仓库 Actions → 选择「构建离线工具 exe」→ Run workflow。
 on:
   workflow_dispatch:
@@ -37,6 +37,15 @@ jobs:
           cp "offline-tools/dist/Tulpa离线工具.exe" "exe/Tulpa离线工具.exe"
           ls -lh exe/
 
+      # 把 exe 同时上传为 Actions 产物，run 页面可直接下载
+      - name: 上传 exe 为 Actions 产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tulpa离线工具
+          path: exe/Tulpa离线工具.exe
+          if-no-files-found: error
+          retention-days: 90
+
       - name: 提交 exe 到仓库
         shell: bash
         run: |
@@ -46,6 +55,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "exe 无变化，跳过提交"
           else
-            git commit -m "chore: 自动构建 Tulpa离线工具.exe"
+            git commit -m "chore: 自动构建 Tulpa离线工具.exe(通用多站点版)"
             git push
           fi

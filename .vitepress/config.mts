@@ -20,7 +20,9 @@ export default defineConfig({
       { text: '首页', link: '/' },
       { text: '归档', link: '/posts/' },
       { text: '心屿手记', link: '/posts/xinyu/' },
+      // === OFFLINE SITES START ===
       { text: 'Tulpa之家离线', link: '/posts/tulpa-offline/' },
+      // === OFFLINE SITES END ===
       { text: '关于', link: '/about' }
     ],
 
