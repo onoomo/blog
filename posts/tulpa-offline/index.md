@@ -16,21 +16,23 @@
 | 本地图片 | 63 张 |
 | 全文检索索引 | 1.6 MB |
 
-## 分类入口
+## 在线分类入口
+
+点击进入 [tulpa.cn](https://tulpa.cn/) 的实时分类页（**需联网**，可看到原站最新内容）。
 
 | 分类 | 文章数 | 入口 |
 |---|---|---|
-| Tulpa 教程 | 42 | <a href="/blog/tulpa-offline/guide.html" target="_blank">进入分类</a> |
-| 入门 / 普及类 | 31 | <a href="/blog/tulpa-offline/cat-intro.html" target="_blank">进入分类</a> |
-| 杂谈 | 23 | <a href="/blog/tulpa-offline/cat-zatan.html" target="_blank">进入分类</a> |
-| 附体 / 交换类 | 12 | <a href="/blog/tulpa-offline/cat-possession.html" target="_blank">进入分类</a> |
-| 其他教程 | 11 | <a href="/blog/tulpa-offline/cat-others.html" target="_blank">进入分类</a> |
-| 叙述 / 对话类 | 9 | <a href="/blog/tulpa-offline/cat-narration.html" target="_blank">进入分类</a> |
-| 描绘 / 投影类 | 9 | <a href="/blog/tulpa-offline/cat-visualization.html" target="_blank">进入分类</a> |
-| Tulpa 花名册 | 3 | <a href="/blog/tulpa-offline/cat-tupper.html" target="_blank">进入分类</a> |
-| 不知道看哪个就请点这里 | 3 | <a href="/blog/tulpa-offline/cat-web-guide.html" target="_blank">进入分类</a> |
-| 论文文献 | 3 | <a href="/blog/tulpa-offline/cat-thesis.html" target="_blank">进入分类</a> |
-| 归档 | 1 | <a href="/blog/tulpa-offline/cat-archived.html" target="_blank">进入分类</a> |
+| Tulpa 教程 | 42 | <a href="https://tulpa.cn/category/guide/" target="_blank">在线分类</a> |
+| 入门 / 普及类 | 31 | <a href="https://tulpa.cn/category/guide/intro/" target="_blank">在线分类</a> |
+| 杂谈 | 23 | <a href="https://tulpa.cn/category/%e6%9d%82%e8%b0%88/" target="_blank">在线分类</a> |
+| 附体 / 交换类 | 12 | <a href="https://tulpa.cn/category/guide/possession/" target="_blank">在线分类</a> |
+| 其他教程 | 11 | <a href="https://tulpa.cn/category/guide/others/" target="_blank">在线分类</a> |
+| 叙述 / 对话类 | 9 | <a href="https://tulpa.cn/category/guide/narration/" target="_blank">在线分类</a> |
+| 描绘 / 投影类 | 9 | <a href="https://tulpa.cn/category/guide/visualization/" target="_blank">在线分类</a> |
+| Tulpa 花名册 | 3 | <a href="https://tulpa.cn/category/tupper/" target="_blank">在线分类</a> |
+| 不知道看哪个就请点这里 | 3 | <a href="https://tulpa.cn/category/web-guide/" target="_blank">在线分类</a> |
+| 论文文献 | 3 | <a href="https://tulpa.cn/category/%e8%ae%ba%e6%96%87%e6%96%87%e7%8c%ae/" target="_blank">在线分类</a> |
+| 归档 | 1 | <a href="https://tulpa.cn/category/archived/" target="_blank">在线分类</a> |
 
 ## 其他页面
 
